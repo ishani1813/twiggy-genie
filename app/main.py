@@ -1,12 +1,20 @@
+from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from app.auth import current_user, router
 from app.catalog import router as catalog_router
 from app.db import Base, engine
+from app.mcp_server import mcp, mcp_app
 from app.orders import router as orders_router
 
 Base.metadata.create_all(engine)
-app = FastAPI(title="Twiggy Commerce API")
+
+@asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
 for r in (router, catalog_router, orders_router):
     app.include_router(r)
 
@@ -22,3 +30,5 @@ def health():
 def me(user=Depends(current_user)):
     return {"diet": user.diet, "allergens": user.allergens,
             "city": user.city, "budget": user.budget}
+
+app.mount("/", mcp_app)  # keep last: serves /mcp
