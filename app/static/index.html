@@ -37,8 +37,11 @@ async function post(url,body){
  if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:Array.isArray(d.detail)?d.detail.map(x=>x.loc.at(-1)+': '+x.msg).join('; '):'Request failed '+r.status);
  return d}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('bar').hidden=false;$('send').disabled=false}
+ try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('bar').hidden=false;$('send').disabled=false;loadCart()}
  catch(e){$('error').textContent=e.message}}
+async function loadCart(){
+ const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(!r.ok)return;const c=await r.json();
+ $('cart').innerText=c.items.length?c.items.map(i=>i.quantity+' x '+i.name).join('\n')+'\nTotal ₹'+c.total:'Empty'}
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)})};
