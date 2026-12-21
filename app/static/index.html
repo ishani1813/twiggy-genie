@@ -9,14 +9,19 @@ input,select,button{font:inherit;padding:6px;margin:2px}
 </style>
 <h1>Twiggy Genie</h1>
 <div id="start">
- <div><input id="email" type="email" placeholder="email"> <input id="password" type="password" placeholder="password (8+ characters)"> <button id="login">Log in</button></div>
- <small>New here? Fill email and password above, then your profile, and sign up.</small>
- <input id="address" placeholder="delivery address">
- <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
- <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
- <input id="allergens" placeholder="allergens, e.g. peanut, dairy">
- <input id="budget" type="number" min="1" value="500">
- <button id="signup">Sign up</button>
+ <form id="li"><b>Log in</b><br>
+  <input id="le" type="email" placeholder="email" autocomplete="username" required>
+  <input id="lp" type="password" placeholder="password" autocomplete="current-password" required>
+  <button>Log in</button></form>
+ <form id="su"><p><b>New here? Sign up</b></p>
+  <input id="email" type="email" placeholder="email" autocomplete="off" required>
+  <input id="password" type="password" placeholder="password (8+ characters)" autocomplete="new-password" minlength="8" required>
+  <input id="address" placeholder="delivery address" autocomplete="street-address" minlength="5" required>
+  <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+  <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
+  <input id="allergens" placeholder="allergens, e.g. peanut, dairy" autocomplete="off">
+  <label>Budget ₹<input id="budget" type="number" min="1" value="500"></label>
+  <button>Sign up</button></form>
  <div id="error"></div>
 </div>
 <div id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></div>
@@ -34,10 +39,9 @@ async function post(url,body){
 async function enter(url,body){$('error').textContent='';
  try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('bar').hidden=false;$('send').disabled=false}
  catch(e){$('error').textContent=e.message}}
-const creds=()=>({email:$('email').value.trim(),password:$('password').value});
-$('login').onclick=()=>enter('/api/login',creds());
-$('signup').onclick=()=>enter('/api/signup',{...creds(),address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
- allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)});
+$('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
+$('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
+ allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)})};
 $('new').onclick=()=>{history=[];pending=null;$('log').textContent=''};
 $('out').onclick=()=>location.reload();
 $('f').onsubmit=async ev=>{ev.preventDefault();const message=$('m').value;$('m').value='';add('p','You: '+message);$('send').disabled=true;
