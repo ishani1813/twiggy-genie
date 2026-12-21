@@ -34,7 +34,8 @@ async def llm(messages, tools):
     if r.status_code != 200:
         print("LLM error", r.status_code, r.text[:500])
         raise HTTPException(502, f"Model request failed ({r.status_code})")
-    return r.json()["choices"][0]["message"]
+    data = r.json()
+    return {**data["choices"][0]["message"], "_usage": data.get("usage") or {}}
 
 async def call(mcp, name, args):
     res = await mcp.call_tool(name, args)
@@ -50,10 +51,11 @@ def show(cart):
 async def turn(mcp, body):
     history = body.history + [{"role": "user", "content": body.message}]
     pending, trace = body.pending, []
+    tokens = {"in": 0, "out": 0}
 
     def done(reply):
         history.append({"role": "assistant", "content": reply})
-        return {"reply": reply, "history": history, "pending": pending, "trace": trace}
+        return {"reply": reply, "history": history, "pending": pending, "trace": trace, "tokens": tokens}
 
     # Only this code path can place an order, and only on an explicit yes.
     if pending and YES.fullmatch(body.message):
@@ -72,6 +74,9 @@ async def turn(mcp, body):
               "parameters": t.input_schema}} for t in listed if t.name != "place_order"]
     for _ in range(8):
         msg = await llm([{"role": "system", "content": PROMPT}] + history, tools)
+        usage = msg.pop("_usage", {})
+        tokens["in"] += usage.get("prompt_tokens", 0)
+        tokens["out"] += usage.get("completion_tokens", 0)
         if not msg.get("tool_calls"):
             return done(msg.get("content") or "Could you say that another way?")
         history.append(msg)  # keep as received: some models need their extra fields back
