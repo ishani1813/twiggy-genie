@@ -109,8 +109,13 @@ async def chat(body: Chat, authorization: str = Header("")):
                 result = await turn(mcp, body)
                 ok, cart = await call(mcp, "view_cart", {})
                 return {**result, "cart": cart if ok else None}
-        except* HTTPException as group:
-            raise group.exceptions[0]
+        except Exception as e:
+            while isinstance(e, BaseExceptionGroup):
+                e = e.exceptions[0]
+            if isinstance(e, HTTPException):
+                raise e
+            print("CHAT ERROR:", repr(e))
+            raise HTTPException(500, f"{type(e).__name__}: {e}")
 
 @router.get("/")
 def home():
