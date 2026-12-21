@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
+from app.agent import router as agent_router
 from app.auth import current_user, router
 from app.catalog import router as catalog_router
 from app.db import Base, engine
@@ -15,7 +16,7 @@ async def lifespan(app):
         yield
 
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
-for r in (router, catalog_router, orders_router):
+for r in (router, catalog_router, orders_router, agent_router):
     app.include_router(r)
 
 @app.exception_handler(ValueError)

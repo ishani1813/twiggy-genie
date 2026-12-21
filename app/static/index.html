@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+body{font:16px system-ui;max-width:860px;margin:auto;padding:12px}
+main{display:flex;gap:12px;flex-wrap:wrap}section{flex:2 1 320px}aside{flex:1 1 220px;border:1px solid #ccc;border-radius:8px;padding:8px;align-self:start}
+p{white-space:pre-wrap;padding:8px;border-radius:8px;background:#8882}small{display:block;color:#888}
+input,select,button{font:inherit;padding:6px}
+</style>
+<h1>Twiggy Genie</h1>
+<div id="start">
+ <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
+ <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+ <input id="allergens" placeholder="allergens, e.g. peanut, dairy">
+ <button id="go">Start as test user</button>
+</div>
+<main><section><div id="log"></div>
+ <form id="f"><input id="m" size="32" placeholder="Something spicy under ₹300" required> <button id="send" disabled>Send</button></form>
+</section><aside><b>Cart</b><div id="cart">Empty</div></aside></main>
+<script>
+const $=id=>document.getElementById(id);let token,history=[],pending=null;
+function add(tag,text){const e=document.createElement(tag);e.textContent=text;$('log').append(e);e.scrollIntoView()}
+async function post(url,body){
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request failed '+r.status);return d}
+$('go').onclick=async()=>{try{
+ const d=await post('/api/eval/token',{diet:$('diet').value,city:$('city').value,budget:500,allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)});
+ token=d.token;history=[];pending=null;$('send').disabled=false;$('start').hidden=true;add('small','Test user ready.')}catch(e){add('small',e.message)}};
+$('f').onsubmit=async ev=>{ev.preventDefault();const message=$('m').value;$('m').value='';add('p','You: '+message);$('send').disabled=true;
+ try{const d=await post('/api/chat',{message,history,pending});history=d.history;pending=d.pending;
+  if(d.trace.length)add('small','Tools: '+d.trace.map(t=>t.tool+(t.ok?' ✓':' ✗')).join(', '));
+  add('p','Genie: '+d.reply);const c=d.cart;
+  $('cart').innerText=c&&c.items.length?c.items.map(i=>i.quantity+' x '+i.name).join('\n')+'\nTotal ₹'+c.total:'Empty'}
+ catch(e){add('small',e.message)}$('send').disabled=false};
+</script>
