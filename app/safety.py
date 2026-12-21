@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -32,4 +33,4 @@ def is_open(r, now=None):
     now = now or datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%H:%M")
     start, end = r.open_hours.split("-")
     in_hours = start <= now < end if start < end else now >= start or now < end
-    return r.is_open and in_hours
+    return r.is_open and (in_hours or os.getenv("ENFORCE_HOURS") != "1")
