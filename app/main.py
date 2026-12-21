@@ -2,7 +2,6 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from app.accounts import router as accounts_router
-from app.accounts import router as accounts_router
 from app.agent import router as agent_router
 from app.auth import current_user, router
 from app.catalog import router as catalog_router
