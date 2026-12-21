@@ -1,12 +1,18 @@
 from fastapi import Depends, FastAPI
+from fastapi.responses import JSONResponse
 from app.auth import current_user, router
 from app.catalog import router as catalog_router
 from app.db import Base, engine
+from app.orders import router as orders_router
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="Twiggy Commerce API")
-app.include_router(router)
-app.include_router(catalog_router)
+for r in (router, catalog_router, orders_router):
+    app.include_router(r)
+
+@app.exception_handler(ValueError)
+def bad_request(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=400)
 
 @app.get("/health")
 def health():

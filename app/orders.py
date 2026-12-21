@@ -1,0 +1,169 @@
+import hashlib, json, secrets, time
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel
+from sqlalchemy import delete, select, update
+from app.auth import current_user
+from app.catalog import travel_minutes
+from app.db import SessionLocal
+from app.models import CartItem, Confirmation, Dish, Order, Restaurant
+from app.safety import is_open, is_safe
+
+router = APIRouter(prefix="/api")
+
+def check(user, dish, r):
+    if r.city != user.city:
+        raise ValueError("Restaurant is not in your city")
+    if not is_open(r):
+        raise ValueError("Restaurant is closed")
+    if not is_safe(dish, user.diet, user.allergens):
+        raise ValueError(f"{dish.name} breaks your diet or allergen rules")
+
+def summary(s, user):
+    rows = s.scalars(select(CartItem).where(CartItem.user_id == user.id)
+                     .order_by(CartItem.dish_id)).all()
+    items, total, eta, rid = [], 0, 0, None
+    for row in rows:
+        d = s.get(Dish, row.dish_id)
+        r = s.get(Restaurant, d.restaurant_id)
+        check(user, d, r)
+        rid = r.id
+        total += d.price * row.quantity
+        eta = max(eta, d.prep_minutes + travel_minutes(user, r))
+        items.append({"dish_id": d.id, "name": d.name,
+                      "quantity": row.quantity, "price": d.price})
+    return {"restaurant_id": rid, "items": items, "total": total,
+            "eta_minutes": eta, "over_budget": total > user.budget}
+
+def fingerprint(cart):
+    return hashlib.sha256(json.dumps(cart["items"]).encode()).hexdigest()
+
+def add_to_cart(user, dish_id, quantity=1):
+    with SessionLocal() as s:
+        d = s.get(Dish, dish_id)
+        if not d:
+            raise ValueError("Dish not found")
+        row = s.get(CartItem, (user.id, dish_id))
+        new_quantity = (row.quantity if row else 0) + quantity
+        if new_quantity <= 0:
+            if row:
+                s.delete(row)
+        else:
+            check(user, d, s.get(Restaurant, d.restaurant_id))
+            other = s.scalar(select(Dish.restaurant_id)
+                             .join(CartItem, CartItem.dish_id == Dish.id)
+                             .where(CartItem.user_id == user.id,
+                                    Dish.restaurant_id != d.restaurant_id))
+            if other:
+                raise ValueError("Cart has items from another restaurant")
+            if row:
+                row.quantity = new_quantity
+            else:
+                s.add(CartItem(user_id=user.id, dish_id=dish_id, quantity=new_quantity))
+        s.commit()
+        return summary(s, user)
+
+def view_cart(user):
+    with SessionLocal() as s:
+        return summary(s, user)
+
+def preview_order(user):
+    with SessionLocal() as s:
+        cart = summary(s, user)
+        if not cart["items"]:
+            raise ValueError("Cart is empty")
+        cid = secrets.token_urlsafe(16)
+        s.add(Confirmation(id=cid, user_id=user.id, cart_hash=fingerprint(cart),
+                           expires_at=time.time() + 300))
+        s.commit()
+        return {**cart, "confirmation_id": cid,
+                "needs_large_order_confirmation": cart["total"] > 2000}
+
+def place_order(user, confirmation_id, confirm_large=False):
+    with SessionLocal() as s:
+        c = s.get(Confirmation, confirmation_id)
+        if not c or c.user_id != user.id or c.used or c.expires_at < time.time():
+            raise ValueError("Invalid or expired confirmation id. Preview again")
+        cart = summary(s, user)
+        if fingerprint(cart) != c.cart_hash:
+            raise ValueError("Cart changed. Preview again")
+        if cart["total"] > 2000 and not confirm_large:
+            raise ValueError("Order is above ₹2000. Ask the user to confirm again")
+        claimed = s.execute(update(Confirmation)
+                            .where(Confirmation.id == c.id, Confirmation.used == False)
+                            .values(used=True)).rowcount
+        if claimed != 1:
+            raise ValueError("Confirmation id already used")
+        order = Order(user_id=user.id, items=cart["items"], total=cart["total"],
+                      created_at=time.time(), eta_minutes=cart["eta_minutes"])
+        s.add(order)
+        s.execute(delete(CartItem).where(CartItem.user_id == user.id))
+        s.commit()
+        return describe(order)
+
+def describe(o):
+    minutes = (time.time() - o.created_at) / 60
+    if o.cancelled:
+        status = "CANCELLED"
+    elif minutes >= o.eta_minutes:
+        status = "DELIVERED"
+    elif minutes >= o.eta_minutes * 0.6:
+        status = "OUT_FOR_DELIVERY"
+    elif minutes >= 3:
+        status = "PREPARING"
+    elif minutes >= 1:
+        status = "ACCEPTED"
+    else:
+        status = "PLACED"
+    return {"order_id": o.id, "status": status, "items": o.items,
+            "total": o.total, "eta_minutes": o.eta_minutes}
+
+def own_order(s, user, order_id):
+    o = s.get(Order, order_id)
+    if not o or o.user_id != user.id:
+        raise ValueError("Order not found")
+    return o
+
+def track_order(user, order_id):
+    with SessionLocal() as s:
+        return describe(own_order(s, user, order_id))
+
+def cancel_order(user, order_id):
+    with SessionLocal() as s:
+        o = own_order(s, user, order_id)
+        if describe(o)["status"] not in ("PLACED", "ACCEPTED"):
+            raise ValueError("Too late to cancel")
+        o.cancelled = True
+        s.commit()
+        return describe(o)
+
+class Add(BaseModel):
+    dish_id: str
+    quantity: int = 1
+
+class Place(BaseModel):
+    confirmation_id: str
+    confirm_large: bool = False
+
+@router.get("/cart")
+def cart_route(user=Depends(current_user)):
+    return view_cart(user)
+
+@router.post("/cart")
+def add_route(body: Add, user=Depends(current_user)):
+    return add_to_cart(user, body.dish_id, body.quantity)
+
+@router.post("/orders/preview")
+def preview_route(user=Depends(current_user)):
+    return preview_order(user)
+
+@router.post("/orders")
+def place_route(body: Place, user=Depends(current_user)):
+    return place_order(user, body.confirmation_id, body.confirm_large)
+
+@router.get("/orders/{order_id}")
+def track_route(order_id: int, user=Depends(current_user)):
+    return track_order(user, order_id)
+
+@router.post("/orders/{order_id}/cancel")
+def cancel_route(order_id: int, user=Depends(current_user)):
+    return cancel_order(user, order_id)

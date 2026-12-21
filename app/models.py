@@ -41,3 +41,27 @@ class User(Base):
     lat: Mapped[float]
     lng: Mapped[float]
     budget: Mapped[int]
+
+class CartItem(Base):
+    __tablename__ = "cart_items"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
+    quantity: Mapped[int]
+
+class Confirmation(Base):
+    __tablename__ = "confirmations"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    cart_hash: Mapped[str]
+    expires_at: Mapped[float]
+    used: Mapped[bool] = mapped_column(default=False)
+
+class Order(Base):
+    __tablename__ = "orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    items: Mapped[list] = mapped_column(JSON)
+    total: Mapped[float]
+    created_at: Mapped[float]
+    eta_minutes: Mapped[int]
+    cancelled: Mapped[bool] = mapped_column(default=False)
