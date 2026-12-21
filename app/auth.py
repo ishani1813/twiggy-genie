@@ -2,10 +2,11 @@ import hashlib, secrets
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from app.db import SessionLocal
 from app.models import Restaurant, User
+from app.safety import normalize
 
 router = APIRouter()
 bearer = HTTPBearer()
@@ -15,6 +16,11 @@ class Profile(BaseModel):
     allergens: list[str] = []
     city: str
     budget: int = Field(gt=0)
+
+    @field_validator("allergens")
+    @classmethod
+    def clean(cls, v):
+        return normalize(v)
 
 def digest(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
