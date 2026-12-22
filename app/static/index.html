@@ -1,86 +1,117 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Twiggy Genie</title>
 <style>
-:root{--chilli:#d9381e;--chilli-d:#b02a14;--turmeric:#f6b21b;--leaf:#1f7a3e;--ink:#231f20;--mute:#6b6560;--page:#f7f7f5;--card:#fff;--line:#e4e1dc;--bot:#fff3d4}
-@media (prefers-color-scheme:dark){:root{--ink:#f3efe9;--mute:#a79f97;--page:#1a1716;--card:#262221;--line:#3a3533;--bot:#3a2f14}}
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1b1b1b;--line:#2a2a2a;--text:#f4f4f2;--mute:#9a9a96;--blue:#007ba7;--blue-d:#00668a;--rose:#ff2d95;--ink:#0a0a0a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
-header{background:var(--chilli);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:4px solid var(--turmeric)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+header{background:var(--blue);display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:3px solid var(--rose)}
 header h1{margin:0;font-size:1.35rem;letter-spacing:-.01em;flex:1}
-header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
-header button:hover{background:rgba(255,255,255,.3)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
-input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.wrap{max-width:980px;margin:0 auto;padding:20px}
-#start{max-width:520px;margin:28px auto}
-#start h2{font-size:1.9rem;line-height:1.15;margin:0 0 4px}
-#start .sub{color:var(--mute);margin:0 0 18px}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{flex:1;padding:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--chilli);border-color:var(--chilli);color:#fff}
-.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+header button{background:rgba(10,10,10,.35);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+header button:hover{background:rgba(10,10,10,.55)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,select{font:inherit;color:var(--text);background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+input::placeholder{color:var(--mute)}
+.wrap{max-width:1020px;margin:0 auto;padding:20px}
+
+/* photo slots: a photo in /static/img/ is used if present, otherwise the gradient shows */
+.photo{background-size:cover;background-position:center;background-color:var(--panel)}
+.p-hero{background-image:linear-gradient(180deg,rgba(10,10,10,.05) 30%,rgba(10,10,10,.85)),url(/static/img/hero.jpg),linear-gradient(135deg,var(--blue),var(--rose))}
+.p-dosa{background-image:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.85)),url(/static/img/dosa.jpg),linear-gradient(135deg,#007ba7,#0a3d52)}
+.p-biryani{background-image:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.85)),url(/static/img/biryani.jpg),linear-gradient(135deg,#ff2d95,#5c1136)}
+.p-thali{background-image:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.85)),url(/static/img/thali.jpg),linear-gradient(135deg,#0a6e91,#ff2d95)}
+.p-chaat{background-image:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.85)),url(/static/img/chaat.jpg),linear-gradient(135deg,#ff2d95,#007ba7)}
+.p-dessert{background-image:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.85)),url(/static/img/dessert.jpg),linear-gradient(135deg,#7a1b4d,#007ba7)}
+
+#start{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch;margin-top:10px}
+.hero{border-radius:18px;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;border:1.5px solid var(--line)}
+.hero h2{margin:0 0 6px;font-size:2.2rem;line-height:1.1}
+.hero p{margin:0;color:#e6e6e2;max-width:34ch}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:grid;gap:4px;font-size:.9rem;color:var(--mute)}
-.go{background:var(--chilli);color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
-.go:hover{background:var(--chilli-d)}
-#error{color:var(--chilli);margin-top:10px;min-height:1.4em}
+.go{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.go:hover{background:var(--blue-d)}
+#error{color:var(--rose);margin-top:10px;min-height:1.4em}
+
 #app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
-#chat{display:flex;flex-direction:column;min-height:60vh}
+#chat{display:flex;flex-direction:column;min-height:64vh}
 #log{display:flex;flex-direction:column;gap:10px;flex:1;padding-bottom:14px}
-.hello{text-align:center;color:var(--mute);padding:30px 10px}
-.hello b{display:block;color:var(--ink);font-size:1.5rem;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.chip{border:1.5px solid var(--turmeric);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
-.chip:hover{background:var(--turmeric)}
+.hello b{display:block;font-size:1.6rem;margin-bottom:2px}
+.hello span{color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:14px 0}
+.tile{aspect-ratio:4/3;border-radius:14px;border:1.5px solid var(--line);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:flex-end;padding:10px;text-align:left}
+.tile:hover{border-color:var(--rose);transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--blue);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip:hover{background:var(--blue)}
 .msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.me{align-self:flex-end;background:var(--chilli);color:#fff;border-bottom-right-radius:4px}
-.genie{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.genie{align-self:flex-start;background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--rose);border-bottom-left-radius:4px}
 .tools{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px}
-.tool{font-size:.8rem;border-radius:999px;padding:2px 10px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-.tool.bad{border-color:var(--chilli);color:var(--chilli)}
-.note{align-self:center;color:var(--chilli);font-size:.9rem}
+.tool{font-size:.8rem;border-radius:999px;padding:2px 10px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
+.tool.bad{border-color:var(--rose);color:var(--rose)}
+.note{align-self:center;color:var(--rose);font-size:.9rem}
 .confirm{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap}
-.confirm .yes{background:var(--leaf);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
-.confirm .no{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
-#f{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:var(--page)}
+.confirm .yes{background:var(--rose);color:var(--ink);border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+.confirm .no{background:transparent;border:1.5px solid var(--line);color:var(--text);border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
+#f{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:var(--bg)}
 #m{flex:1}
-#send{background:var(--chilli);color:#fff;border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
+#send{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
 #send:disabled{opacity:.5;cursor:default}
-aside{position:sticky;top:16px;background:var(--card);padding:16px 16px 22px;border-radius:6px 6px 0 0;border:1.5px solid var(--line);border-bottom:0;
+aside{position:sticky;top:16px;background:var(--panel);padding:16px 16px 22px;border-radius:6px 6px 0 0;border:1.5px solid var(--line);border-bottom:0;
  --zig:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;-webkit-mask:var(--zig);mask:var(--zig)}
 aside h3{margin:0 0 10px;font-size:1.05rem}
 .line{display:flex;gap:6px;align-items:baseline;margin:6px 0}
-.line .n{flex:0 1 auto}.line .dots{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-3px)}.line .p{font-weight:700}
-.total{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:12px;padding-top:8px;font-weight:800;font-size:1.1rem}
+.line .dots{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-3px)}.line .p{font-weight:700}
+.total{display:flex;justify-content:space-between;border-top:2px solid var(--blue);margin-top:12px;padding-top:8px;font-weight:800;font-size:1.1rem;color:var(--rose)}
 .empty{color:var(--mute)}
-@media (max-width:760px){#app{grid-template-columns:1fr}aside{position:static;order:-1}.row{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.msg{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+header,.wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translateY(-14px) rotate(-6deg)}to{transform:translateY(14px) rotate(6deg)}}
+@media (prefers-reduced-motion:no-preference){#bg svg{animation:drift var(--d) ease-in-out var(--l) infinite alternate}}
+@media (max-width:820px){#start{grid-template-columns:1fr}.hero{min-height:230px}.hero h2{font-size:1.7rem}#app{grid-template-columns:1fr}aside{position:static;order:-1}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .18s ease-out}.tile{transition:transform .12s,border-color .12s}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
+ <symbol id="i-samosa" viewBox="0 0 64 64"><path d="M32 8L58 52H6z"/><path d="M32 8L22 52M32 8l10 44"/><path d="M14 42c6-4 10 4 18 0s12 4 18 0"/></symbol>
+ <symbol id="i-chilli" viewBox="0 0 64 64"><path d="M14 18c10-6 26 0 32 14 4 10 6 18 14 22-14 4-30-2-38-14-6-8-8-16-8-22z"/><path d="M14 18c-2-6 2-10 6-10"/></symbol>
+ <symbol id="i-plate" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="26" ry="14"/><ellipse cx="32" cy="36" rx="14" ry="6"/><path d="M20 20l6 8M32 16v8M44 20l-6 8"/></symbol>
+ <symbol id="i-chai" viewBox="0 0 64 64"><path d="M12 24h34v14c0 10-8 16-17 16s-17-6-17-16z"/><path d="M46 28h4a6 6 0 010 14h-5"/><path d="M22 14c-2-3 2-4 0-8M32 14c-2-3 2-4 0-8"/></symbol>
+ <symbol id="i-laddu" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><circle cx="24" cy="26" r="1.8"/><circle cx="36" cy="22" r="1.8"/><circle cx="40" cy="34" r="1.8"/><circle cx="26" cy="40" r="1.8"/><circle cx="33" cy="31" r="1.8"/></symbol>
+</defs></svg>
+<div id="bg" aria-hidden="true"></div>
 <header><h1>Twiggy Genie</h1>
  <span id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></span></header>
 
 <div class="wrap">
 <div id="start">
- <h2>What are you craving today?</h2>
- <p class="sub">Tell Genie in plain words. It knows your diet, your allergies and your budget.</p>
- <div class="tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
- <form id="li" class="panel">
-  <input id="le" type="email" placeholder="Email" autocomplete="username" required>
-  <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
-  <button class="go">Log in</button></form>
- <form id="su" class="panel" hidden>
-  <input id="email" type="email" placeholder="Email" autocomplete="off" required>
-  <input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required>
-  <input id="address" placeholder="Delivery address" autocomplete="street-address" minlength="5" required>
-  <div class="row"><label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
-  <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label></div>
-  <div class="row"><label>Allergens<input id="allergens" placeholder="peanut, dairy" autocomplete="off"></label>
-  <label>Budget (₹)<input id="budget" type="number" min="1" value="500"></label></div>
-  <button class="go">Create account</button></form>
- <div id="error" role="alert"></div>
+ <div class="hero photo p-hero"><h2>Hungry? Just ask.</h2><p>Tell Genie what you feel like. It already knows your diet, your allergies and your budget.</p></div>
+ <div>
+  <div class="tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
+  <form id="li" class="panel">
+   <input id="le" type="email" placeholder="Email" autocomplete="username" required>
+   <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button class="go">Log in</button></form>
+  <form id="su" class="panel" hidden>
+   <input id="email" type="email" placeholder="Email" autocomplete="off" required>
+   <input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required>
+   <input id="address" placeholder="Delivery address" autocomplete="street-address" minlength="5" required>
+   <div class="row"><label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+   <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label></div>
+   <div class="row"><label>Allergens<input id="allergens" placeholder="peanut, dairy" autocomplete="off"></label>
+   <label>Budget (₹)<input id="budget" type="number" min="1" value="500"></label></div>
+   <button class="go">Create account</button></form>
+  <div id="error" role="alert"></div>
+ </div>
 </div>
 
 <div id="app" hidden>
@@ -92,12 +123,19 @@ aside h3{margin:0 0 10px;font-size:1.05rem}
 </div>
 
 <script>
-const $=id=>document.getElementById(id);let token,history=[],pending=null,busy=false;
-const IDEAS=['Something spicy under ₹300','A light lunch','Masala dosa','Where is my order?'];
+const $=id=>document.getElementById(id);
+(function(){const spec=[['bowl',6,12,96,'blue',13,0],['chilli',88,8,80,'rose',11,-3],['samosa',20,58,84,'rose',15,-6],['chai',74,46,90,'blue',12,-2],['laddu',46,10,70,'rose',14,-8],
+ ['plate',90,72,110,'blue',16,-5],['bowl',60,78,80,'rose',10,-1],['chilli',3,84,72,'blue',12,-9],['samosa',70,22,64,'blue',14,-4],['laddu',32,86,76,'blue',13,-7],['chai',52,52,60,'rose',15,-10],['plate',10,36,70,'rose',11,-6]];
+ const bg=document.getElementById('bg');spec.forEach(([n,x,y,size,c,d,l])=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('width',size);s.setAttribute('height',size);s.style.cssText='left:'+x+'%;top:'+y+'%;color:var(--'+c+');--d:'+d+'s;--l:'+l+'s';
+  const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);bg.append(s)})})();let token,history=[],pending=null,busy=false;
+const TILES=[['Dosa','p-dosa','I would like a dosa'],['Biryani','p-biryani','I would like a biryani'],['Thali','p-thali','I would like a thali'],['Chaat','p-chaat','I would like some chaat'],['Dessert','p-dessert','I would like a dessert']];
+const IDEAS=['Something spicy under ₹300','A light lunch','Where is my order?'];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function put(e){$('log').append(e);e.scrollIntoView({block:'end'});return e}
-function hello(){const h=el('div','hello');h.append(el('b','','Hungry?'),'Try one of these, or type your own.');
- const c=el('div','chips');IDEAS.forEach(t=>{const b=el('button','chip',t);b.type='button';b.onclick=()=>say(t);c.append(b)});h.append(c);put(h)}
+function hello(){const h=el('div','hello');const b=el('b','','What are you craving?');h.append(b,el('span','','Pick a favourite, or type your own request below.'));
+ const t=el('div','tiles');TILES.forEach(([name,cls,msg])=>{const b=el('button','tile photo '+cls,name);b.type='button';b.onclick=()=>say(msg);t.append(b)});h.append(t);
+ const c=el('div','chips');IDEAS.forEach(x=>{const b=el('button','chip',x);b.type='button';b.onclick=()=>say(x);c.append(b)});h.append(c);put(h)}
 function showCart(c){const box=$('cart');box.textContent='';
  if(!c||!c.items.length){box.className='empty';box.textContent='Nothing yet. Ask Genie for a dish.';return}
  box.className='';c.items.forEach(i=>{const l=el('div','line');l.append(el('span','n',i.quantity+' × '+i.name),el('span','dots'),el('span','p','₹'+(i.price*i.quantity)));box.append(l)});

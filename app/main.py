@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from fastapi.staticfiles import StaticFiles
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from app.accounts import router as accounts_router
@@ -33,4 +34,5 @@ def me(user=Depends(current_user)):
     return {"diet": user.diet, "allergens": user.allergens,
             "city": user.city, "budget": user.budget}
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 app.mount("/", mcp_app)  # keep last: serves /mcp
