@@ -1,56 +1,132 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twiggy Genie</title>
 <style>
-body{font:16px system-ui;max-width:860px;margin:auto;padding:12px}
-main{display:flex;gap:12px;flex-wrap:wrap}section{flex:2 1 320px}aside{flex:1 1 220px;border:1px solid #ccc;border-radius:8px;padding:8px;align-self:start}
-p{white-space:pre-wrap;padding:8px;border-radius:8px;background:#8882}small{display:block;color:#888}
-input,select,button{font:inherit;padding:6px;margin:2px}
+:root{--chilli:#d9381e;--chilli-d:#b02a14;--turmeric:#f6b21b;--leaf:#1f7a3e;--ink:#231f20;--mute:#6b6560;--page:#f7f7f5;--card:#fff;--line:#e4e1dc;--bot:#fff3d4}
+@media (prefers-color-scheme:dark){:root{--ink:#f3efe9;--mute:#a79f97;--page:#1a1716;--card:#262221;--line:#3a3533;--bot:#3a2f14}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+header{background:var(--chilli);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:4px solid var(--turmeric)}
+header h1{margin:0;font-size:1.35rem;letter-spacing:-.01em;flex:1}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+header button:hover{background:rgba(255,255,255,.3)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+#start{max-width:520px;margin:28px auto}
+#start h2{font-size:1.9rem;line-height:1.15;margin:0 0 4px}
+#start .sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--chilli);border-color:var(--chilli);color:#fff}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--mute)}
+.go{background:var(--chilli);color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.go:hover{background:var(--chilli-d)}
+#error{color:var(--chilli);margin-top:10px;min-height:1.4em}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+#chat{display:flex;flex-direction:column;min-height:60vh}
+#log{display:flex;flex-direction:column;gap:10px;flex:1;padding-bottom:14px}
+.hello{text-align:center;color:var(--mute);padding:30px 10px}
+.hello b{display:block;color:var(--ink);font-size:1.5rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{border:1.5px solid var(--turmeric);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip:hover{background:var(--turmeric)}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--chilli);color:#fff;border-bottom-right-radius:4px}
+.genie{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
+.tools{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px}
+.tool{font-size:.8rem;border-radius:999px;padding:2px 10px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.tool.bad{border-color:var(--chilli);color:var(--chilli)}
+.note{align-self:center;color:var(--chilli);font-size:.9rem}
+.confirm{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap}
+.confirm .yes{background:var(--leaf);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.confirm .no{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
+#f{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:var(--page)}
+#m{flex:1}
+#send{background:var(--chilli);color:#fff;border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
+#send:disabled{opacity:.5;cursor:default}
+aside{position:sticky;top:16px;background:var(--card);padding:16px 16px 22px;border-radius:6px 6px 0 0;border:1.5px solid var(--line);border-bottom:0;
+ --zig:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;-webkit-mask:var(--zig);mask:var(--zig)}
+aside h3{margin:0 0 10px;font-size:1.05rem}
+.line{display:flex;gap:6px;align-items:baseline;margin:6px 0}
+.line .n{flex:0 1 auto}.line .dots{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-3px)}.line .p{font-weight:700}
+.total{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:12px;padding-top:8px;font-weight:800;font-size:1.1rem}
+.empty{color:var(--mute)}
+@media (max-width:760px){#app{grid-template-columns:1fr}aside{position:static;order:-1}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
-<h1>Twiggy Genie</h1>
+<header><h1>Twiggy Genie</h1>
+ <span id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></span></header>
+
+<div class="wrap">
 <div id="start">
- <form id="li"><b>Log in</b><br>
-  <input id="le" type="email" placeholder="email" autocomplete="username" required>
-  <input id="lp" type="password" placeholder="password" autocomplete="current-password" required>
-  <button>Log in</button></form>
- <form id="su"><p><b>New here? Sign up</b></p>
-  <input id="email" type="email" placeholder="email" autocomplete="off" required>
-  <input id="password" type="password" placeholder="password (8+ characters)" autocomplete="new-password" minlength="8" required>
-  <input id="address" placeholder="delivery address" autocomplete="street-address" minlength="5" required>
-  <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
-  <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
-  <input id="allergens" placeholder="allergens, e.g. peanut, dairy" autocomplete="off">
-  <label>Budget ₹<input id="budget" type="number" min="1" value="500"></label>
-  <button>Sign up</button></form>
- <div id="error"></div>
+ <h2>What are you craving today?</h2>
+ <p class="sub">Tell Genie in plain words. It knows your diet, your allergies and your budget.</p>
+ <div class="tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
+ <form id="li" class="panel">
+  <input id="le" type="email" placeholder="Email" autocomplete="username" required>
+  <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="go">Log in</button></form>
+ <form id="su" class="panel" hidden>
+  <input id="email" type="email" placeholder="Email" autocomplete="off" required>
+  <input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required>
+  <input id="address" placeholder="Delivery address" autocomplete="street-address" minlength="5" required>
+  <div class="row"><label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+  <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label></div>
+  <div class="row"><label>Allergens<input id="allergens" placeholder="peanut, dairy" autocomplete="off"></label>
+  <label>Budget (₹)<input id="budget" type="number" min="1" value="500"></label></div>
+  <button class="go">Create account</button></form>
+ <div id="error" role="alert"></div>
 </div>
-<div id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></div>
-<main><section><div id="log"></div>
- <form id="f"><input id="m" size="32" placeholder="Something spicy under ₹300" required> <button id="send" autocomplete="off" disabled>Send</button></form>
-</section><aside><b>Cart</b><div id="cart">Empty</div></aside></main>
+
+<div id="app" hidden>
+ <section id="chat"><div id="log"></div>
+  <form id="f"><input id="m" placeholder="Something spicy under ₹300" aria-label="Message" autocomplete="off" required>
+  <button id="send" autocomplete="off" disabled>Send</button></form></section>
+ <aside aria-label="Your cart"><h3>Your cart</h3><div id="cart" class="empty">Nothing yet. Ask Genie for a dish.</div></aside>
+</div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);let token,history=[],pending=null;
-function add(tag,text){const e=document.createElement(tag);e.textContent=text;$('log').append(e);e.scrollIntoView()}
+const $=id=>document.getElementById(id);let token,history=[],pending=null,busy=false;
+const IDEAS=['Something spicy under ₹300','A light lunch','Masala dosa','Where is my order?'];
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function put(e){$('log').append(e);e.scrollIntoView({block:'end'});return e}
+function hello(){const h=el('div','hello');h.append(el('b','','Hungry?'),'Try one of these, or type your own.');
+ const c=el('div','chips');IDEAS.forEach(t=>{const b=el('button','chip',t);b.type='button';b.onclick=()=>say(t);c.append(b)});h.append(c);put(h)}
+function showCart(c){const box=$('cart');box.textContent='';
+ if(!c||!c.items.length){box.className='empty';box.textContent='Nothing yet. Ask Genie for a dish.';return}
+ box.className='';c.items.forEach(i=>{const l=el('div','line');l.append(el('span','n',i.quantity+' × '+i.name),el('span','dots'),el('span','p','₹'+(i.price*i.quantity)));box.append(l)});
+ const t=el('div','total');t.append(el('span','','Total'),el('span','','₹'+c.total));box.append(t)}
 async function post(url,body){
  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:Array.isArray(d.detail)?d.detail.map(x=>x.loc.at(-1)+': '+x.msg).join('; '):'Request failed '+r.status);
+ if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:Array.isArray(d.detail)?d.detail.map(x=>x.loc.at(-1)+': '+x.msg).join('; '):'Request failed ('+r.status+')');
  return d}
+async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('bar').hidden=false;$('send').disabled=false;loadCart()}
+ try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('bar').hidden=false;$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
-async function loadCart(){
- const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(!r.ok)return;const c=await r.json();
- $('cart').innerText=c.items.length?c.items.map(i=>i.quantity+' x '+i.name).join('\n')+'\nTotal ₹'+c.total:'Empty'}
+function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
+$('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)})};
-$('new').onclick=()=>{history=[];pending=null;$('log').textContent=''};
+$('new').onclick=()=>{history=[];pending=null;$('log').textContent='';hello()};
 $('out').onclick=()=>location.reload();
-$('f').onsubmit=async ev=>{ev.preventDefault();const message=$('m').value;$('m').value='';add('p','You: '+message);$('send').disabled=true;
- try{const d=await post('/api/chat',{message,history,pending});history=d.history;pending=d.pending;
-  if(d.trace.length)add('small','Tools: '+d.trace.map(t=>t.tool+(t.ok?' ✓':' ✗')).join(', '));
-  add('p','Genie: '+d.reply);const c=d.cart;
-  $('cart').innerText=c&&c.items.length?c.items.map(i=>i.quantity+' x '+i.name).join('\n')+'\nTotal ₹'+c.total:'Empty'}
- catch(e){add('small',e.message)}$('send').disabled=false};
+async function say(message){if(busy)return;busy=true;document.querySelectorAll('.hello,.confirm').forEach(n=>n.remove());
+ put(el('div','msg me',message));$('send').disabled=true;const wait=put(el('div','note','Genie is thinking…'));
+ try{const d=await post('/api/chat',{message,history,pending});history=d.history;pending=d.pending;wait.remove();
+  if(d.trace.length){const t=el('div','tools');d.trace.forEach(x=>t.append(el('span','tool'+(x.ok?'':' bad'),x.tool.replaceAll('_',' ')+(x.ok?'':' failed'))));put(t)}
+  put(el('div','msg genie',d.reply));
+  if(pending){const c=el('div','confirm');const y=el('button','yes','Yes, place order');const n=el('button','no','Change something');
+   y.onclick=()=>say('yes');n.onclick=()=>{$('m').focus();put(el('div','note','Tell Genie what to change.'))};c.append(y,n);put(c)}
+  showCart(d.cart)}
+ catch(e){wait.remove();put(el('div','note',e.message))}
+ busy=false;$('send').disabled=false}
+$('f').onsubmit=e=>{e.preventDefault();const m=$('m').value.trim();$('m').value='';if(m)say(m)};
 </script>
