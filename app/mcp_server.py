@@ -20,6 +20,7 @@ class MenuDish(BaseModel):
     spice_level: int
     allergens: list[str]
     eta_minutes: int
+    veg_type: str = ""
 
 class Restaurant(BaseModel):
     id: str
@@ -27,9 +28,16 @@ class Restaurant(BaseModel):
     cuisine: str
     rating: float
     eta_minutes: int
+    lat: float = 0
+    lng: float = 0
     matches: list[MenuDish] = []
 
 class Menu(BaseModel):
+    id: str = ""
+    cuisine: str = ""
+    rating: float = 0
+    lat: float = 0
+    lng: float = 0
     restaurant: str
     open: bool
     dishes: list[MenuDish]

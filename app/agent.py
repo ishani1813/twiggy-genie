@@ -54,10 +54,11 @@ async def turn(mcp, body):
     history = body.history + [{"role": "user", "content": body.message}]
     pending, trace = body.pending, []
     tokens = {"in": 0, "out": 0}
+    cards = {}
 
     def done(reply):
         history.append({"role": "assistant", "content": reply})
-        return {"reply": reply, "history": history, "pending": pending, "trace": trace, "tokens": tokens}
+        return {"reply": reply, "history": history, "pending": pending, "trace": trace, "tokens": tokens, "cards": cards}
 
     # Only this code path can place an order, and only on an explicit yes.
     if pending and YES.fullmatch(body.message):
@@ -91,6 +92,10 @@ async def turn(mcp, body):
                 args = json.loads(tc["function"]["arguments"] or "{}")
                 ok, out = await call(mcp, name, args)
             trace.append({"tool": name, "ok": ok})
+            if ok and name == "search_restaurants":
+                cards["restaurants"] = out.get("result", []) if isinstance(out, dict) else out
+            if ok and name == "get_menu":
+                cards["menu"] = out
             history.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out)})
             if name == "add_to_cart":
                 preview = None

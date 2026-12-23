@@ -39,9 +39,10 @@ def search(cuisine: str | None = None, veg_only: bool = False,
             if found:
                 best = sorted(found, key=lambda d: (-d.rating, d.price))[:3]
                 results.append({"id": r.id, "name": r.name, "cuisine": r.cuisine,
-                    "rating": r.rating, "eta_minutes": min(d.prep_minutes for d in found) + travel,
+                    "rating": r.rating, "lat": r.lat, "lng": r.lng,
+                    "eta_minutes": min(d.prep_minutes for d in found) + travel,
                     "matches": [{"id": d.id, "name": d.name, "price": d.price,
-                                 "spice_level": d.spice_level, "allergens": d.allergens,
+                                 "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
                                  "eta_minutes": d.prep_minutes + travel} for d in best]
                                if words or min_spice or max_price else []})
     return sorted(results, key=lambda x: -x["rating"])[:10]
@@ -53,8 +54,9 @@ def menu(rid: str, user=Depends(current_user)):
         if not r or r.city != user.city:
             raise HTTPException(404, "Restaurant not found")
         dishes = s.scalars(select(Dish).where(Dish.restaurant_id == rid)).all()
-        return {"restaurant": r.name, "open": is_open(r), "dishes": [
+        return {"id": r.id, "restaurant": r.name, "cuisine": r.cuisine, "rating": r.rating,
+                "lat": r.lat, "lng": r.lng, "open": is_open(r), "dishes": [
             {"id": d.id, "name": d.name, "price": d.price,
-             "spice_level": d.spice_level, "allergens": d.allergens,
+             "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
              "eta_minutes": d.prep_minutes + travel_minutes(user, r)}
             for d in dishes if is_safe(d, user.diet, user.allergens)]}
