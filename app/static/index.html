@@ -88,6 +88,8 @@ header,.wrap{position:relative;z-index:1}
 .rt{flex:0 0 190px;scroll-snap-align:start;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;color:var(--text);cursor:pointer;font:inherit;padding:0}
 .rt:hover{border-color:var(--rose)}.rt .cover{height:110px}.rt .rb{padding:8px 10px;display:grid;gap:2px}
 .xm{margin-bottom:10px}
+.th{flex:0 0 56px;height:56px;border-radius:10px;background-size:cover;background-position:center}
+.th.sm{flex-basis:36px;height:36px;border-radius:8px}
 .cards{align-self:stretch}.ctitle{font-weight:800;margin:4px 0 8px}
 .map{height:240px;border-radius:14px;border:1.5px solid var(--line);margin-bottom:10px;background:var(--panel);position:relative;isolation:isolate}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
@@ -192,7 +194,7 @@ async function post(url,body,retry=true){
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');probe();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
+ try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
@@ -209,19 +211,24 @@ function addBtn(id){const b=el('button','add','Add');b.onclick=async()=>{b.disab
  setTimeout(()=>{b.textContent='Add';b.disabled=false},1500)};return b}
 function dishRow(d){const r=el('div','dish'),i=el('div','dinfo');i.append(vegMark(d.veg_type),el('span','dn',d.name));
  i.append(el('div','dmeta',(d.spice_level?'🌶'.repeat(d.spice_level):'Not spicy')+(d.allergens.length?' · contains '+d.allergens.join(', '):'')));
- r.append(i,el('b','','₹'+d.price),addBtn(d.id));return r}
+ r.append(thumb(d),i,el('b','','₹'+d.price),addBtn(d.id));return r}
 function menuCard(m){const c=el('div','menucard'),h=el('div','mhead');h.append(el('b','',m.restaurant),el('span','rating','★ '+m.rating));
  c.append(h,el('div','rmeta',m.cuisine+(m.open?' · Open now':' · Closed')));const l=el('div','mlist');m.dishes.forEach(d=>l.append(dishRow(d)));c.append(l);return c}
 const NS='http://www.w3.org/2000/svg';
-const BASE={'South Indian':['dosa'],'North Indian':['thali','biryani'],'Street Food':['chaat'],'Desserts':['dessert'],'Chinese':['hero']};
 const ICON={'South Indian':'plate','North Indian':'bowl','Chinese':'bowl','Street Food':'samosa','Desserts':'laddu'};
-const extra={};
-function probe(){Object.keys(BASE).forEach(c=>{const slug=c.toLowerCase().replace(' ','-');[2,3,4].forEach(n=>{const u='/static/img/'+slug+'-'+n+'.jpg',i=new Image();
- i.onload=()=>{(extra[c]=extra[c]||[]).push(u)};i.src=u})})}
+const CUISINE={'South Indian':['dosa','idli-vada','south-meal'],'North Indian':['biryani','tandoori'],'Chinese':['fried-rice','rice-mains'],'Street Food':['snacks'],'Desserts':['dessert']};
+const RULES=[['dessert',/cake|ice ?cream|mousse|tart|pastry|brownie|pudding|sundae|cheesecake|pavlova|meringue|dessert/i],['dosa',/dosa|uttapam|appam|pesarattu/i],['idli-vada',/idli|vada|bonda|pongal/i],['south-meal',/thali|meals|curd rice|rasam/i],['biryani',/biryani|pulao|pulav/i],['tandoori',/tandoori|tikka|kebab|kabab/i],['fried-rice',/fried rice|nasi/i],['snacks',/chaat|samosa|puri|slider|burger|sandwich|fries|hummus|platter/i]];
+const TAGS={nonveg:['veg','egg','nonveg'],eggetarian:['veg','egg'],egg:['veg','egg'],veg:['veg'],jain:['veg']};
+let MAN=[],ME={diet:'nonveg'};
+fetch('/static/img/manifest.json').then(r=>r.json()).then(m=>{MAN=m}).catch(()=>{});
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-function cover(r,i){const h=hash(r.id),pool=(BASE[r.cuisine]||['hero']).map(n=>'/static/img/'+n+'.jpg').concat(extra[r.cuisine]||[]),c=el('div','cover');
+function pick(cats,id,diet,exact){const ok=TAGS[diet]||['veg'],all=MAN.filter(m=>cats.includes(m.c)&&ok.includes(m.t)),ex=exact?all.filter(m=>m.t===diet):[],pool=ex.length?ex:all;return pool.length?'/static/img/'+pool[hash(id)%pool.length].f:null}
+function dishPhoto(d){const r=RULES.find(x=>x[1].test(d.name));return r?pick([r[0]],d.id,d.veg_type,true):null}
+function thumb(d,sm){const t=el('div','th'+(sm?' sm':'')),u=dishPhoto(d),h=hash(d.id);
+ t.style.backgroundImage=(u?'url('+u+'),':'')+'linear-gradient(135deg,hsl('+(h%360)+',60%,30%),#0a0a0a)';return t}
+function cover(r,i){const h=hash(r.id),url=pick(CUISINE[r.cuisine]||[],r.id,ME.diet),c=el('div','cover');
  c.style.setProperty('--tint','hsl('+(h%360)+' 85% 55% / .45)');
- c.style.backgroundImage='linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.8)),url('+pool[h%pool.length]+'),linear-gradient(135deg,hsl('+(h%360)+',70%,35%),#0a0a0a)';
+ c.style.backgroundImage=(url?'linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.8)),url('+url+'),':'')+'linear-gradient(135deg,hsl('+(h%360)+',70%,35%),#0a0a0a)';
  c.append(el('span','pin',String(i+1)));const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');
  s.setAttribute('class','stk');s.setAttribute('viewBox','0 0 64 64');u.setAttribute('href','#i-'+(ICON[r.cuisine]||'chai'));s.append(u);c.append(s);return c}
 function view(name){const ex=name==='explore';$('chat').hidden=ex;$('explore').hidden=!ex;$('v-chat').setAttribute('aria-selected',!ex);$('v-explore').setAttribute('aria-selected',ex);if(ex&&!$('explore').dataset.done)loadExplore()}
@@ -237,7 +244,7 @@ $('v-chat').onclick=()=>view('chat');$('v-explore').onclick=()=>view('explore');
 function restCard(r,i){const c=el('div','rcard');c.id='r-'+r.id;const img=cover(r,i);img.classList.add('rimg');
  const b=el('div','rbody'),top=el('div','rtop');top.append(el('span','rname',r.name),el('span','rating','★ '+r.rating));
  b.append(top,el('div','rmeta',r.cuisine+' · '+r.eta_minutes+' min'));
- (r.matches||[]).forEach(d=>{const m=el('div','match');m.append(vegMark(d.veg_type),el('span','mn',d.name),el('b','','₹'+d.price),addBtn(d.id));b.append(m)});
+ (r.matches||[]).forEach(d=>{const m=el('div','match');m.append(thumb(d,1),vegMark(d.veg_type),el('span','mn',d.name),el('b','','₹'+d.price),addBtn(d.id));b.append(m)});
  const v=el('button','menu','View full menu');v.onclick=async()=>{v.disabled=true;try{put(menuCard(await get('/api/restaurants/'+r.id+'/menu')))}catch(e){put(el('div','note',e.message))}v.disabled=false};
  b.append(v);c.append(img,b);return c}
 function mapBlock(list){const box=el('div','map');

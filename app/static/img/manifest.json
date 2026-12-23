@@ -1,0 +1,147 @@
+[
+{
+"f": "dessert-1.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "dessert-2.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "dessert-3.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "dosa-1.jpg",
+"c": "dosa",
+"t": "veg"
+},
+{
+"f": "fried-rice-1.jpg",
+"c": "fried-rice",
+"t": "nonveg"
+},
+{
+"f": "snacks-1.jpg",
+"c": "snacks",
+"t": "veg"
+},
+{
+"f": "biryani-1.jpg",
+"c": "biryani",
+"t": "nonveg"
+},
+{
+"f": "dessert-4.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "dessert-5.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "fried-rice-2.jpg",
+"c": "fried-rice",
+"t": "egg"
+},
+{
+"f": "biryani-2.jpg",
+"c": "biryani",
+"t": "veg"
+},
+{
+"f": "biryani-3.jpg",
+"c": "biryani",
+"t": "nonveg"
+},
+{
+"f": "dosa-2.jpg",
+"c": "dosa",
+"t": "veg"
+},
+{
+"f": "dosa-3.jpg",
+"c": "dosa",
+"t": "veg"
+},
+{
+"f": "snacks-2.jpg",
+"c": "snacks",
+"t": "nonveg"
+},
+{
+"f": "biryani-4.jpg",
+"c": "biryani",
+"t": "nonveg"
+},
+{
+"f": "dosa-4.jpg",
+"c": "dosa",
+"t": "veg"
+},
+{
+"f": "rice-mains-1.jpg",
+"c": "rice-mains",
+"t": "nonveg"
+},
+{
+"f": "biryani-5.jpg",
+"c": "biryani",
+"t": "nonveg"
+},
+{
+"f": "tandoori-1.jpg",
+"c": "tandoori",
+"t": "nonveg"
+},
+{
+"f": "dessert-6.jpg",
+"c": "dessert",
+"t": "veg"
+},
+{
+"f": "fried-rice-3.jpg",
+"c": "fried-rice",
+"t": "nonveg"
+},
+{
+"f": "dosa-5.jpg",
+"c": "dosa",
+"t": "veg"
+},
+{
+"f": "idli-vada-1.jpg",
+"c": "idli-vada",
+"t": "veg"
+},
+{
+"f": "snacks-3.jpg",
+"c": "snacks",
+"t": "veg"
+},
+{
+"f": "south-meal-1.jpg",
+"c": "south-meal",
+"t": "veg"
+},
+{
+"f": "idli-vada-2.jpg",
+"c": "idli-vada",
+"t": "veg"
+},
+{
+"f": "biryani-6.jpg",
+"c": "biryani",
+"t": "nonveg"
+},
+{
+"f": "idli-vada-3.jpg",
+"c": "idli-vada",
+"t": "veg"
+}
+]
