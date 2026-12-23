@@ -17,7 +17,7 @@ def travel_minutes(u, r):
 def search(cuisine: str | None = None, veg_only: bool = False,
            max_price: float | None = None, min_rating: float = 0,
            max_eta: int | None = None, user=Depends(current_user),
-           dish: str | None = None, min_spice: int = 0):
+           dish: str | None = None, min_spice: int = 0, limit: int = 10):
     q = select(Restaurant).where(Restaurant.city == user.city,
                                  Restaurant.rating >= min_rating)
     if cuisine:
@@ -45,7 +45,7 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                                  "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
                                  "eta_minutes": d.prep_minutes + travel} for d in best]
                                if words or min_spice or max_price else []})
-    return sorted(results, key=lambda x: -x["rating"])[:10]
+    return sorted(results, key=lambda x: -x["rating"])[:min(max(limit, 1), 50)]
 
 @router.get("/restaurants/{rid}/menu")
 def menu(rid: str, user=Depends(current_user)):

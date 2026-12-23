@@ -76,6 +76,16 @@ aside h3{margin:0 0 10px;font-size:1.05rem}
 #bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #bg svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
 header,.wrap{position:relative;z-index:1}
+.cover{position:relative;background-size:cover;background-position:center;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:soft-light}
+.cover .pin{position:absolute;top:8px;left:8px;background:var(--rose);color:var(--ink);font-weight:800;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.stk{position:absolute;right:8px;bottom:8px;width:36px;height:36px;padding:6px;border-radius:50%;background:rgba(10,10,10,.72);stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#views{margin-bottom:14px;max-width:420px}
+.rail-title{font-weight:800;margin:16px 0 6px}
+.rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.rt{flex:0 0 190px;scroll-snap-align:start;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;color:var(--text);cursor:pointer;font:inherit;padding:0}
+.rt:hover{border-color:var(--rose)}.rt .cover{height:110px}.rt .rb{padding:8px 10px;display:grid;gap:2px}
+.xm{margin-bottom:10px}
 .cards{align-self:stretch}.ctitle{font-weight:800;margin:4px 0 8px}
 .map{height:240px;border-radius:14px;border:1.5px solid var(--line);margin-bottom:10px;background:var(--panel);position:relative;isolation:isolate}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
@@ -142,10 +152,12 @@ button.tool.link{cursor:pointer;border-color:var(--blue);color:var(--text)}
  </div>
 </div>
 
+<div id="views" class="tabs" hidden><button id="v-chat" aria-selected="true">Ask Genie</button><button id="v-explore" aria-selected="false">Explore your city</button></div>
 <div id="app" hidden>
  <section id="chat"><div id="log"></div>
   <form id="f"><input id="m" placeholder="Something spicy under ₹300" aria-label="Message" autocomplete="off" required>
   <button id="send" autocomplete="off" disabled>Send</button></form></section>
+ <section id="explore" hidden></section>
  <aside aria-label="Your cart"><h3>Your cart</h3><div id="cart" class="empty">Nothing yet. Ask Genie for a dish.</div></aside>
 </div>
 </div>
@@ -178,7 +190,7 @@ async function post(url,body,retry=true){
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('bar').hidden=false;$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
+ try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');probe();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
@@ -198,7 +210,29 @@ function dishRow(d){const r=el('div','dish'),i=el('div','dinfo');i.append(vegMar
  r.append(i,el('b','','₹'+d.price),addBtn(d.id));return r}
 function menuCard(m){const c=el('div','menucard'),h=el('div','mhead');h.append(el('b','',m.restaurant),el('span','rating','★ '+m.rating));
  c.append(h,el('div','rmeta',m.cuisine+(m.open?' · Open now':' · Closed')));const l=el('div','mlist');m.dishes.forEach(d=>l.append(dishRow(d)));c.append(l);return c}
-function restCard(r,i){const c=el('div','rcard');c.id='r-'+r.id;const img=el('div','rimg photo '+(PHOTO[r.cuisine]||'p-hero'));img.append(el('span','pin',String(i+1)));
+const NS='http://www.w3.org/2000/svg';
+const BASE={'South Indian':['dosa'],'North Indian':['thali','biryani'],'Street Food':['chaat'],'Desserts':['dessert'],'Chinese':['hero']};
+const ICON={'South Indian':'plate','North Indian':'bowl','Chinese':'bowl','Street Food':'samosa','Desserts':'laddu'};
+const extra={};
+function probe(){Object.keys(BASE).forEach(c=>{const slug=c.toLowerCase().replace(' ','-');[2,3,4].forEach(n=>{const u='/static/img/'+slug+'-'+n+'.jpg',i=new Image();
+ i.onload=()=>{(extra[c]=extra[c]||[]).push(u)};i.src=u})})}
+const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function cover(r,i){const h=hash(r.id),pool=(BASE[r.cuisine]||['hero']).map(n=>'/static/img/'+n+'.jpg').concat(extra[r.cuisine]||[]),c=el('div','cover');
+ c.style.setProperty('--tint','hsl('+(h%360)+' 85% 55% / .45)');
+ c.style.backgroundImage='linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.8)),url('+pool[h%pool.length]+'),linear-gradient(135deg,hsl('+(h%360)+',70%,35%),#0a0a0a)';
+ c.append(el('span','pin',String(i+1)));const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');
+ s.setAttribute('class','stk');s.setAttribute('viewBox','0 0 64 64');u.setAttribute('href','#i-'+(ICON[r.cuisine]||'chai'));s.append(u);c.append(s);return c}
+function view(name){const ex=name==='explore';$('chat').hidden=ex;$('explore').hidden=!ex;$('v-chat').setAttribute('aria-selected',!ex);$('v-explore').setAttribute('aria-selected',ex);if(ex&&!$('explore').dataset.done)loadExplore()}
+async function loadExplore(){const box=$('explore');box.textContent='';box.append(el('div','note','Loading your city…'));
+ try{const list=await get('/api/restaurants?limit=50');box.textContent='';box.append(el('div','ctitle',list.length+' open kitchens in your city'),mapBlock(list));
+  const xm=el('div','xm');box.append(xm);const by={};list.forEach((r,i)=>{(by[r.cuisine]=by[r.cuisine]||[]).push([r,i])});
+  Object.entries(by).forEach(([cu,rs])=>{box.append(el('div','rail-title',cu));const rail=el('div','rail');
+   rs.forEach(([r,i])=>{const t=el('button','rt');t.append(cover(r,i));const b=el('div','rb'),top=el('div','rtop');top.append(el('span','rname',r.name),el('span','rating','★ '+r.rating));
+    b.append(top,el('div','rmeta',r.eta_minutes+' min'));t.append(b);
+    t.onclick=async()=>{try{xm.textContent='';xm.append(menuCard(await get('/api/restaurants/'+r.id+'/menu')));xm.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){xm.textContent=e.message}};rail.append(t)});box.append(rail)});
+  box.dataset.done=1}catch(e){box.textContent=e.message}}
+$('v-chat').onclick=()=>view('chat');$('v-explore').onclick=()=>view('explore');
+function restCard(r,i){const c=el('div','rcard');c.id='r-'+r.id;const img=cover(r,i);img.classList.add('rimg');
  const b=el('div','rbody'),top=el('div','rtop');top.append(el('span','rname',r.name),el('span','rating','★ '+r.rating));
  b.append(top,el('div','rmeta',r.cuisine+' · '+r.eta_minutes+' min'));
  (r.matches||[]).forEach(d=>{const m=el('div','match');m.append(vegMark(d.veg_type),el('span','mn',d.name),el('b','','₹'+d.price),addBtn(d.id));b.append(m)});
