@@ -76,6 +76,8 @@ aside h3{margin:0 0 10px;font-size:1.05rem}
 #bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #bg svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
 header,.wrap{position:relative;z-index:1}
+.lab{display:grid;gap:4px;font-size:.9rem;color:var(--mute)}
+.alg{display:flex;flex-wrap:wrap;gap:6px}.alg label{display:flex;gap:5px;align-items:center;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--text)}
 .cover{position:relative;background-size:cover;background-position:center;overflow:hidden}
 .cover::before{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:soft-light}
 .cover .pin{position:absolute;top:8px;left:8px;background:var(--rose);color:var(--ink);font-weight:800;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
@@ -145,7 +147,7 @@ button.tool.link{cursor:pointer;border-color:var(--blue);color:var(--text)}
    <input id="address" placeholder="Delivery address" autocomplete="street-address" minlength="5" required>
    <div class="row"><label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
    <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label></div>
-   <div class="row"><label>Allergens<input id="allergens" placeholder="peanut, dairy" autocomplete="off"></label>
+   <div class="row"><div class="lab">Allergens<div id="allergens" class="alg"><label><input type="checkbox" value="peanut">Peanut</label><label><input type="checkbox" value="tree_nut">Tree nut</label><label><input type="checkbox" value="dairy">Dairy</label><label><input type="checkbox" value="egg">Egg</label><label><input type="checkbox" value="gluten">Gluten</label><label><input type="checkbox" value="shellfish">Shellfish</label><label><input type="checkbox" value="soy">Soy</label></div></div>
    <label>Budget (₹)<input id="budget" type="number" min="1" value="500"></label></div>
    <button class="go">Create account</button></form>
   <div id="error" role="alert"></div>
@@ -196,7 +198,7 @@ function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAt
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
- allergens:$('allergens').value.split(',').map(s=>s.trim()).filter(Boolean)})};
+ allergens:[...document.querySelectorAll('#allergens input:checked')].map(x=>x.value)})};
 $('new').onclick=()=>{history=[];pending=null;$('log').textContent='';hello()};
 $('out').onclick=()=>location.reload();
 const PHOTO={'South Indian':'p-dosa','North Indian':'p-thali','Street Food':'p-chaat','Desserts':'p-dessert','Chinese':'p-biryani'};
