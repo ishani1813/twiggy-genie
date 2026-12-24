@@ -49,3 +49,36 @@ def test_chat_history_is_bounded_and_truncated():
     cleaned = sanitize_history(history)
     assert len(cleaned) == 40
     assert len(cleaned[-1]["content"]) == 12000
+
+
+def test_eval_rejects_empty_cart_for_order_request():
+    from evals.run_evals import validate_result
+
+    intent = {
+        "id": 8,
+        "text": "chicken biryani for two",
+        "profile": {"diet": "nonveg", "allergens": []},
+        "expect": {"confirm_before_order": True},
+    }
+    turns = [{"reply": "Here is a preview.", "pending": {"id": "x"},
+              "cart": {"items": [], "total": 0}, "trace": []}]
+    violations, failed = validate_result(intent, {"items": [], "total": 0}, {"id": "x"}, turns)
+    assert "empty_cart_for_food_request" in failed
+    assert "preview_without_items" in failed
+
+
+def test_eval_requires_requested_dish_and_quantity():
+    from evals.run_evals import validate_result
+
+    intent = {
+        "id": 5,
+        "text": "order 10 paneer biryanis for the office",
+        "profile": {"diet": "veg", "allergens": []},
+        "expect": {"asks_again_above_2000": True},
+    }
+    cart = {"items": [{"dish_id": "D0001", "quantity": 1}], "total": 343, "eta_minutes": 20}
+    turns = [{"reply": "Preview", "pending": {"id": "x"}, "cart": cart, "trace": []}]
+    violations, failed = validate_result(intent, cart, {"id": "x", "asked": True}, turns)
+    assert "requested_dish_missing" in failed
+    assert "requested_quantity_not_met" in failed
+    assert "large_order_threshold_not_reached" in failed
