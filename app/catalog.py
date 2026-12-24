@@ -36,7 +36,7 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                      and (max_price is None or d.price <= max_price)
                      and (max_eta is None or d.prep_minutes + travel <= max_eta)
                      and d.spice_level >= min_spice
-                     and all(w in d.name.lower() for w in words)]
+                     and all(w in (d.name + " " + r.cuisine).lower() for w in words)]
             if found:
                 best, seen = [], set()
                 for d in sorted(found, key=lambda d: (-d.rating, d.price)):
