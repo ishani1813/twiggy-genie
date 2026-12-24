@@ -9,6 +9,32 @@ from app.safety import is_open, is_safe
 
 router = APIRouter(prefix="/api")
 
+# Natural-language category matching: the data stores individual dish names,
+# such as "Rasmalai", rather than a literal "Dessert" category.
+_CATEGORY_PATTERNS = {
+    "dessert": re.compile(
+        r"gulab|jamun|rasmalai|kheer|halwa|laddu|jalebi|chikki|"
+        r"cake|ice\s*cream|mousse|tart|pastry|brownie|pudding|"
+        r"sundae|cheesecake|pavlova|meringue|dessert|kulfi|barfi|"
+        r"payasam|mishti|sweet", re.I
+    ),
+}
+_QUERY_STOP_WORDS = {"in", "a", "an", "the", "for", "of", "some", "any", "please", "show", "me"}
+
+def dish_query_matches(name: str, cuisine: str, query: str | None) -> bool:
+    """Match dish names, cuisine words, and common natural-language categories."""
+    words = [w for w in re.findall(r"[a-z0-9]+", (query or "").lower())
+             if w not in _QUERY_STOP_WORDS]
+    if not words:
+        return True
+    text = f"{name} {cuisine}".lower()
+    for category, pattern in _CATEGORY_PATTERNS.items():
+        if category in words:
+            if not pattern.search(name):
+                return False
+            words.remove(category)
+    return all(word in text for word in words)
+
 def travel_minutes(u, r):
     a = (sin(radians(r.lat - u.lat) / 2) ** 2 + cos(radians(u.lat))
          * cos(radians(r.lat)) * sin(radians(r.lng - u.lng) / 2) ** 2)
@@ -30,13 +56,12 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                 continue
             diet = "veg" if veg_only and user.diet != "jain" else user.diet
             travel = travel_minutes(user, r)
-            words = (dish or "").lower().split()
             found = [d for d in s.scalars(select(Dish).where(Dish.restaurant_id == r.id))
                      if is_safe(d, diet, user.allergens)
                      and (max_price is None or d.price <= max_price)
                      and (max_eta is None or d.prep_minutes + travel <= max_eta)
                      and d.spice_level >= min_spice
-                     and all(w in (d.name + " " + r.cuisine).lower() for w in words)]
+                     and dish_query_matches(d.name, r.cuisine, dish)]
             if found:
                 best, seen = [], set()
                 for d in sorted(found, key=lambda d: (-d.rating, d.price)):
