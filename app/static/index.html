@@ -104,7 +104,13 @@ header,.wrap{position:relative;z-index:1}
 .rname{font-weight:800}
 .rating{background:var(--rose);color:var(--ink);font-weight:800;border-radius:6px;padding:1px 8px;font-size:.85rem;white-space:nowrap}
 .rmeta,.dmeta{color:var(--mute);font-size:.88rem}
-.match,.dish{display:flex;gap:8px;align-items:center}
+.match,.dish{display:flex;gap:10px;align-items:center}
+.match .mn{overflow-wrap:anywhere}
+.match b{white-space:nowrap;margin-left:4px}
+.match .add{flex:none;margin-left:4px}
+.dish .dinfo{overflow-wrap:anywhere}
+.dish> b{white-space:nowrap;margin-left:6px}
+.dish .add{flex:none;margin-left:6px}
 .mn,.dinfo{flex:1;min-width:0}
 .veg{width:14px;height:14px;border:2px solid;border-radius:3px;display:inline-grid;place-items:center;flex:none;margin-right:6px;vertical-align:middle}
 .veg::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -545,7 +551,8 @@ const $=id=>document.getElementById(id);
   const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);bg.append(s)})})();let token,history=[],pending=null,busy=false;
 const TILES=[['Dosa','p-dosa','I would like a dosa'],['Biryani','p-biryani','I would like a biryani'],['Thali','p-thali','I would like a thali'],['Chaat','p-chaat','I would like some chaat'],['Dessert','p-dessert','I would like a dessert']];
 const IDEAS=['A comforting meal under ₹300','Something spicy and satisfying','Show me the best-rated dishes','Track my latest order'];
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=decodeEntities(String(text));return e}
+function decodeEntities(value){const t=document.createElement('textarea');t.innerHTML=value;return t.value}
 function put(e){$('log').append(e);e.scrollIntoView({block:'end'});return e}
 function hello(){const h=el('div','hello');const b=el('b','','A little hungry? Let’s fix that.');h.append(b,el('span','','Choose a craving to get started, or tell Genie exactly what you’re in the mood for.'));
  const t=el('div','tiles');TILES.forEach(([name,cls,msg])=>{const b=el('button','tile photo '+cls,name);b.type='button';b.onclick=()=>say(msg);t.append(b)});h.append(t);
