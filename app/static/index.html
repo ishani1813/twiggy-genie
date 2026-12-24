@@ -681,7 +681,7 @@ $('auth-close').onclick=closeAuth;$('auth-x').onclick=closeAuth;document.addEven
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:[...document.querySelectorAll('#allergens input:checked')].map(x=>x.value)})};
-$('new').onclick=()=>{history=[];pending=null;$('log').textContent='';hello()};
+$('new').onclick=()=>{view('chat');$('app').scrollIntoView({behavior:'smooth',block:'start'});$('m').focus()};
 $('out').onclick=()=>location.reload();
 const PHOTO={'South Indian':'p-dosa','North Indian':'p-thali','Street Food':'p-chaat','Desserts':'p-dessert','Chinese':'p-biryani'};
 const VEG={veg:'v',egg:'e',nonveg:'n'};
@@ -742,7 +742,7 @@ async function loadOrders(){
    card.append(items);
    const bottom=el('div','order-card-bottom'),total=el('span','order-total','Total ₹'+o.total+' · ETA '+o.eta_minutes+' min');
    const actions=el('div','order-actions'),track=el('button','','Track status');track.type='button';
-   track.onclick=async()=>{track.disabled=true;try{const latest=await get('/api/orders/'+o.order_id);status.textContent=latest.status.replaceAll('_',' ');status.classList.toggle('cancelled',latest.status==='CANCELLED')}catch(e){put(el('div','note',e.message))}finally{track.disabled=false}};
+   track.onclick=async()=>{track.disabled=true;const oldLabel=track.textContent;track.textContent='Checking…';try{const latest=await get('/api/orders/'+o.order_id);status.textContent=latest.status.replaceAll('_',' ');status.classList.toggle('cancelled',latest.status==='CANCELLED');let detail=card.querySelector('.order-track-detail');if(!detail){detail=el('div','order-date order-track-detail');card.insertBefore(detail,bottom)}detail.textContent='Latest status: '+latest.status.replaceAll('_',' ')+' · Last checked '+new Date().toLocaleTimeString()}catch(e){let detail=card.querySelector('.order-track-detail');if(!detail){detail=el('div','order-date order-track-detail');card.insertBefore(detail,bottom)}detail.textContent='Could not refresh tracking: '+e.message}finally{track.disabled=false;track.textContent=oldLabel}};
    actions.append(track);bottom.append(total,actions);card.append(bottom);list.append(card);
   });
  }catch(e){list.append(el('div','orders-empty','Could not load your orders: '+e.message))}
