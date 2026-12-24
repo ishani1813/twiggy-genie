@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Twiggy Genie</title>
 <link rel="stylesheet" href="/static/vendor/leaflet.css">
 <style>
@@ -122,6 +122,130 @@ button.tool.link{cursor:pointer;border-color:var(--blue);color:var(--text)}
 @media (prefers-reduced-motion:no-preference){#bg svg{animation:drift var(--d) ease-in-out var(--l) infinite alternate}}
 @media (max-width:820px){#start{grid-template-columns:1fr}.hero{min-height:230px}.hero h2{font-size:1.7rem}#app{grid-template-columns:1fr}aside{position:static;order:-1}.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.msg{animation:in .18s ease-out}.tile{transition:transform .12s,border-color .12s}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+
+/* ===== Twiggy Genie visual refresh: warm, editorial food-commerce UI ===== */
+:root{
+ --bg:#fffaf4;--panel:#ffffff;--panel2:#fff4e8;--line:#f0e2d4;
+ --text:#29231f;--mute:#81766d;--blue:#f36b3f;--blue-d:#dc542d;
+ --rose:#f36b3f;--ink:#fff;--brand:#f36b3f;--green:#258653;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+body::before{display:none}
+#bg svg{opacity:.035}
+header{
+ position:sticky;top:0;z-index:20;background:rgba(255,250,244,.94);
+ backdrop-filter:blur(18px);border:0;border-bottom:1px solid var(--line);
+ padding:14px max(22px,calc((100vw - 1180px)/2));box-shadow:0 4px 24px rgba(80,48,24,.04)
+}
+header h1{font-size:1.38rem;font-weight:850;letter-spacing:-.055em;color:#29231f;display:flex;align-items:center;gap:10px}
+header h1:before{content:"✦";display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:white;font-size:1.1rem;box-shadow:0 5px 12px #f36b3f40}
+header button{background:#fff0e7;color:#9d4529;border:1px solid #f6d4c3;padding:8px 15px;font-weight:700}
+header button:hover{background:#ffe2d3}
+.wrap{max-width:1180px;padding:32px 24px 60px}
+button,input,select{font-family:inherit}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f7a17f;outline-offset:3px}
+input,select{background:#fff;border:1px solid #e9ddd2;border-radius:12px;color:var(--text);padding:12px 14px}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px #f36b3f18;outline:0}
+input::placeholder{color:#a99e95}
+#start{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:34px;margin:18px auto 0;max-width:1120px;align-items:center}
+.hero{
+ min-height:540px;padding:42px;border:0;border-radius:28px;overflow:hidden;position:relative;
+ background-image:linear-gradient(0deg,rgba(26,18,13,.82) 0%,rgba(26,18,13,.12) 65%,rgba(26,18,13,.04) 100%),url(/static/img/hero.jpg),linear-gradient(135deg,#f9a36f,#b94b2c);
+ background-size:cover;background-position:center;
+ box-shadow:0 24px 60px rgba(88,48,25,.16)
+}
+.hero:after{content:"FRESH • DELICIOUS • DELIVERED";position:absolute;top:24px;left:28px;color:#fff;background:#ffffff25;border:1px solid #ffffff55;border-radius:999px;padding:8px 13px;font-size:.68rem;font-weight:800;letter-spacing:.13em;backdrop-filter:blur(8px)}
+.hero h2{font-size:clamp(2.7rem,5vw,4.7rem);line-height:.99;letter-spacing:-.065em;max-width:9ch;color:white;margin:0 0 14px;text-wrap:balance}
+.hero p{font-size:1.04rem;color:#fff;max-width:35ch;line-height:1.65}
+.tabs{gap:8px;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;color:#76695f;border-radius:999px;padding:11px 16px;font-size:.92rem;font-weight:750}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px #f36b3f35}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;gap:13px;box-shadow:0 18px 50px rgba(80,48,24,.07)}
+.go,#send{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:800;box-shadow:0 8px 18px #f36b3f30}
+.go:hover,#send:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 11px 22px #f36b3f3b}
+#error{color:#c23f32;font-size:.9rem}
+#views{margin:8px 0 22px;max-width:460px}
+#app{grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+#chat{min-width:0;min-height:68vh;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 35px rgba(80,48,24,.045)}
+.hello b{font-size:1.8rem;letter-spacing:-.045em;color:#302720}
+.hello span,.rmeta,.dmeta{color:var(--mute)}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;margin:20px 0}
+.tile{aspect-ratio:1.18;border:0;border-radius:18px;padding:14px;font-size:1.02rem;text-shadow:0 2px 12px #0009;box-shadow:inset 0 -70px 55px -45px #1c100d99,0 8px 20px #4a2d1d12}
+.tile:hover{border:0;transform:translateY(-4px);box-shadow:0 14px 25px #4a2d1d20}
+.p-dosa{background-image:linear-gradient(0deg,#26150dc9,transparent 70%),url(/static/img/dosa.jpg),linear-gradient(135deg,#df9b55,#7e472b)}
+.p-biryani{background-image:linear-gradient(0deg,#26150dc9,transparent 70%),url(/static/img/biryani.jpg),linear-gradient(135deg,#c87936,#653c22)}
+.p-thali{background-image:linear-gradient(0deg,#26150dc9,transparent 70%),url(/static/img/thali.jpg),linear-gradient(135deg,#d9a34e,#80522b)}
+.p-chaat{background-image:linear-gradient(0deg,#26150dc9,transparent 70%),url(/static/img/chaat.jpg),linear-gradient(135deg,#e88a45,#91432d)}
+.p-dessert{background-image:linear-gradient(0deg,#26150dc9,transparent 70%),url(/static/img/dessert.jpg),linear-gradient(135deg,#d78b9d,#75415b)}
+.chips{gap:9px}
+.chip{border:1px solid #f2d5c6;background:#fff8f3;color:#a34d2d;padding:9px 15px;font-size:.9rem;font-weight:650}
+.chip:hover{background:#ffeadf;border-color:#f2b99f}
+.msg{border-radius:18px;padding:13px 16px;line-height:1.6}
+.me{background:#fff0e7;color:#6d321f;border:1px solid #f8d7c6;border-bottom-right-radius:5px}
+.genie{background:#fffaf5;border:1px solid #f0e2d4;border-left:4px solid var(--brand);color:#342b24;border-bottom-left-radius:5px}
+.note{color:#a75a39}
+.tool{background:#fff6ef;border:1px solid #f2dfd2;color:#806f62}
+.tool.link{border-color:#edb99f;color:#a34d2d}
+.confirm .yes{background:var(--brand);color:#fff;border-radius:11px}
+.confirm .no{background:#fff;border:1px solid var(--line);color:#62564d;border-radius:11px}
+#f{background:#fff;border-top:1px solid #f4e9df;padding:14px 0 0}
+#m{background:#fffaf6;border-radius:14px}
+#send{border-radius:13px;padding:0 23px}
+aside{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;mask:none;-webkit-mask:none;box-shadow:0 12px 35px rgba(80,48,24,.06)}
+aside h3{font-size:1.15rem;letter-spacing:-.02em}
+.total{border-top:1px solid #f0d8c9;color:#b84e2c}
+.line .dots{border-color:#e6d8cc}
+#explore .ctitle{font-size:1.18rem;letter-spacing:-.025em}
+.rail-title{font-size:1.08rem;letter-spacing:-.02em;margin-top:24px}
+.rt{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #4a2d1d0a}
+.rt:hover{border-color:#efb69c;transform:translateY(-2px)}
+.rt .cover{height:128px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(80,48,24,.045)}
+.rimg{min-height:160px}
+.rbody{padding:15px;gap:8px}
+.rname{font-size:1rem;color:#302720}
+.rating{background:#e7f5eb;color:#247345;border-radius:7px;padding:3px 8px}
+.add{background:#fff;border:1px solid #edb99f;color:#bd542f;border-radius:9px;padding:5px 14px}
+.add:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.menu{border:1px solid #edb99f;color:#a34d2d;border-radius:9px;padding:7px 13px}
+.menu:hover{background:#fff0e7}
+.menucard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}
+.dish{border-color:#f1e8e0;padding-top:13px}
+.th{border-radius:11px}
+.map{border-radius:18px;border-color:var(--line);overflow:hidden}
+#explore{min-width:0}
+@media(max-width:900px){
+ #start{grid-template-columns:1fr;max-width:720px;gap:24px}
+ .hero{min-height:370px}
+ #app{grid-template-columns:1fr}
+ aside{position:static;order:0}
+}
+@media(max-width:600px){
+ header{padding:11px 16px}
+ header h1{font-size:1.18rem}
+ header h1:before{width:32px;height:32px}
+ .wrap{padding:20px 14px 38px}
+ #start{margin-top:4px}
+ .hero{min-height:310px;padding:25px;border-radius:22px}
+ .hero:after{top:17px;left:18px;font-size:.58rem}
+ .hero h2{font-size:2.7rem}
+ .panel{padding:18px;border-radius:18px}
+ .tabs button{padding:9px 12px;font-size:.85rem}
+ #chat{padding:15px;border-radius:18px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tile{aspect-ratio:1.15}
+ .rcard{grid-template-columns:104px minmax(0,1fr)}
+ .rimg{min-height:140px}
+ .rbody{padding:10px;gap:6px}
+ .match{flex-wrap:wrap}
+ .match .mn{min-width:80px}
+ #f{gap:7px}
+ #send{padding:0 15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
