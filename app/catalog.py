@@ -93,7 +93,7 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                     "matches": [{"id": d.id, "name": d.name, "price": d.price,
                                  "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
                                  "eta_minutes": d.prep_minutes + travel} for d in best]
-                               if dish or min_spice or max_price is not None or max_eta is not None else []})
+                               })
     return sorted(results, key=lambda x: -x["rating"])[:min(max(limit, 1), 50)]
 
 @router.get("/restaurants/{rid}/menu")
