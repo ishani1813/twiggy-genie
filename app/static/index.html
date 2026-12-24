@@ -395,6 +395,75 @@ body{background:#fffaf4!important}
 #promise{margin-top:18px}
 @media(max-width:850px){.landing{min-height:0}.hero-art{margin-top:8px}}
 
+
+/* Layout correction: keep the hero copy and photo collage in real grid columns */
+#start.landing{
+ position:relative!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+ align-items:center!important;
+ gap:clamp(28px,5vw,76px)!important;
+ width:min(1160px,calc(100% - 48px))!important;
+ max-width:1160px!important;
+ min-height:640px!important;
+ margin:26px auto 18px!important;
+ padding:54px 0 40px!important;
+}
+#start .hero-copy{
+ position:relative!important;z-index:3!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ padding:20px 0!important;
+}
+#start .hero-copy .hero-kicker{margin:0 0 24px!important}
+#start .hero-copy h2{
+ max-width:12ch!important;width:100%!important;
+ font-size:clamp(3.5rem,5.2vw,5.35rem)!important;
+ line-height:.99!important;letter-spacing:-.075em!important;
+ margin:0 0 22px!important;
+}
+#start .hero-copy p{max-width:43ch!important;font-size:1.04rem!important;line-height:1.72!important}
+#start .hero-proof{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ flex-wrap:wrap!important;margin:24px 0 0!important;
+ width:100%!important;color:#7a5b49!important;font-size:.78rem!important;font-weight:750!important;
+}
+#start .hero-proof span{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:auto!important;height:auto!important;min-height:34px!important;
+ padding:7px 11px!important;border:1px solid #f1d8c8!important;
+ border-radius:999px!important;background:#fff!important;color:#795b49!important;
+ line-height:1.35!important;white-space:normal!important;
+}
+#start .hero-cta{margin-top:26px!important;position:relative!important;z-index:4!important}
+#start .hero-art{
+ position:relative!important;inset:auto!important;
+ width:100%!important;height:540px!important;min-width:0!important;
+ margin:0!important;align-self:center!important;pointer-events:none!important;
+}
+#start .hero-art .shot-one{width:56%!important;height:56%!important;right:8%!important;top:8%!important}
+#start .hero-art .shot-two{width:47%!important;height:43%!important;left:1%!important;top:42%!important}
+#start .hero-art .shot-three{width:34%!important;height:31%!important;right:3%!important;bottom:1%!important}
+#start .hero-art .art-stamp{right:0!important;top:1%!important}
+#start:before,#start:after{display:none!important}
+#start .hero-copy:before,#start .hero-copy:after{display:none!important}
+@media(max-width:850px){
+ #start.landing{grid-template-columns:minmax(0,1fr)!important;width:min(680px,calc(100% - 36px))!important;min-height:0!important;gap:0!important;padding:38px 0 12px!important}
+ #start .hero-copy{padding:10px 0 20px!important}
+ #start .hero-copy h2{font-size:clamp(3.2rem,9vw,4.6rem)!important;max-width:12ch!important}
+ #start .hero-art{height:420px!important;max-width:590px!important;margin:0 auto!important}
+}
+@media(max-width:600px){
+ #start.landing{width:calc(100% - 30px)!important;margin:12px auto 18px!important;padding:25px 0 5px!important}
+ #start .hero-copy h2{font-size:clamp(3rem,13vw,4rem)!important}
+ #start .hero-copy p{font-size:.96rem!important}
+ #start .hero-art{height:340px!important}
+ #start .hero-art .shot-one{width:58%!important;height:62%!important}
+ #start .hero-art .shot-two{width:48%!important;height:48%!important}
+ #start .hero-art .shot-three{width:37%!important;height:35%!important}
+ #start .hero-proof span{font-size:.72rem!important}
+}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
