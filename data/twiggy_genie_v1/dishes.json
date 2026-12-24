@@ -288,7 +288,7 @@
   ],
   "price": 228,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0024",
@@ -362,7 +362,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0030",
@@ -400,7 +400,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0033",
@@ -466,7 +466,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0038",
@@ -746,7 +746,7 @@
   ],
   "price": 231,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0059",
@@ -1027,7 +1027,7 @@
   ],
   "price": 286,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0078",
@@ -1136,7 +1136,7 @@
   ],
   "price": 228,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0086",
@@ -1252,7 +1252,7 @@
   "allergens": [],
   "price": 343,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0095",
@@ -1358,17 +1358,17 @@
  {
   "id": "D0102",
   "restaurant_id": "R005",
-  "name": "Vada Pav",
+  "name": "Aloo Tikki Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "peanut"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 18,
-  "rating": 4.2
+  "rating": 4.4
  },
  {
   "id": "D0103",
@@ -1441,7 +1441,7 @@
   ],
   "price": 143,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0108",
@@ -1586,7 +1586,7 @@
   ],
   "price": 171,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0118",
@@ -1675,7 +1675,7 @@
   ],
   "price": 171,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0124",
@@ -1705,7 +1705,7 @@
   ],
   "price": 114,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0126",
@@ -1907,7 +1907,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0142",
@@ -1973,7 +1973,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0147",
@@ -2011,7 +2011,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0150",
@@ -2083,7 +2083,7 @@
   ],
   "price": 223,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0155",
@@ -2290,7 +2290,7 @@
   ],
   "price": 223,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0169",
@@ -2422,7 +2422,7 @@
   ],
   "price": 114,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0178",
@@ -2441,17 +2441,17 @@
  {
   "id": "D0179",
   "restaurant_id": "R008",
-  "name": "Dabeli",
+  "name": "Papdi Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
+   "dairy",
    "gluten"
   ],
-  "price": 143,
-  "prep_minutes": 30,
-  "rating": 4.3
+  "price": 184,
+  "prep_minutes": 15,
+  "rating": 4.5
  },
  {
   "id": "D0180",
@@ -2496,7 +2496,7 @@
   ],
   "price": 171,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0183",
@@ -2614,7 +2614,7 @@
   ],
   "price": 143,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0191",
@@ -2672,7 +2672,7 @@
   ],
   "price": 171,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0195",
@@ -2961,7 +2961,7 @@
   ],
   "price": 409,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0216",
@@ -3190,7 +3190,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0233",
@@ -3856,7 +3856,7 @@
   ],
   "price": 272,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0281",
@@ -3924,7 +3924,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0286",
@@ -3936,7 +3936,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0287",
@@ -4110,7 +4110,7 @@
   ],
   "price": 272,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0300",
@@ -4202,16 +4202,16 @@
  {
   "id": "D0306",
   "restaurant_id": "R013",
-  "name": "Vada Pav",
+  "name": "Dahi Puri",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 3,
+  "spice_level": 2,
   "allergens": [
-   "gluten",
-   "peanut"
+   "dairy",
+   "gluten"
   ],
-  "price": 204,
-  "prep_minutes": 10,
+  "price": 160,
+  "prep_minutes": 15,
   "rating": 4.3
  },
  {
@@ -4257,7 +4257,7 @@
   ],
   "price": 136,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0310",
@@ -4447,7 +4447,7 @@
   ],
   "price": 170,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0323",
@@ -4461,7 +4461,7 @@
   ],
   "price": 136,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0324",
@@ -4476,7 +4476,7 @@
   ],
   "price": 136,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0325",
@@ -4589,7 +4589,7 @@
   ],
   "price": 273,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0334",
@@ -4601,7 +4601,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0335",
@@ -4747,7 +4747,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0346",
@@ -4783,7 +4783,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0349",
@@ -4795,7 +4795,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0350",
@@ -4807,7 +4807,7 @@
   "allergens": [],
   "price": 218,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0351",
@@ -5087,7 +5087,7 @@
   "allergens": [],
   "price": 592,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0372",
@@ -5576,7 +5576,7 @@
   ],
   "price": 286,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0408",
@@ -5685,7 +5685,7 @@
   ],
   "price": 286,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0416",
@@ -5991,7 +5991,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0439",
@@ -6003,7 +6003,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0440",
@@ -6079,7 +6079,7 @@
   "allergens": [],
   "price": 409,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0446",
@@ -6259,7 +6259,7 @@
   ],
   "price": 286,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0459",
@@ -6864,17 +6864,16 @@
  {
   "id": "D0502",
   "restaurant_id": "R021",
-  "name": "Dabeli",
+  "name": "Sev Puri",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 3,
+  "spice_level": 2,
   "allergens": [
-   "peanut",
    "gluten"
   ],
-  "price": 138,
-  "prep_minutes": 18,
-  "rating": 4.6
+  "price": 150,
+  "prep_minutes": 12,
+  "rating": 4.2
  },
  {
   "id": "D0503",
@@ -7066,7 +7065,7 @@
   ],
   "price": 138,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0516",
@@ -7563,7 +7562,7 @@
   ],
   "price": 151,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0552",
@@ -7623,7 +7622,7 @@
   ],
   "price": 151,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0556",
@@ -7668,7 +7667,7 @@
   ],
   "price": 100,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0559",
@@ -8003,7 +8002,7 @@
   ],
   "price": 395,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0582",
@@ -8395,7 +8394,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0611",
@@ -8473,7 +8472,7 @@
   ],
   "price": 341,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0617",
@@ -8513,7 +8512,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0620",
@@ -8527,7 +8526,7 @@
   ],
   "price": 272,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0621",
@@ -8961,7 +8960,7 @@
   ],
   "price": 231,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0654",
@@ -9094,7 +9093,7 @@
   ],
   "price": 184,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0663",
@@ -9109,7 +9108,7 @@
   ],
   "price": 184,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0664",
@@ -9258,7 +9257,7 @@
   ],
   "price": 184,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0674",
@@ -9273,7 +9272,7 @@
   ],
   "price": 277,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0675",
@@ -9503,7 +9502,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0692",
@@ -9568,7 +9567,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0697",
@@ -9647,7 +9646,7 @@
   "allergens": [],
   "price": 286,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0703",
@@ -9752,7 +9751,7 @@
   "allergens": [],
   "price": 343,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0711",
@@ -9776,7 +9775,7 @@
   "allergens": [],
   "price": 228,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0713",
@@ -10032,7 +10031,7 @@
   ],
   "price": 405,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0733",
@@ -10194,7 +10193,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0746",
@@ -10291,7 +10290,7 @@
   ],
   "price": 156,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0753",
@@ -10435,7 +10434,7 @@
   ],
   "price": 124,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0763",
@@ -10556,7 +10555,7 @@
   ],
   "price": 156,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0771",
@@ -10629,7 +10628,7 @@
   ],
   "price": 156,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0776",
@@ -11045,7 +11044,7 @@
   ],
   "price": 184,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0807",
@@ -11225,7 +11224,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0820",
@@ -11306,7 +11305,7 @@
   "allergens": [],
   "price": 277,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0826",
@@ -11545,7 +11544,7 @@
   "allergens": [],
   "price": 277,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0845",
@@ -11685,7 +11684,7 @@
   ],
   "price": 341,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0855",
@@ -11879,7 +11878,7 @@
   ],
   "price": 341,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0868",
@@ -11938,7 +11937,7 @@
   ],
   "price": 409,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0872",
@@ -12341,17 +12340,17 @@
  {
   "id": "D0901",
   "restaurant_id": "R037",
-  "name": "Pav Bhaji",
+  "name": "Raj Kachori",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 2,
+  "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
-  "price": 136,
+  "price": 190,
   "prep_minutes": 20,
-  "rating": 4.5
+  "rating": 4.6
  },
  {
   "id": "D0902",
@@ -12467,7 +12466,7 @@
   ],
   "price": 170,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0910",
@@ -12496,7 +12495,7 @@
   ],
   "price": 136,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0912",
@@ -12613,7 +12612,7 @@
   ],
   "price": 170,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0920",
@@ -12743,7 +12742,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0929",
@@ -12871,7 +12870,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0939",
@@ -12947,7 +12946,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D0945",
@@ -13100,7 +13099,7 @@
   ],
   "price": 156,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D0956",
@@ -13720,7 +13719,7 @@
   ],
   "price": 399,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1000",
@@ -13734,7 +13733,7 @@
   ],
   "price": 319,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1001",
@@ -13966,7 +13965,7 @@
   ],
   "price": 286,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1018",
@@ -14138,7 +14137,7 @@
   "allergens": [],
   "price": 277,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1031",
@@ -14301,7 +14300,7 @@
   "allergens": [],
   "price": 277,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1044",
@@ -14487,7 +14486,7 @@
   ],
   "price": 343,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1058",
@@ -14558,7 +14557,7 @@
   ],
   "price": 286,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1063",
@@ -14654,7 +14653,7 @@
   "allergens": [],
   "price": 343,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1070",
@@ -14988,7 +14987,7 @@
   ],
   "price": 343,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1095",
@@ -15102,16 +15101,16 @@
  {
   "id": "D1103",
   "restaurant_id": "R045",
-  "name": "Vada Pav",
+  "name": "Samosa Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 2,
+  "spice_level": 3,
   "allergens": [
-   "gluten",
-   "peanut"
+   "dairy",
+   "gluten"
   ],
-  "price": 136,
-  "prep_minutes": 15,
+  "price": 180,
+  "prep_minutes": 18,
   "rating": 4.4
  },
  {
@@ -15259,7 +15258,7 @@
   ],
   "price": 170,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1114",
@@ -15273,7 +15272,7 @@
   ],
   "price": 136,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1115",
@@ -15316,7 +15315,7 @@
   ],
   "price": 170,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1118",
@@ -15588,7 +15587,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1138",
@@ -16127,7 +16126,7 @@
   ],
   "price": 100,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1176",
@@ -16231,7 +16230,7 @@
   "allergens": [],
   "price": 478,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1184",
@@ -16245,7 +16244,7 @@
   ],
   "price": 399,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1185",
@@ -16802,16 +16801,15 @@
  {
   "id": "D1226",
   "restaurant_id": "R050",
-  "name": "Pav Bhaji",
+  "name": "Dahi Bhalla",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 3,
+  "spice_level": 1,
   "allergens": [
-   "gluten",
    "dairy"
   ],
-  "price": 136,
-  "prep_minutes": 30,
+  "price": 170,
+  "prep_minutes": 15,
   "rating": 4.5
  },
  {
@@ -16913,7 +16911,7 @@
   ],
   "price": 204,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1234",
@@ -17075,7 +17073,7 @@
   ],
   "price": 136,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1245",
@@ -17090,7 +17088,7 @@
   ],
   "price": 136,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1246",
@@ -17209,7 +17207,7 @@
   ],
   "price": 343,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1254",
@@ -17357,7 +17355,7 @@
   ],
   "price": 286,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1264",
@@ -17559,7 +17557,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1278",
@@ -17749,7 +17747,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1292",
@@ -17958,7 +17956,7 @@
   ],
   "price": 204,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1307",
@@ -18120,7 +18118,7 @@
   ],
   "price": 170,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1318",
@@ -18134,7 +18132,7 @@
   ],
   "price": 204,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1319",
@@ -18368,7 +18366,7 @@
   ],
   "price": 270,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1336",
@@ -18506,7 +18504,7 @@
   ],
   "price": 405,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1347",
@@ -18630,7 +18628,7 @@
   ],
   "price": 151,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1356",
@@ -18881,7 +18879,7 @@
   ],
   "price": 126,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1373",
@@ -19674,7 +19672,7 @@
   ],
   "price": 272,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1433",
@@ -19698,7 +19696,7 @@
   "allergens": [],
   "price": 409,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1435",
@@ -19758,7 +19756,7 @@
   "allergens": [],
   "price": 341,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1440",
@@ -20294,7 +20292,7 @@
   "allergens": [],
   "price": 231,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1478",
@@ -20308,7 +20306,7 @@
   ],
   "price": 277,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1479",
@@ -20364,7 +20362,7 @@
   ],
   "price": 184,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1483",
@@ -20388,7 +20386,7 @@
   "allergens": [],
   "price": 231,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1485",
@@ -20591,7 +20589,7 @@
   ],
   "price": 231,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1500",
@@ -20655,17 +20653,14 @@
  {
   "id": "D1504",
   "restaurant_id": "R061",
-  "name": "Pav Bhaji",
+  "name": "Corn Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 4,
-  "allergens": [
-   "gluten",
-   "dairy"
-  ],
-  "price": 143,
-  "prep_minutes": 30,
-  "rating": 4.2
+  "spice_level": 2,
+  "allergens": [],
+  "price": 140,
+  "prep_minutes": 12,
+  "rating": 4.1
  },
  {
   "id": "D1505",
@@ -20943,7 +20938,7 @@
   ],
   "price": 114,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1524",
@@ -20958,7 +20953,7 @@
   ],
   "price": 143,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1525",
@@ -21009,7 +21004,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1529",
@@ -21051,7 +21046,7 @@
   ],
   "price": 405,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1532",
@@ -21127,7 +21122,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1538",
@@ -21167,7 +21162,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1541",
@@ -21366,7 +21361,7 @@
   ],
   "price": 187,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1556",
@@ -22756,7 +22751,7 @@
   ],
   "price": 272,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1659",
@@ -23154,7 +23149,7 @@
   ],
   "price": 231,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1687",
@@ -23313,7 +23308,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1699",
@@ -23618,7 +23613,7 @@
   ],
   "price": 143,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1720",
@@ -23692,7 +23687,7 @@
   ],
   "price": 143,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1725",
@@ -23706,7 +23701,7 @@
   ],
   "price": 114,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1726",
@@ -23756,7 +23751,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1730",
@@ -23808,7 +23803,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1734",
@@ -23820,7 +23815,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1735",
@@ -23882,7 +23877,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1740",
@@ -24104,7 +24099,7 @@
   ],
   "price": 409,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1757",
@@ -24494,7 +24489,7 @@
   "allergens": [],
   "price": 592,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1787",
@@ -24576,7 +24571,7 @@
   ],
   "price": 494,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1793",
@@ -24590,7 +24585,7 @@
   ],
   "price": 592,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1794",
@@ -25512,7 +25507,7 @@
   ],
   "price": 341,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1862",
@@ -26011,7 +26006,7 @@
   "allergens": [],
   "price": 228,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1898",
@@ -26371,7 +26366,7 @@
   ],
   "price": 114,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1923",
@@ -26386,7 +26381,7 @@
   ],
   "price": 143,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1924",
@@ -26458,7 +26453,7 @@
   ],
   "price": 184,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1929",
@@ -26512,7 +26507,7 @@
   ],
   "price": 277,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1933",
@@ -26541,7 +26536,7 @@
   ],
   "price": 231,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1935",
@@ -27019,7 +27014,7 @@
   ],
   "price": 186,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1969",
@@ -27064,7 +27059,7 @@
   ],
   "price": 148,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D1972",
@@ -27095,7 +27090,7 @@
   ],
   "price": 223,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1974",
@@ -27248,7 +27243,7 @@
   ],
   "price": 589,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D1985",
@@ -27549,7 +27544,7 @@
   ],
   "price": 409,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2007",
@@ -27604,7 +27599,7 @@
   ],
   "price": 409,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2011",
@@ -27829,7 +27824,7 @@
   "allergens": [],
   "price": 228,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2028",
@@ -27877,7 +27872,7 @@
   "allergens": [],
   "price": 286,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2032",
@@ -28181,7 +28176,7 @@
   ],
   "price": 343,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2055",
@@ -28225,7 +28220,7 @@
   ],
   "price": 228,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2058",
@@ -28359,7 +28354,7 @@
   ],
   "price": 286,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2067",
@@ -28533,7 +28528,7 @@
   ],
   "price": 277,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2079",
@@ -28891,7 +28886,7 @@
   ],
   "price": 409,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2106",
@@ -29657,7 +29652,7 @@
   ],
   "price": 100,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2164",
@@ -29836,7 +29831,7 @@
   ],
   "price": 126,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2176",
@@ -29888,7 +29883,7 @@
   "allergens": [],
   "price": 399,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2180",
@@ -29942,7 +29937,7 @@
   ],
   "price": 319,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2184",
@@ -30010,7 +30005,7 @@
   ],
   "price": 319,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2189",
@@ -30052,7 +30047,7 @@
   ],
   "price": 319,
   "prep_minutes": 15,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2192",
@@ -30364,7 +30359,7 @@
   ],
   "price": 341,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2215",
@@ -30743,7 +30738,7 @@
   ],
   "price": 409,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2244",
@@ -30770,7 +30765,7 @@
   "allergens": [],
   "price": 272,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2246",
@@ -31204,7 +31199,7 @@
   ],
   "price": 228,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2276",
@@ -31709,7 +31704,7 @@
   ],
   "price": 138,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2310",
@@ -32346,7 +32341,7 @@
   ],
   "price": 124,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2357",
@@ -32493,7 +32488,7 @@
   ],
   "price": 124,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2367",
@@ -32583,7 +32578,7 @@
   ],
   "price": 187,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2373",
@@ -32684,7 +32679,7 @@
   ],
   "price": 494,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2380",
@@ -32900,7 +32895,7 @@
   ],
   "price": 494,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2396",
@@ -33082,7 +33077,7 @@
   ],
   "price": 228,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2409",
@@ -33366,7 +33361,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2430",
@@ -33406,7 +33401,7 @@
   "allergens": [],
   "price": 277,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2433",
@@ -33492,7 +33487,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2440",
@@ -33609,7 +33604,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2449",
@@ -33633,7 +33628,7 @@
   "allergens": [],
   "price": 184,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2451",
@@ -34143,7 +34138,7 @@
   "allergens": [],
   "price": 286,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2489",
@@ -34470,7 +34465,7 @@
   ],
   "price": 138,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2512",
@@ -34919,7 +34914,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2545",
@@ -34993,7 +34988,7 @@
   "allergens": [],
   "price": 327,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2551",
@@ -35158,7 +35153,7 @@
   ],
   "price": 148,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2562",
@@ -35420,7 +35415,7 @@
   ],
   "price": 395,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2580",
@@ -35580,7 +35575,7 @@
   ],
   "price": 592,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2592",
@@ -35714,7 +35709,7 @@
   "allergens": [],
   "price": 228,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2602",
@@ -35743,7 +35738,7 @@
   ],
   "price": 343,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2604",
@@ -36028,7 +36023,7 @@
   ],
   "price": 286,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2625",
@@ -36132,7 +36127,7 @@
   "allergens": [],
   "price": 483,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2633",
@@ -36350,7 +36345,7 @@
   ],
   "price": 483,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2650",
@@ -36788,7 +36783,7 @@
   ],
   "price": 343,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2680",
@@ -36879,7 +36874,7 @@
   ],
   "price": 228,
   "prep_minutes": 25,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2687",
@@ -37156,7 +37151,7 @@
   ],
   "price": 115,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2707",
@@ -37170,7 +37165,7 @@
   ],
   "price": 92,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2708",
@@ -37185,7 +37180,7 @@
   ],
   "price": 115,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2709",
@@ -37420,7 +37415,7 @@
   ],
   "price": 92,
   "prep_minutes": 18,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2725",
@@ -37510,7 +37505,7 @@
   "allergens": [],
   "price": 270,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2732",
@@ -37536,7 +37531,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2734",
@@ -37578,7 +37573,7 @@
   ],
   "price": 405,
   "prep_minutes": 30,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2737",
@@ -37874,7 +37869,7 @@
   ],
   "price": 151,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2759",
@@ -38181,7 +38176,7 @@
   ],
   "price": 592,
   "prep_minutes": 15,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2780",
@@ -38383,7 +38378,7 @@
   ],
   "price": 592,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2795",
@@ -38573,7 +38568,7 @@
   ],
   "price": 286,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2809",
@@ -38908,7 +38903,7 @@
   "allergens": [],
   "price": 343,
   "prep_minutes": 10,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2834",
@@ -39403,7 +39398,7 @@
   ],
   "price": 341,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2870",
@@ -39505,7 +39500,7 @@
   "allergens": [],
   "price": 343,
   "prep_minutes": 20,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2877",
@@ -39545,7 +39540,7 @@
   "allergens": [],
   "price": 286,
   "prep_minutes": 12,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2880",
@@ -39597,7 +39592,7 @@
   ],
   "price": 286,
   "prep_minutes": 25,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2884",
@@ -39722,7 +39717,7 @@
   "allergens": [],
   "price": 286,
   "prep_minutes": 20,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2893",
@@ -39854,7 +39849,7 @@
   ],
   "price": 143,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2903",
@@ -39898,7 +39893,7 @@
   ],
   "price": 171,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2906",
@@ -40147,7 +40142,7 @@
   ],
   "price": 171,
   "prep_minutes": 30,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2923",
@@ -40435,7 +40430,7 @@
   "allergens": [],
   "price": 405,
   "prep_minutes": 12,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2945",
@@ -40511,7 +40506,7 @@
   "allergens": [],
   "price": 338,
   "prep_minutes": 18,
-  "rating": 3.0
+  "rating": 3
  },
  {
   "id": "D2951",
@@ -40779,7 +40774,7 @@
   ],
   "price": 124,
   "prep_minutes": 10,
-  "rating": 4.0
+  "rating": 4
  },
  {
   "id": "D2969",
