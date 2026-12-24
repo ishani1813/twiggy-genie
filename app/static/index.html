@@ -686,6 +686,8 @@ function dishPhoto(d){
  if(/peanut\s*chikki/.test(name))return '/static/img/dessert-peanut-chikki.webp';
  if(/fruit\s*custard/.test(name))return '/static/img/dessert-fruit-custard.webp';
  if(/rasmalai/.test(name))return '/static/img/dessert-rasmalai.webp';
+ if(/gulab\s*jamun/.test(name))return '/static/img/dessert-gulab-jamun.webp';
+ if(/chocolate\s*brownie|brownie/.test(name))return '/static/img/dessert-chocolate-brownie.webp';
  const r=RULES.find(x=>x[1].test(name));return r?pick([r[0]],d.id,d.veg_type,true):null
 }
 function thumb(d,sm){const t=el('div','th'+(sm?' sm':'')),u=dishPhoto(d),h=hash(d.id);
