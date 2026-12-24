@@ -19,12 +19,18 @@ _CATEGORY_PATTERNS = {
         r"payasam|mishti|sweet", re.I
     ),
 }
-_QUERY_STOP_WORDS = {"in", "a", "an", "the", "for", "of", "some", "any", "please", "show", "me"}
+_CATEGORY_ALIASES = {"desserts": "dessert", "sweet": "dessert", "sweets": "dessert"}
+_QUERY_STOP_WORDS = {
+    "in", "a", "an", "the", "for", "of", "some", "any", "please", "show", "me",
+    "under", "below", "less", "than", "upto", "up", "to", "rs", "rupee", "rupees",
+    "something", "spicy",
+}
 
 def dish_query_matches(name: str, cuisine: str, query: str | None) -> bool:
     """Match dish names, cuisine words, and common natural-language categories."""
-    words = [w for w in re.findall(r"[a-z0-9]+", (query or "").lower())
+    words = [w for w in re.findall(r"[a-z]+", (query or "").lower())
              if w not in _QUERY_STOP_WORDS]
+    words = [_CATEGORY_ALIASES.get(word, word) for word in words]
     if not words:
         return True
     text = f"{name} {cuisine}".lower()
@@ -77,7 +83,7 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                     "matches": [{"id": d.id, "name": d.name, "price": d.price,
                                  "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
                                  "eta_minutes": d.prep_minutes + travel} for d in best]
-                               if words or min_spice or max_price else []})
+                               if dish or min_spice or max_price is not None or max_eta is not None else []})
     return sorted(results, key=lambda x: -x["rating"])[:min(max(limit, 1), 50)]
 
 @router.get("/restaurants/{rid}/menu")
