@@ -11324,14 +11324,17 @@
  {
   "id": "D0827",
   "restaurant_id": "R034",
-  "name": "Mysore Masala Dosa",
+  "name": "Papdi Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 5,
-  "allergens": [],
+  "spice_level": 2,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
   "price": 184,
-  "prep_minutes": 10,
-  "rating": 4.3
+  "prep_minutes": 15,
+  "rating": 4.5
  },
  {
   "id": "D0828",
@@ -11363,41 +11366,46 @@
  {
   "id": "D0830",
   "restaurant_id": "R034",
-  "name": "Mysore Masala Dosa",
+  "name": "Aloo Tikki Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 5,
-  "allergens": [],
-  "price": 184,
+  "spice_level": 3,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "price": 171,
   "prep_minutes": 18,
-  "rating": 3.8
+  "rating": 4.4
  },
  {
   "id": "D0831",
   "restaurant_id": "R034",
-  "name": "Idli Sambar",
+  "name": "Dahi Puri",
   "veg_type": "veg",
-  "jain_friendly": true,
-  "spice_level": 1,
-  "allergens": [],
-  "price": 184,
-  "prep_minutes": 20,
-  "rating": 4.7
+  "jain_friendly": false,
+  "spice_level": 2,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "price": 160,
+  "prep_minutes": 15,
+  "rating": 4.3
  },
  {
   "id": "D0832",
   "restaurant_id": "R034",
-  "name": "Rava Upma",
+  "name": "Sev Puri",
   "veg_type": "veg",
-  "jain_friendly": true,
+  "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "tree_nut"
+   "gluten"
   ],
-  "price": 277,
+  "price": 150,
   "prep_minutes": 12,
-  "rating": 3.5
+  "rating": 4.2
  },
  {
   "id": "D0833",
@@ -11426,14 +11434,17 @@
  {
   "id": "D0835",
   "restaurant_id": "R034",
-  "name": "Medu Vada (Combo)",
+  "name": "Raj Kachori",
   "veg_type": "veg",
-  "jain_friendly": true,
-  "spice_level": 1,
-  "allergens": [],
-  "price": 277,
-  "prep_minutes": 10,
-  "rating": 3.5
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "price": 210,
+  "prep_minutes": 20,
+  "rating": 4.6
  },
  {
   "id": "D0836",
@@ -11450,14 +11461,17 @@
  {
   "id": "D0837",
   "restaurant_id": "R034",
-  "name": "Medu Vada (Large)",
+  "name": "Samosa Chaat",
   "veg_type": "veg",
-  "jain_friendly": true,
-  "spice_level": 1,
-  "allergens": [],
-  "price": 277,
-  "prep_minutes": 30,
-  "rating": 3.8
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "price": 180,
+  "prep_minutes": 18,
+  "rating": 4.4
  },
  {
   "id": "D0838",
@@ -11474,29 +11488,28 @@
  {
   "id": "D0839",
   "restaurant_id": "R034",
-  "name": "Rava Upma (Special)",
+  "name": "Dahi Bhalla",
   "veg_type": "veg",
-  "jain_friendly": true,
-  "spice_level": 0,
+  "jain_friendly": false,
+  "spice_level": 1,
   "allergens": [
-   "gluten",
-   "tree_nut"
+   "dairy"
   ],
-  "price": 184,
+  "price": 170,
   "prep_minutes": 15,
-  "rating": 3.4
+  "rating": 4.5
  },
  {
   "id": "D0840",
   "restaurant_id": "R034",
-  "name": "Masala Dosa (Special)",
+  "name": "Corn Chaat",
   "veg_type": "veg",
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [],
-  "price": 231,
-  "prep_minutes": 20,
-  "rating": 4.4
+  "price": 140,
+  "prep_minutes": 12,
+  "rating": 4.1
  },
  {
   "id": "D0841",
