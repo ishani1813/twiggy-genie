@@ -1,24 +1,122 @@
 import os
-os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
+
+import time
 import pytest
+
 from app.db import Base, SessionLocal, engine
-from app.models import Dish, Restaurant, User
+from app.models import CartItem, Dish, Order, Restaurant, User
+from app.accounts import Address
 from app import orders
 
-def test_confirmation_is_required_and_single_use():
+
+@pytest.fixture(autouse=True)
+def create_tables():
     Base.metadata.create_all(engine)
+
+
+def make_customer(prefix):
+    """Create an isolated customer, restaurant, dish and saved delivery address."""
     with SessionLocal(expire_on_commit=False) as s:
-        user = User(diet="veg", allergens=[], city="X", lat=0, lng=0, budget=500)
-        s.add_all([user, Restaurant(id="R1", name="r", city="X", cuisine="c",
-            description="", lat=0, lng=0, rating=4, open_hours="00:00-24:00",
-            is_open=True, price_band=1), Dish(id="D1", restaurant_id="R1", name="d",
+        user = User(
+            diet="veg", allergens=[], city="X", lat=0, lng=0, budget=500
+        )
+        restaurant = Restaurant(
+            id=f"{prefix}-R", name=f"{prefix} Kitchen", city="X",
+            cuisine="Indian", description="", lat=0, lng=0, rating=4.5,
+            open_hours="00:00-24:00", is_open=True, price_band=1,
+        )
+        dish = Dish(
+            id=f"{prefix}-D", restaurant_id=restaurant.id, name=f"{prefix} Dish",
             veg_type="veg", jain_friendly=True, spice_level=1, allergens=[],
-            price=100, prep_minutes=10, rating=4)])
+            price=100, prep_minutes=10, rating=4.5,
+        )
+        s.add_all([user, restaurant, dish])
+        s.flush()
+        s.add(Address(user_id=user.id, line=f"{prefix} Test Address, Pune"))
         s.commit()
-    orders.add_to_cart(user, "D1")
-    with pytest.raises(ValueError):
+        return user, dish.id
+
+
+def test_confirmation_is_required_single_use_and_cart_is_cleared():
+    user, dish_id = make_customer("CONFIRM")
+    orders.add_to_cart(user, dish_id)
+
+    with pytest.raises(ValueError, match="Invalid or expired"):
         orders.place_order(user, "made-up")
-    cid = orders.preview_order(user)["confirmation_id"]
-    assert orders.place_order(user, cid)["status"] == "PLACED"
-    with pytest.raises(ValueError):
-        orders.place_order(user, cid)
+
+    confirmation_id = orders.preview_order(user)["confirmation_id"]
+    placed = orders.place_order(user, confirmation_id)
+    assert placed["status"] == "PLACED"
+    assert placed["delivery_address"] == "CONFIRM Test Address, Pune"
+    assert orders.view_cart(user)["items"] == []
+
+    with pytest.raises(ValueError, match="Invalid or expired"):
+        orders.place_order(user, confirmation_id)
+
+
+def test_cart_change_invalidates_previous_confirmation():
+    user, dish_id = make_customer("FINGERPRINT")
+    orders.add_to_cart(user, dish_id)
+    confirmation_id = orders.preview_order(user)["confirmation_id"]
+
+    orders.add_to_cart(user, dish_id, 1)
+    with pytest.raises(ValueError, match="Cart changed"):
+        orders.place_order(user, confirmation_id)
+
+
+def test_cart_and_order_data_are_isolated_per_user():
+    first, dish_id = make_customer("OWNER")
+    second, _ = make_customer("OTHER")
+
+    orders.add_to_cart(first, dish_id, 2)
+    assert orders.view_cart(first)["items"][0]["quantity"] == 2
+    assert orders.view_cart(second)["items"] == []
+
+    confirmation_id = orders.preview_order(first)["confirmation_id"]
+    placed = orders.place_order(first, confirmation_id)
+
+    assert len(orders.list_orders(first)) == 1
+    assert orders.list_orders(second) == []
+    with pytest.raises(ValueError, match="Order not found"):
+        orders.track_order(second, placed["order_id"])
+    with pytest.raises(ValueError, match="Order not found"):
+        orders.cancel_order(second, placed["order_id"])
+
+
+def test_order_cancellation_is_allowed_before_preparation_only():
+    user, dish_id = make_customer("CANCEL")
+    orders.add_to_cart(user, dish_id)
+    confirmation_id = orders.preview_order(user)["confirmation_id"]
+    placed = orders.place_order(user, confirmation_id)
+
+    cancelled = orders.cancel_order(user, placed["order_id"])
+    assert cancelled["status"] == "CANCELLED"
+
+    # A separate order aged beyond the three-minute acceptance window is preparing.
+    user2, dish_id2 = make_customer("TOOLATE")
+    orders.add_to_cart(user2, dish_id2)
+    confirmation_id2 = orders.preview_order(user2)["confirmation_id"]
+    placed2 = orders.place_order(user2, confirmation_id2)
+    with SessionLocal(expire_on_commit=False) as s:
+        order = s.get(Order, placed2["order_id"])
+        order.created_at = time.time() - (4 * 60)
+        s.commit()
+
+    with pytest.raises(ValueError, match="Too late to cancel"):
+        orders.cancel_order(user2, placed2["order_id"])
+
+
+def test_delivery_address_is_saved_as_an_order_snapshot():
+    user, dish_id = make_customer("ADDRESS")
+    orders.add_to_cart(user, dish_id)
+    confirmation_id = orders.preview_order(user)["confirmation_id"]
+    placed = orders.place_order(user, confirmation_id)
+
+    with SessionLocal(expire_on_commit=False) as s:
+        address = s.get(Address, user.id)
+        address.line = "A different address, Pune"
+        s.commit()
+
+    tracked = orders.track_order(user, placed["order_id"])
+    assert tracked["delivery_address"] == "ADDRESS Test Address, Pune"
