@@ -65,3 +65,4 @@ class Order(Base):
     created_at: Mapped[float]
     eta_minutes: Mapped[int]
     cancelled: Mapped[bool] = mapped_column(default=False)
+    delivery_address: Mapped[str | None] = mapped_column(nullable=True)
