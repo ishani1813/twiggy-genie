@@ -70,7 +70,7 @@ label{display:grid;gap:4px;font-size:.9rem;color:var(--mute)}
 aside{position:sticky;top:16px;background:var(--panel);padding:16px 16px 22px;border-radius:6px 6px 0 0;border:1.5px solid var(--line);border-bottom:0;
  --zig:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;-webkit-mask:var(--zig);mask:var(--zig)}
 aside h3{margin:0 0 10px;font-size:1.05rem}
-.line{display:flex;gap:6px;align-items:baseline;margin:6px 0}
+.line{display:flex;gap:6px;align-items:center;margin:9px 0}.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cart-name{font-weight:650;overflow-wrap:anywhere}.cart-controls{display:flex;align-items:center;gap:7px}.cart-controls button{width:28px;height:28px;border:1px solid var(--blue);background:transparent;color:var(--text);border-radius:7px;font:inherit;font-weight:800;cursor:pointer}.cart-controls .remove{width:auto;border-color:var(--rose);color:var(--rose);padding:0 7px;font-size:.78rem}.cart-price{font-weight:750;white-space:nowrap}.checkout{width:100%;margin-top:12px;background:var(--rose);color:var(--ink);border:0;border-radius:10px;padding:11px;font:inherit;font-weight:850;cursor:pointer}.address-box{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.address-box input{width:100%;font-size:.88rem}.address-box button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px;font:inherit;cursor:pointer}.cart-note{font-size:.82rem;color:var(--mute);margin-top:6px}
 .line .dots{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-3px)}.line .p{font-weight:700}
 .total{display:flex;justify-content:space-between;border-top:2px solid var(--blue);margin-top:12px;padding-top:8px;font-weight:800;font-size:1.1rem;color:var(--rose)}
 .empty{color:var(--mute)}
@@ -632,7 +632,7 @@ body{background:#fffaf4!important}
   <button id="send" autocomplete="off" disabled>Send</button></form></section>
  <section id="explore" hidden></section>
  <section id="orders" hidden aria-live="polite"></section>
- <aside aria-label="Your cart"><h3>Your cart</h3><div id="cart" class="empty">Nothing yet. Ask Genie for a dish.</div></aside>
+ <aside aria-label="Your cart"><h3>Your cart</h3><div id="cart" class="empty">Nothing yet. Ask Genie for a dish.</div><div class="address-box"><b>Delivery address</b><input id="delivery-address" maxlength="300" placeholder="Where should we deliver?"><button id="save-address" type="button">Save delivery address</button><div id="address-note" class="cart-note">You can change this for every order.</div></div></aside>
 </div>
 </div>
 
@@ -654,8 +654,13 @@ function hello(){const h=el('div','hello');const b=el('b','','A little hungry? L
  const c=el('div','chips');IDEAS.forEach(x=>{const b=el('button','chip',x);b.type='button';b.onclick=()=>say(x);c.append(b)});h.append(c);put(h)}
 function showCart(c){const box=$('cart');box.textContent='';
  if(!c||!c.items.length){box.className='empty';box.textContent='Nothing yet. Ask Genie for a dish.';return}
- box.className='';c.items.forEach(i=>{const l=el('div','line');l.append(el('span','n',i.quantity+' × '+i.name),el('span','dots'),el('span','p','₹'+(i.price*i.quantity)));box.append(l)});
- const t=el('div','total');t.append(el('span','','Total'),el('span','','₹'+c.total));box.append(t)}
+ box.className='';c.items.forEach(i=>{const row=el('div','cart-item'),info=el('div'),name=el('div','cart-name',i.name),price=el('div','cart-price','₹'+(i.price*i.quantity));info.append(name,price);
+  const controls=el('div','cart-controls'),minus=el('button','','−'),qty=el('span','',''+i.quantity),plus=el('button','','+'),remove=el('button','remove','Remove');
+  minus.type=plus.type=remove.type='button';minus.setAttribute('aria-label','Decrease '+i.name);plus.setAttribute('aria-label','Increase '+i.name);
+  minus.onclick=()=>changeCartQuantity(i.dish_id,Math.max(0,i.quantity-1));plus.onclick=()=>changeCartQuantity(i.dish_id,i.quantity+1);remove.onclick=()=>changeCartQuantity(i.dish_id,0);
+  controls.append(minus,qty,plus,remove);row.append(info,controls);box.append(row)});
+ const t=el('div','total');t.append(el('span','','Total'),el('span','','₹'+c.total));box.append(t);
+ const checkout=el('button','checkout','Continue to checkout');checkout.type='button';checkout.onclick=checkoutOrder;box.append(checkout)}
 async function post(url,body,retry=true){
  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
@@ -664,8 +669,19 @@ async function post(url,body,retry=true){
  return d}
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Could not refresh your cart');const cart=await r.json();showCart(cart);return cart}
+async function changeCartQuantity(dishId,quantity){try{const cart=await fetch('/api/cart/'+encodeURIComponent(dishId),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({quantity})}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not update cart');return d});showCart(cart)}catch(e){$('address-note').textContent=e.message}}
+async function loadDeliveryAddress(){try{const d=await get('/api/address');$('delivery-address').value=d.address||''}catch(e){$('address-note').textContent='Could not load address: '+e.message}}
+$('save-address').onclick=async()=>{const address=$('delivery-address').value.trim();if(address.length<5){$('address-note').textContent='Please enter a complete delivery address.';return}try{await fetch('/api/address',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({address})}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not save address')});$('address-note').textContent='Delivery address saved.'}catch(e){$('address-note').textContent=e.message}};
+async function checkoutOrder(){const address=$('delivery-address').value.trim();if(address.length<5){$('address-note').textContent='Enter and save a delivery address before checkout.';$('delivery-address').focus();return}
+ try{await fetch('/api/address',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({address})}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not save address')});
+  const preview=await post('/api/orders/preview',{});const items=preview.items.map(i=>i.quantity+' × '+i.name).join(', ');const large=preview.needs_large_order_confirmation?'\\nThis order is above ₹2,000.':'';
+  if(!window.confirm('Confirm your order?\\n'+items+'\\nTotal: ₹'+preview.total+'\\nDeliver to: '+address+large))return;
+  await post('/api/orders',{confirmation_id:preview.confirmation_id,confirm_large:!!preview.needs_large_order_confirmation});
+  $('address-note').textContent='Order placed successfully!';await loadCart();view('orders');
+ }catch(e){$('address-note').textContent=e.message}}
+
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
+ try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});loadDeliveryAddress();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
@@ -743,7 +759,9 @@ async function loadOrders(){
    const bottom=el('div','order-card-bottom'),total=el('span','order-total','Total ₹'+o.total+' · ETA '+o.eta_minutes+' min');
    const actions=el('div','order-actions'),track=el('button','','Track status');track.type='button';
    track.onclick=async()=>{track.disabled=true;const oldLabel=track.textContent;track.textContent='Checking…';try{const latest=await get('/api/orders/'+o.order_id);status.textContent=latest.status.replaceAll('_',' ');status.classList.toggle('cancelled',latest.status==='CANCELLED');let detail=card.querySelector('.order-track-detail');if(!detail){detail=el('div','order-date order-track-detail');card.insertBefore(detail,bottom)}detail.textContent='Latest status: '+latest.status.replaceAll('_',' ')+' · Last checked '+new Date().toLocaleTimeString()}catch(e){let detail=card.querySelector('.order-track-detail');if(!detail){detail=el('div','order-date order-track-detail');card.insertBefore(detail,bottom)}detail.textContent='Could not refresh tracking: '+e.message}finally{track.disabled=false;track.textContent=oldLabel}};
-   actions.append(track);bottom.append(total,actions);card.append(bottom);list.append(card);
+   actions.append(track);
+   if(['PLACED','ACCEPTED'].includes(o.status)){const cancel=el('button','','Cancel order');cancel.type='button';cancel.onclick=async()=>{if(!window.confirm('Cancel this order? This is only available before preparation starts.'))return;cancel.disabled=true;try{const latest=await fetch('/api/orders/'+o.order_id+'/cancel',{method:'POST',headers:{Authorization:'Bearer '+token}}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Cancellation failed');return d});status.textContent=latest.status.replaceAll('_',' ');status.classList.add('cancelled');cancel.remove()}catch(e){let detail=card.querySelector('.order-track-detail');if(!detail){detail=el('div','order-date order-track-detail');card.insertBefore(detail,bottom)}detail.textContent=e.message;cancel.disabled=false}};actions.append(cancel)}
+   bottom.append(total,actions);card.append(bottom);list.append(card);
   });
  }catch(e){list.append(el('div','orders-empty','Could not load your orders: '+e.message))}
 }
