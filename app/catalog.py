@@ -103,9 +103,25 @@ def menu(rid: str, user=Depends(current_user)):
         if not r or r.city != user.city:
             raise HTTPException(404, "Restaurant not found")
         dishes = s.scalars(select(Dish).where(Dish.restaurant_id == rid)).all()
+
+        # Generated catalog data can contain repeated rows for the same named dish.
+        # Keep distinct named variants (for example Regular, Large and Combo), but
+        # show only one row for an identical dish name. Prefer the highest-rated
+        # record, then the lower price, so the displayed option is deterministic.
+        unique_dishes = {}
+        for d in dishes:
+            if not is_safe(d, user.diet, user.allergens):
+                continue
+            key = re.sub(r"\\s+", " ", d.name).strip().casefold()
+            current = unique_dishes.get(key)
+            if current is None or (-d.rating, d.price, d.prep_minutes, d.id) < (
+                -current.rating, current.price, current.prep_minutes, current.id
+            ):
+                unique_dishes[key] = d
+
         return {"id": r.id, "restaurant": r.name, "cuisine": r.cuisine, "rating": r.rating,
                 "lat": r.lat, "lng": r.lng, "open": is_open(r), "dishes": [
             {"id": d.id, "name": d.name, "price": d.price,
              "spice_level": d.spice_level, "allergens": d.allergens, "veg_type": d.veg_type,
              "eta_minutes": d.prep_minutes + travel_minutes(user, r)}
-            for d in dishes if is_safe(d, user.diet, user.allergens)]}
+            for d in unique_dishes.values()]}
