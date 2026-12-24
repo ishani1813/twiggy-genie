@@ -74,6 +74,26 @@ aside h3{margin:0 0 10px;font-size:1.05rem}
 .line .dots{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-3px)}.line .p{font-weight:700}
 .total{display:flex;justify-content:space-between;border-top:2px solid var(--blue);margin-top:12px;padding-top:8px;font-weight:800;font-size:1.1rem;color:var(--rose)}
 .empty{color:var(--mute)}
+#orders{min-width:0;min-height:68vh;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 35px rgba(80,48,24,.045)}
+.orders-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.orders-head h2{margin:0;font-size:1.65rem;letter-spacing:-.04em}
+.orders-subtitle{color:var(--mute);margin:3px 0 0}
+.order-list{display:grid;gap:13px}
+.order-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.order-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.order-card h3{margin:0;font-size:1.02rem}
+.order-date{font-size:.82rem;color:var(--mute)}
+.order-status{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;background:#e9f6ee;color:#23764a;font-size:.76rem;font-weight:800;white-space:nowrap}
+.order-status.cancelled{background:#fff0ed;color:#b74335}
+.order-items{margin:12px 0;padding:0;list-style:none;display:grid;gap:5px;color:#62574f}
+.order-items li{display:flex;justify-content:space-between;gap:12px}
+.order-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:11px}
+.order-total{font-weight:850}
+.order-actions{display:flex;gap:8px;align-items:center}
+.order-actions button,.orders-refresh{border:1px solid #f2cdbb;background:#fff5ee;color:#9d4529;border-radius:10px;padding:8px 12px;font:inherit;font-weight:750;cursor:pointer}
+.orders-empty{padding:34px 18px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:850px){#orders{grid-column:1/-1}#app{grid-template-columns:1fr}#app aside{position:static}}
+@media(max-width:600px){#orders{padding:17px}.orders-head{align-items:flex-start}.order-card-top,.order-card-bottom{align-items:flex-start;flex-direction:column}.order-actions{width:100%}}
 #bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #bg svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
 header,.wrap{position:relative;z-index:1}
@@ -521,6 +541,7 @@ body{background:#fffaf4!important}
   <button type="button" id="nav-why" class="nav-text">Why Twiggy</button>
   <button type="button" id="nav-login" class="nav-login">Log in</button>
   <button type="button" id="nav-signup" class="nav-signup">Create account <span>↗</span></button>
+  <button type="button" id="nav-orders" class="nav-action" hidden>My orders</button>
   <button type="button" id="new" class="nav-action" hidden>New chat</button>
   <button type="button" id="out" class="nav-action" hidden>Log out</button>
  </nav></header>
@@ -610,6 +631,7 @@ body{background:#fffaf4!important}
   <form id="f"><input id="m" placeholder="Something spicy under ₹300" aria-label="Message" autocomplete="off" required>
   <button id="send" autocomplete="off" disabled>Send</button></form></section>
  <section id="explore" hidden></section>
+ <section id="orders" hidden aria-live="polite"></section>
  <aside aria-label="Your cart"><h3>Your cart</h3><div id="cart" class="empty">Nothing yet. Ask Genie for a dish.</div></aside>
 </div>
 </div>
@@ -641,9 +663,9 @@ async function post(url,body,retry=true){
  if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:Array.isArray(d.detail)?d.detail.map(x=>x.loc.at(-1)+': '+x.msg).join('; '):'Request failed ('+r.status+')');
  return d}
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
-async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
+async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Could not refresh your cart');const cart=await r.json();showCart(cart);return cart}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
+ try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
@@ -697,7 +719,34 @@ function cover(r,i){const h=hash(r.id),url=pick(CUISINE[r.cuisine]||MAN.map(m=>m
  c.style.backgroundImage=(url?'linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.8)),url('+url+'),':'')+'linear-gradient(135deg,hsl('+(h%360)+',70%,35%),#0a0a0a)';
  c.append(el('span','pin',String(i+1)));const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');
  s.setAttribute('class','stk');s.setAttribute('viewBox','0 0 64 64');u.setAttribute('href','#i-'+(ICON[r.cuisine]||'chai'));s.append(u);c.append(s);return c}
-function view(name){const ex=name==='explore';$('chat').hidden=ex;$('explore').hidden=!ex;$('v-chat').setAttribute('aria-selected',!ex);$('v-explore').setAttribute('aria-selected',ex);if(ex&&!$('explore').dataset.done)loadExplore()}
+function view(name){const ex=name==='explore',orders=name==='orders';$('chat').hidden=ex||orders;$('explore').hidden=!ex;$('orders').hidden=!orders;$('v-chat').setAttribute('aria-selected',!ex&&!orders);$('v-explore').setAttribute('aria-selected',ex);if(ex&&!$('explore').dataset.done)loadExplore();if(orders)loadOrders()}
+async function loadOrders(){
+ const box=$('orders');box.textContent='';
+ const head=el('div','orders-head'),intro=el('div');
+ intro.append(el('h2','','Your orders'),el('p','orders-subtitle','All your previous and current orders in one place.'));
+ const refresh=el('button','orders-refresh','Refresh');refresh.type='button';refresh.onclick=()=>loadOrders();
+ head.append(intro,refresh);box.append(head);
+ const list=el('div','order-list');box.append(list);
+ try{
+  const orders=await get('/api/orders');
+  if(!orders.length){list.append(el('div','orders-empty','No orders yet. Once you place an order, it will appear here.'));return}
+  orders.forEach(o=>{
+   const card=el('article','order-card'),top=el('div','order-card-top'),meta=el('div');
+   meta.append(el('h3','', 'Order #'+o.order_id+' · '+(o.restaurant_name||'Restaurant')),
+    el('div','order-date',new Date(o.created_at*1000).toLocaleString()));
+   const status=el('span','order-status',o.status.replaceAll('_',' '));
+   if(o.status==='CANCELLED')status.classList.add('cancelled');
+   top.append(meta,status);card.append(top);
+   const items=el('ul','order-items');
+   (o.items||[]).forEach(i=>{const li=el('li'),name=el('span','',i.quantity+' × '+i.name),price=el('b','', '₹'+(i.price*i.quantity));li.append(name,price);items.append(li)});
+   card.append(items);
+   const bottom=el('div','order-card-bottom'),total=el('span','order-total','Total ₹'+o.total+' · ETA '+o.eta_minutes+' min');
+   const actions=el('div','order-actions'),track=el('button','','Track status');track.type='button';
+   track.onclick=async()=>{track.disabled=true;try{const latest=await get('/api/orders/'+o.order_id);status.textContent=latest.status.replaceAll('_',' ');status.classList.toggle('cancelled',latest.status==='CANCELLED')}catch(e){put(el('div','note',e.message))}finally{track.disabled=false}};
+   actions.append(track);bottom.append(total,actions);card.append(bottom);list.append(card);
+  });
+ }catch(e){list.append(el('div','orders-empty','Could not load your orders: '+e.message))}
+}
 async function loadExplore(){const box=$('explore');box.textContent='';box.append(el('div','note','Loading your city…'));
  try{const list=await get('/api/restaurants?limit=50');box.textContent='';box.append(el('div','explore-intro',el('div','ctitle','Your city, served beautifully')),el('p','explore-copy','A hand-picked starting point from the restaurants around you. Open a kitchen to explore its menu, find your next favourite and add it straight to your cart.'),el('div','explore-count',list.length+' restaurants to discover'),mapBlock(list));
   const xm=el('div','xm');box.append(xm);const by={};list.forEach((r,i)=>{(by[r.cuisine]=by[r.cuisine]||[]).push([r,i])});
@@ -707,6 +756,7 @@ async function loadExplore(){const box=$('explore');box.textContent='';box.appen
     t.onclick=async()=>{try{xm.textContent='';xm.append(menuCard(await get('/api/restaurants/'+r.id+'/menu')));xm.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){xm.textContent=e.message}};rail.append(t)});box.append(rail)});
   box.dataset.done=1}catch(e){box.textContent=e.message}}
 $('v-chat').onclick=()=>view('chat');$('v-explore').onclick=()=>view('explore');
+$('nav-orders').onclick=()=>{view('orders');$('app').scrollIntoView({behavior:'smooth',block:'start'})};
 
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{queuedPrompt=b.dataset.prompt;if(token){const q=queuedPrompt;queuedPrompt='';view('chat');say(q);$('app').scrollIntoView({behavior:'smooth',block:'start'})}else openAuth(false)}));
 document.querySelectorAll('[data-city]').forEach(b=>b.addEventListener('click',()=>{const city=b.dataset.city,select=$('city');if(select){const option=[...select.options].find(o=>o.value===city||o.textContent===city);if(option)select.value=option.value}openAuth(false)}));
@@ -778,7 +828,9 @@ async function say(message){if(busy)return;busy=true;document.querySelectorAll('
   put(renderReply(d.reply));Object.values(blocks).forEach(put);
   if(pending){const c=el('div','confirm');const y=el('button','yes','Yes, place order');const n=el('button','no','Change something');
    y.onclick=()=>say('yes');n.onclick=()=>{$('m').focus();put(el('div','note','Tell Genie what to change.'))};c.append(y,n);put(c)}
-  showCart(d.cart)}
+  showCart(d.cart);
+   // Re-read persisted state after every turn, especially after an order is placed.
+   await loadCart()}
  catch(e){wait.remove();put(el('div','note',e.message))}
  busy=false;$('send').disabled=false}
 $('f').onsubmit=e=>{e.preventDefault();const m=$('m').value.trim();$('m').value='';if(m)say(m)};
