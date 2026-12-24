@@ -59,3 +59,20 @@ def test_canonical_dataset_contains_new_chaat_varieties():
         "Raj Kachori", "Samosa Chaat", "Dahi Bhalla", "Corn Chaat",
     } <= names
     assert len(data) == 3000
+
+
+def test_hyderabad_has_real_dessert_menu_and_search_matches():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).parents[1] / "data/twiggy_genie_v1"
+    restaurants = {r["id"]: r for r in json.loads((root / "restaurants.json").read_text())}
+    dishes = json.loads((root / "dishes.json").read_text())
+    sweet = restaurants["R040"]
+    assert sweet["city"] == "Hyderabad"
+    assert sweet["cuisine"] == "Desserts"
+    menu = [d for d in dishes if d["restaurant_id"] == "R040"]
+    assert len(menu) == 25
+    assert any(d["name"] in {"Rasmalai", "Gulab Jamun", "Fruit Custard", "Chocolate Brownie"} and d["price"] <= 200 for d in menu)
+    assert all(len([d for d in dishes if d["restaurant_id"] == r["id"]]) == 25 for r in restaurants.values())
+
