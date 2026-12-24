@@ -13,9 +13,9 @@ router = APIRouter(prefix="/api")
 # such as "Rasmalai", rather than a literal "Dessert" category.
 _CATEGORY_PATTERNS = {
     "chaat": re.compile(
-        r"chaat|pani\\s*puri|golgappa|gol\\s*gappa|bhel\\s*puri|"
-        r"aloo\\s*tikki|dahi\\s*puri|sev\\s*puri|raj\\s*kachori|"
-        r"samosa\\s*chaat|dahi\\s*bhalla|corn\\s*chaat", re.I
+        r"chaat|pani\s*puri|golgappa|gol\s*gappa|bhel\s*puri|"
+        r"aloo\s*tikki|dahi\s*puri|sev\s*puri|raj\s*kachori|"
+        r"samosa\s*chaat|dahi\s*bhalla|corn\s*chaat", re.I
     ),
     "dessert": re.compile(
         r"gulab|jamun|rasmalai|kheer|halwa|laddu|jalebi|chikki|"
