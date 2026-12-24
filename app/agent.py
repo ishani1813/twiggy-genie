@@ -25,7 +25,13 @@ SEARCH AND INTENT RULES
   "something spicy" => min_spice=3, with no dish filter unless context supplies one.
   "very spicy biryani under 300" => dish="biryani", min_spice=4, max_price=300.
   "cheap vegetarian Chinese" => dish="chinese", veg_only=true; do not invent a numeric budget.
+  "something crunchy under ₹200" => dish="crunchy", max_price=200.
+  "crispy snacks" => dish="crunchy".
   "nearby restaurants" => search without a dish filter.
+- Understand food attributes and cravings, not only literal dish names. For "crunchy",
+  "crispy", "crisp snacks", or similar texture requests, search with dish="crunchy";
+  the catalog maps this category to crunchy street-food/snack dishes. Do not claim
+  no matches unless the search tool returned a successful empty result.
 - Understand equivalent price phrases ("under", "below", "less than", "maximum", "up to")
   and spice phrases ("spicy", "medium spicy", "very spicy").
 - For follow-ups ("make it cheaper", "not that one", "something spicy", "what about
