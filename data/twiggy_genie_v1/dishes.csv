@@ -825,20 +825,20 @@ D0823,R033,Chole Bhature (Combo),veg,false,3,gluten,184,18,3.8
 D0824,R033,Kadai Paneer (Combo),veg,false,3,dairy,231,25,3.9
 D0825,R033,Rogan Josh (Special),nonveg,false,4,,277,18,4
 D0826,R034,Lemon Rice,veg,true,2,peanut,277,18,3.5
-D0827,R034,Mysore Masala Dosa,veg,false,5,,184,10,4.3
+D0827,R034,Papdi Chaat,veg,false,2,dairy;gluten,184,15,4.5
 D0828,R034,Rava Upma,veg,true,2,gluten;tree_nut,231,12,4.1
 D0829,R034,Idli Sambar,veg,true,1,,184,18,3.3
-D0830,R034,Mysore Masala Dosa,veg,false,5,,184,18,3.8
-D0831,R034,Idli Sambar,veg,true,1,,184,20,4.7
-D0832,R034,Rava Upma,veg,true,2,gluten;tree_nut,277,12,3.5
+D0830,R034,Aloo Tikki Chaat,veg,false,3,dairy;gluten,171,18,4.4
+D0831,R034,Dahi Puri,veg,false,2,dairy;gluten,160,15,4.3
+D0832,R034,Sev Puri,veg,false,2,gluten,150,12,4.2
 D0833,R034,Medu Vada (Large),veg,true,2,,231,30,3.8
 D0834,R034,Chettinad Chicken (Large),nonveg,false,5,,231,25,4.8
-D0835,R034,Medu Vada (Combo),veg,true,1,,277,10,3.5
+D0835,R034,Raj Kachori,veg,false,3,dairy;gluten,210,20,4.6
 D0836,R034,Idli Sambar (Special),veg,true,2,,184,12,3.1
-D0837,R034,Medu Vada (Large),veg,true,1,,277,30,3.8
+D0837,R034,Samosa Chaat,veg,false,3,dairy;gluten,180,18,4.4
 D0838,R034,Masala Dosa (Regular),veg,false,1,,231,12,4.3
-D0839,R034,Rava Upma (Special),veg,true,0,gluten;tree_nut,184,15,3.4
-D0840,R034,Masala Dosa (Special),veg,false,2,,231,20,4.4
+D0839,R034,Dahi Bhalla,veg,false,1,dairy,170,15,4.5
+D0840,R034,Corn Chaat,veg,false,2,,140,12,4.1
 D0841,R034,Chettinad Chicken (Regular),nonveg,false,3,,184,10,4.2
 D0842,R034,Chettinad Chicken (Large),nonveg,false,4,,184,10,4.6
 D0843,R034,Chettinad Chicken (Combo),nonveg,false,4,,231,25,3.1
