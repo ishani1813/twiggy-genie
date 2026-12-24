@@ -104,9 +104,9 @@ def place_order(user, confirmation_id, confirm_large=False):
         s.add(order)
         s.execute(delete(CartItem).where(CartItem.user_id == user.id))
         s.commit()
-        return describe(order)
+        return describe(order, s)
 
-def describe(o):
+def describe(o, s=None):
     minutes = (time.time() - o.created_at) / 60
     if o.cancelled:
         status = "CANCELLED"
@@ -121,8 +121,15 @@ def describe(o):
     else:
         status = "PLACED"
     first = o.items[0] if o.items else {}
+    restaurant_name = first.get("restaurant_name")
+    # Older orders may predate restaurant details in the JSON snapshot.
+    # Recover the name from the persisted dish_id so history stays readable.
+    if not restaurant_name and s is not None and first.get("dish_id"):
+        dish = s.get(Dish, first["dish_id"])
+        restaurant = s.get(Restaurant, dish.restaurant_id) if dish else None
+        restaurant_name = restaurant.name if restaurant else None
     return {"order_id": o.id, "status": status, "items": o.items,
-            "restaurant_name": first.get("restaurant_name"),
+            "restaurant_name": restaurant_name,
             "total": o.total, "eta_minutes": o.eta_minutes,
             "created_at": o.created_at}
 
@@ -136,20 +143,20 @@ def list_orders(user):
     with SessionLocal() as s:
         rows = s.scalars(select(Order).where(Order.user_id == user.id)
                          .order_by(Order.created_at.desc(), Order.id.desc())).all()
-        return [describe(order) for order in rows]
+        return [describe(order, s) for order in rows]
 
 def track_order(user, order_id):
     with SessionLocal() as s:
-        return describe(own_order(s, user, order_id))
+        return describe(own_order(s, user, order_id), s)
 
 def cancel_order(user, order_id):
     with SessionLocal() as s:
         o = own_order(s, user, order_id)
-        if describe(o)["status"] not in ("PLACED", "ACCEPTED"):
+        if describe(o, s)["status"] not in ("PLACED", "ACCEPTED"):
             raise ValueError("Too late to cancel")
         o.cancelled = True
         s.commit()
-        return describe(o)
+        return describe(o, s)
 
 class Add(BaseModel):
     dish_id: str
