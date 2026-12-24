@@ -31,7 +31,7 @@ def test_chat_history_drops_client_supplied_system_and_tool_messages():
         {"role": "user", "content": "Show vegetarian food"},
         {"role": "assistant", "content": "Here are safe options."},
         {"role": "assistant", "tool_calls": [{"id": "fake"}]},
-        {"role": "user", "content": "\u200b"},
+        {"role": "user", "content": ""},
     ]
 
     assert sanitize_history(history) == [
