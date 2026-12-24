@@ -99,7 +99,7 @@ D0097,R004,Egg Biryani (Special),egg,False,3,egg,228,10,3.5
 D0098,R004,Egg Biryani (Combo),egg,False,3,egg,343,15,4.1
 D0099,R004,Paneer Biryani (Special),veg,False,4,dairy;tree_nut,343,30,4.7
 D0100,R004,Veg Dum Biryani (Regular),veg,False,2,tree_nut,286,30,3.4
-D0101,R005,Pav Bhaji,veg,False,4,gluten;dairy,143,10,3.4
+D0101,R005,Aloo Tikki Chaat,veg,False,3,dairy;gluten,171,18,4.4
 D0102,R005,Vada Pav,veg,False,3,gluten;peanut,171,18,4.2
 D0103,R005,Pani Puri,veg,False,3,gluten,143,15,3.6
 D0104,R005,Pav Bhaji,veg,False,3,gluten;dairy,143,18,4.7
@@ -177,7 +177,7 @@ D0175,R007,Fruit Custard (Special),veg,True,0,dairy,148,10,3.2
 D0176,R008,Bhel Puri,veg,False,2,peanut,143,30,3.6
 D0177,R008,Chicken Kathi Roll,nonveg,False,2,gluten;egg,114,20,4.0
 D0178,R008,Bhel Puri,veg,False,2,peanut,114,25,3.6
-D0179,R008,Dabeli,veg,False,2,peanut;gluten,143,30,4.3
+D0179,R008,Papdi Chaat,veg,False,2,dairy;gluten,184,15,4.5
 D0180,R008,Dabeli,veg,False,2,peanut;gluten,143,30,3.2
 D0181,R008,Vada Pav,veg,False,3,gluten;peanut,143,20,3.6
 D0182,R008,Pav Bhaji (Special),veg,False,3,gluten;dairy,171,20,4.0
@@ -299,7 +299,7 @@ D0297,R012,Hyderabadi Chicken Biryani (Large),nonveg,False,5,,409,15,3.4
 D0298,R012,Egg Biryani (Special),egg,False,4,egg,409,30,3.3
 D0299,R012,Veg Dum Biryani (Regular),veg,False,3,tree_nut,272,10,4.0
 D0300,R012,Veg Dum Biryani (Large),veg,False,3,tree_nut,409,12,4.2
-D0301,R013,Dabeli,veg,False,2,peanut;gluten,136,12,4.4
+D0301,R013,Dahi Puri,veg,False,2,dairy;gluten,160,15,4.3
 D0302,R013,Chicken Kathi Roll,nonveg,False,3,gluten;egg,136,30,3.3
 D0303,R013,Chicken Kathi Roll,nonveg,False,3,gluten;egg,204,25,3.8
 D0304,R013,Bhel Puri,veg,False,3,peanut,136,20,4.8
@@ -500,7 +500,7 @@ D0498,R020,Hyderabadi Chicken Biryani (Combo),nonveg,False,5,,341,12,3.3
 D0499,R020,Hyderabadi Chicken Biryani (Regular),nonveg,False,3,,341,15,3.8
 D0500,R020,Egg Biryani (Combo),egg,False,2,egg,409,18,4.5
 D0501,R021,Bhel Puri,veg,False,1,peanut,138,15,3.9
-D0502,R021,Dabeli,veg,False,3,peanut;gluten,138,18,4.6
+D0502,R021,Sev Puri,veg,False,2,gluten,150,12,4.2
 D0503,R021,Chicken Kathi Roll,nonveg,False,3,gluten;egg,138,18,3.6
 D0504,R021,Pav Bhaji,veg,False,4,gluten;dairy,115,25,4.6
 D0505,R021,Vada Pav,veg,False,4,gluten;peanut,92,12,4.8
@@ -899,7 +899,7 @@ D0897,R036,Egg Biryani (Special),egg,False,4,egg,286,25,3.5
 D0898,R036,Egg Biryani (Regular),egg,False,2,egg,343,12,3.4
 D0899,R036,Paneer Biryani (Large),veg,False,2,dairy;tree_nut,286,18,3.1
 D0900,R036,Veg Dum Biryani (Combo),veg,False,4,tree_nut,286,25,3.5
-D0901,R037,Pav Bhaji,veg,False,2,gluten;dairy,136,20,4.5
+D0901,R037,Raj Kachori,veg,False,3,dairy;gluten,210,20,4.6
 D0902,R037,Dabeli,veg,False,1,peanut;gluten,136,10,3.5
 D0903,R037,Chicken Kathi Roll,nonveg,False,2,gluten;egg,204,15,4.3
 D0904,R037,Vada Pav,veg,False,3,gluten;peanut,136,25,4.3
@@ -1099,7 +1099,7 @@ D1097,R044,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,286,12,4.2
 D1098,R044,Veg Dum Biryani (Combo),veg,False,2,tree_nut,343,18,3.2
 D1099,R044,Hyderabadi Chicken Biryani (Regular),nonveg,False,3,,343,18,3.3
 D1100,R044,Mutton Biryani (Combo),nonveg,False,4,,286,15,4.5
-D1101,R045,Dabeli,veg,False,3,peanut;gluten,204,15,4.6
+D1101,R045,Samosa Chaat,veg,False,3,dairy;gluten,180,18,4.4
 D1102,R045,Dabeli,veg,False,1,peanut;gluten,136,25,4.7
 D1103,R045,Vada Pav,veg,False,2,gluten;peanut,136,15,4.4
 D1104,R045,Chicken Kathi Roll,nonveg,False,2,gluten;egg,170,10,4.8
@@ -1224,7 +1224,7 @@ D1222,R049,Jeera Rice (Large),veg,True,0,,184,30,3.6
 D1223,R049,Rogan Josh (Special),nonveg,False,3,,184,25,3.6
 D1224,R049,Aloo Paratha (Large),veg,False,2,gluten;dairy,277,10,3.7
 D1225,R049,Aloo Paratha (Combo),veg,False,2,gluten;dairy,231,12,3.5
-D1226,R050,Pav Bhaji,veg,False,3,gluten;dairy,136,30,4.5
+D1226,R050,Dahi Bhalla,veg,False,1,dairy,170,15,4.5
 D1227,R050,Pani Puri,veg,False,2,gluten,136,18,3.2
 D1228,R050,Pani Puri,veg,False,4,gluten,136,20,4.8
 D1229,R050,Dabeli,veg,False,3,peanut;gluten,204,18,4.9
@@ -1502,7 +1502,7 @@ D1500,R060,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,184,12,3.8
 D1501,R061,Chicken Kathi Roll,nonveg,False,4,gluten;egg,143,18,4.5
 D1502,R061,Bhel Puri,veg,False,2,peanut,143,18,3.3
 D1503,R061,Chicken Kathi Roll,nonveg,False,3,gluten;egg,114,15,3.6
-D1504,R061,Pav Bhaji,veg,False,4,gluten;dairy,143,30,4.2
+D1504,R061,Corn Chaat,veg,True,2,,140,12,4.1
 D1505,R061,Dabeli,veg,False,2,peanut;gluten,171,15,3.2
 D1506,R061,Dabeli,veg,False,2,peanut;gluten,114,12,4.1
 D1507,R061,Dabeli (Large),veg,False,1,peanut;gluten,143,10,3.5
