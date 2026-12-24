@@ -2,6 +2,7 @@ import os
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
 import pytest
+import secrets
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 from types import SimpleNamespace
@@ -18,10 +19,10 @@ def create_tables():
 
 
 def make_user():
-    token = "test-mcp-token"
+    token = secrets.token_urlsafe(32)
     with SessionLocal() as session:
         user = User(
-            email="mcp-test@example.com",
+            email=f"mcp-{token[:12]}@example.com",
             password_hash=None,
             token_hash=digest(token),
             diet="veg",
