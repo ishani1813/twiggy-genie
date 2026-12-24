@@ -53,6 +53,27 @@ SEARCH AND INTENT RULES
   Never call place_order yourself; the server handles placement after explicit yes.
 """
 
+
+def explicit_food_category(message: str) -> str | None:
+    """Protect explicit food-category requests from unconstrained model tool calls."""
+    q = (message or "").lower()
+    if re.search(r"\b(dessert|desserts|sweet|sweets|ice\s*cream|kulfi|gulab\s*jamun|rasmalai|kheer|brownie|cake|pastry)\b", q):
+        return "dessert"
+    if re.search(r"\b(papdi\s*chaat|aloo\s*tikki\s*chaat|dahi\s*puri|sev\s*puri|raj\s*kachori|samosa\s*chaat|dahi\s*bhalla|corn\s*chaat)\b", q):
+        return q
+    if re.search(r"\bchaat\b", q):
+        return "chaat"
+    if re.search(r"\b(crunchy|crunch|crispy|crisp)\b", q):
+        return "crunchy"
+    return None
+
+def explicit_max_price(message: str) -> float | None:
+    q = (message or "").lower().replace(",", "")
+    match = re.search(r"\b(?:under|below|less than|up to|upto|within|max(?:imum)?(?: budget)?(?: of)?)\s*₹?\s*(\d+(?:\.\d+)?)", q)
+    if not match:
+        match = re.search(r"₹\s*(\d+(?:\.\d+)?)", q)
+    return float(match.group(1)) if match else None
+
 class Chat(BaseModel):
     message: str
     history: list[dict] = []
@@ -98,6 +119,9 @@ def show(cart):
 async def turn(mcp, body):
     history = body.history + [{"role": "user", "content": body.message}]
     pending, trace = body.pending, []
+    strict_food_query = explicit_food_category(body.message)
+    strict_max_price = explicit_max_price(body.message)
+    category_results_found = False
     tokens = {"in": 0, "out": 0}
     cards = {}
     failed_calls = set()
@@ -136,6 +160,11 @@ async def turn(mcp, body):
                 ok, out = False, {"error": "Not allowed"}
             else:
                 args = json.loads(tc["function"]["arguments"] or "{}")
+                if name == "search_restaurants" and strict_food_query:
+                    args["dish"] = strict_food_query
+                    args["cuisine"] = None
+                    if strict_max_price is not None:
+                        args["max_price"] = strict_max_price
                 signature = (name, json.dumps(args, sort_keys=True))
                 if signature in failed_calls:
                     ok, out = False, {"error": "This exact tool call already failed in this turn. Do not repeat it; explain the service error or ask the user to retry."}
@@ -145,7 +174,13 @@ async def turn(mcp, body):
                         failed_calls.add(signature)
             trace.append({"tool": name, "ok": ok})
             if ok and name == "search_restaurants":
-                cards["restaurants"] = out.get("result", []) if isinstance(out, dict) else out
+                rows = out.get("result", []) if isinstance(out, dict) else out
+                if strict_food_query:
+                    category_results_found = bool(rows)
+                    if rows:
+                        cards["restaurants"] = rows
+                else:
+                    cards["restaurants"] = rows
             if ok and name == "get_menu":
                 cards["menu"] = out
             history.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out)})
