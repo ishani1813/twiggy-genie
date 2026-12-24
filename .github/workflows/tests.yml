@@ -12,7 +12,7 @@ permissions:
 jobs:
   pytest:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,3 +29,22 @@ jobs:
         env:
           DATABASE_URL: sqlite:///./test-ci.db
         run: python -m pytest -q
+      - name: Start isolated API and MCP server
+        env:
+          DATABASE_URL: sqlite:///./mcp-ci.db
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/twiggy-mcp.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8000/health
+      - name: Test all MCP tools over Streamable HTTP
+        env:
+          DATABASE_URL: sqlite:///./mcp-ci.db
+        run: python -m pytest -q tests/test_mcp_http.py
+      - name: Show server logs on failure
+        if: failure()
+        run: cat /tmp/twiggy-mcp.log
