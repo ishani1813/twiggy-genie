@@ -566,7 +566,11 @@ async function enter(url,body){$('error').textContent='';
  try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
-$('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);\n$('nav-login').onclick=()=>openAuth(true);$('nav-signup').onclick=()=>openAuth(false);$('hero-start').onclick=()=>openAuth(false);\nfunction openAuth(login){tab(login);$('auth-modal').hidden=false;setTimeout(()=>$(login?'le':'email').focus(),30)}\nfunction closeAuth(){$('auth-modal').hidden=true}\n$('auth-close').onclick=closeAuth;$('auth-x').onclick=closeAuth;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('auth-modal').hidden)closeAuth()});
+$('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
+$('nav-login').onclick=()=>openAuth(true);$('nav-signup').onclick=()=>openAuth(false);$('hero-start').onclick=()=>openAuth(false);
+function openAuth(login){tab(login);$('auth-modal').hidden=false;setTimeout(()=>$(login?'le':'email').focus(),30)}
+function closeAuth(){$('auth-modal').hidden=true}
+$('auth-close').onclick=closeAuth;$('auth-x').onclick=closeAuth;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('auth-modal').hidden)closeAuth()});
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:[...document.querySelectorAll('#allergens input:checked')].map(x=>x.value)})};
