@@ -319,6 +319,66 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 .hello{padding:4px 0}
 @media(max-width:700px){.promise-strip{grid-template-columns:1fr;margin:18px auto 24px;padding:12px}.promise{padding:6px}.hero-kicker{margin-bottom:18px}.hero h2{font-size:3.15rem}}
 
+
+/* Clean premium landing layout — no oversized decorative circles */
+.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));background:rgba(255,250,244,.96);border-bottom:1px solid #f0e2d4}
+.site-header h1{margin:0}
+.top-nav{display:flex;align-items:center;gap:30px}
+.top-nav a{color:#76695f;text-decoration:none;font-size:.9rem;font-weight:650}
+.top-nav a:hover{color:#e7653b}
+.top-nav button{font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;padding:11px 17px;border-radius:999px}
+.top-nav .nav-login{background:transparent;color:#40352d;border:1px solid #e9ddd2}
+.top-nav .nav-signup{background:#f36b3f;color:#fff;border:1px solid #f36b3f;box-shadow:0 7px 16px #f36b3f30}
+.top-nav .nav-signup:hover{background:#dc542d;transform:translateY(-1px)}
+.landing{max-width:1180px;margin:36px auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;min-height:520px}
+.hero-copy{padding:38px 18px 38px 10px;position:relative}
+.hero-kicker{display:inline-flex;padding:8px 13px;border-radius:999px;background:#fff0e7;color:#b95130;font-size:.69rem;font-weight:850;letter-spacing:.12em;margin-bottom:22px}
+.hero-copy h2{font-size:clamp(3.4rem,5.5vw,5.5rem);line-height:.94;letter-spacing:-.075em;margin:0 0 22px;color:#29231f;max-width:9ch}
+.hero-copy h2 em{font-style:normal;color:#f36b3f}
+.hero-copy p{max-width:43ch;color:#786e65;font-size:1.04rem;line-height:1.75;margin:0}
+.hero-proof{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.hero-proof span{padding:9px 12px;border-radius:999px;background:#fff;border:1px solid #f0e2d4;color:#75675c;font-size:.76rem;font-weight:700}
+.hero-cta{border:0;border-radius:999px;background:#f36b3f;color:#fff;padding:14px 20px 14px 23px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 20px #f36b3f35}
+.hero-cta span{margin-left:20px;font-size:1.1rem}
+.hero-cta:hover{background:#dc542d;transform:translateY(-2px)}
+.hero-art{height:500px;position:relative;display:block;background:transparent}
+.food-shot{position:absolute;overflow:hidden;border:8px solid #fff;border-radius:24px;background:#fff;box-shadow:0 22px 55px rgba(78,46,27,.16)}
+.food-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.food-shot span{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:999px;background:#fff;color:#3c3028;font-size:.68rem;font-weight:800}
+.shot-one{width:55%;height:65%;right:4%;top:2%;transform:rotate(5deg)}
+.shot-two{width:47%;height:49%;left:1%;top:31%;transform:rotate(-7deg)}
+.shot-three{width:37%;height:37%;right:0;bottom:0;transform:rotate(6deg)}
+.art-stamp{position:absolute;right:0;top:0;z-index:3;width:90px;height:90px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#f36b3f;color:white;border:5px solid #fff;box-shadow:0 10px 24px #f36b3f40;font-size:.58rem;letter-spacing:.12em;line-height:1.35;transform:rotate(9deg)}
+.art-stamp b{font-size:1rem;letter-spacing:.06em}
+.promise-strip{display:none}
+#promise{max-width:1120px;margin:30px auto 55px;padding:20px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#fff;border:1px solid #f0e2d4;border-radius:22px;box-shadow:0 12px 32px rgba(80,48,24,.055)}
+#promise>div{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;padding:6px 10px}
+#promise .promise-icon{grid-row:span 2;width:44px;height:44px;border-radius:14px;background:#fff0e7;color:#e7653b;display:grid;place-items:center;font-size:1.2rem}
+#promise b{font-size:.9rem;color:#342a23}
+#promise small{font-size:.75rem;color:#8a7d73}
+.auth-modal[hidden]{display:none!important}
+.auth-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.auth-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:rgba(38,27,20,.48);backdrop-filter:blur(8px);cursor:default}
+.auth-dialog{position:relative;z-index:1;width:min(100%,470px);max-height:min(90vh,820px);overflow:auto;padding:30px;background:#fffaf5;border:1px solid #f0e2d4;border-radius:26px;box-shadow:0 28px 90px #28170f35}
+.auth-x{position:absolute;right:18px;top:14px;border:0;background:#fff0e7;color:#8b4c33;border-radius:50%;width:34px;height:34px;font-size:1.35rem;cursor:pointer}
+.auth-eyebrow{color:#b95130;font-size:.67rem;font-weight:850;letter-spacing:.13em}
+.auth-dialog h2{font-size:1.85rem;line-height:1.08;letter-spacing:-.05em;margin:12px 35px 7px 0;color:#302720}
+.auth-sub{margin:0 0 20px;color:#887a70;font-size:.9rem}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button{flex:1;border:1px solid #eddfd4;background:#fff;color:#76695f;border-radius:999px;padding:11px 14px;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}
+.auth-tabs button[aria-selected=true]{background:#f36b3f;border-color:#f36b3f;color:#fff}
+.auth-dialog .panel{padding:0;border:0;box-shadow:none;background:transparent;gap:12px}
+.auth-dialog .panel label{color:#776b62;font-size:.82rem;font-weight:650}
+.auth-dialog .panel input,.auth-dialog .panel select{width:100%;margin-top:5px}
+.auth-dialog .go{width:100%;margin-top:5px}
+.auth-dialog .go span{float:right;font-size:1.1rem}
+.auth-dialog .row{grid-template-columns:1fr 1fr}
+.auth-dialog .alg{gap:5px}
+.auth-dialog .alg label{font-size:.72rem}
+.auth-dialog .alg input{width:auto;margin:0}
+@media(max-width:850px){.landing{grid-template-columns:1fr;gap:5px;margin:20px auto}.hero-copy{padding:28px 12px 5px}.hero-copy h2{font-size:clamp(3.2rem,10vw,5rem)}.hero-art{height:410px;max-width:590px;width:100%;margin:0 auto}#promise{margin:20px 14px 40px}}
+@media(max-width:600px){.site-header{height:66px;padding:0 15px}.top-nav{gap:8px}.top-nav a{display:none}.top-nav button{padding:9px 12px;font-size:.78rem}.site-header h1{font-size:1.12rem}.site-header h1:before{width:31px;height:31px}.landing{margin:14px 15px 20px;min-height:0}.hero-copy{padding:20px 2px}.hero-copy h2{font-size:3.35rem}.hero-copy p{font-size:.95rem}.hero-art{height:330px}.shot-one{width:57%;height:65%}.shot-two{width:48%;height:48%}.shot-three{width:38%;height:36%}.art-stamp{width:72px;height:72px;font-size:.5rem}.art-stamp b{font-size:.82rem}.hero-proof span{font-size:.68rem}#promise{grid-template-columns:1fr;padding:14px;margin:20px 15px 35px}.auth-dialog{padding:23px 18px}.auth-dialog h2{font-size:1.55rem}.auth-dialog .row{grid-template-columns:1fr}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
@@ -329,44 +389,52 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
  <symbol id="i-laddu" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><circle cx="24" cy="26" r="1.8"/><circle cx="36" cy="22" r="1.8"/><circle cx="40" cy="34" r="1.8"/><circle cx="26" cy="40" r="1.8"/><circle cx="33" cy="31" r="1.8"/></symbol>
 </defs></svg>
 <div id="bg" aria-hidden="true"></div>
-<header><h1>Twiggy Genie</h1>
+<header class="site-header"><h1>Twiggy Genie</h1>
+ <nav class="top-nav" aria-label="Main navigation"><a href="#start">Home</a><a href="#promise">Why Twiggy</a><button type="button" id="nav-login" class="nav-login">Log in</button><button type="button" id="nav-signup" class="nav-signup">Create account <span>↗</span></button></nav>
  <span id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></span></header>
 
 <div class="wrap">
-<div id="start">
- <div class="hero photo p-hero">
-   <span class="hero-kicker">YOUR CRAVINGS, OUR LITTLE MAGIC ✦</span>
-   <h2>Big flavour.<br>Zero fuss.<br><em>Genie knows.</em></h2>
-   <p>From a comfort-food kind of day to a full-on feast — tell Genie what sounds good. Your next favourite meal is closer than you think.</p>
-   <div class="hero-proof"><span>✦ Made for your mood</span><span>✓ Your food preferences, respected</span></div>
-  </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-   <div class="food-shot shot-one"><img src="/static/img/biryani-3.jpg" alt=""><span>Made for the moment</span></div>
-   <div class="food-shot shot-two"><img src="/static/img/dosa-3.jpg" alt=""></div>
-   <div class="food-shot shot-three"><img src="/static/img/dessert-4.jpg" alt=""></div>
-   <div class="art-stamp">GOOD<br><b>MOOD</b><br>FOOD ✳</div>
-  </div>
+<div id="start" class="landing">
+ <section class="hero-copy">
+  <span class="hero-kicker">A LITTLE MAGIC. A LOT OF FLAVOUR.</span>
+  <h2>Good food.<br><em>Great mood.</em><br>Just ask Genie.</h2>
+  <p>Craving comfort, chasing spice, or feeding the whole crew? Tell Genie what sounds delicious. We’ll find the right bite for your mood, your budget and your preferences.</p>
+  <div class="hero-proof"><span>✦ 3,000+ dishes to discover</span><span>✓ Picks that respect your preferences</span></div>
+  <button class="hero-cta" type="button" id="hero-start">Explore the menu <span>↗</span></button>
+ </section>
+ <div class="hero-art" aria-label="A taste of the menu">
+  <div class="food-shot shot-one"><img src="/static/img/biryani-3.jpg" alt="Aromatic biryani"><span>Comfort in every bite</span></div>
+  <div class="food-shot shot-two"><img src="/static/img/dosa-3.jpg" alt="Crisp masala dosa"><span>Golden. Crisp. Happy.</span></div>
+  <div class="food-shot shot-three"><img src="/static/img/dessert-4.jpg" alt="Dessert"><span>Save room for sweet</span></div>
+  <div class="art-stamp">GOOD<br><b>MOOD</b><br>FOOD ✳</div>
  </div>
- <div>
-  <div class="tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
+</div>
+<div id="auth-modal" class="auth-modal" hidden>
+ <button type="button" class="auth-backdrop" id="auth-close" aria-label="Close sign in"></button>
+ <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <button type="button" class="auth-x" id="auth-x" aria-label="Close">×</button>
+  <span class="auth-eyebrow">WELCOME TO THE GOOD SIDE</span>
+  <h2 id="auth-title">Your next favourite meal is waiting.</h2>
+  <p class="auth-sub">Sign in to pick up where your cravings left off.</p>
+  <div class="auth-tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
   <form id="li" class="panel">
-   <input id="le" type="email" placeholder="Email" autocomplete="username" required>
-   <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
-   <button class="go">Log in</button></form>
+   <label>Email address<input id="le" type="email" placeholder="you@example.com" autocomplete="username" required></label>
+   <label>Password<input id="lp" type="password" placeholder="Your password" autocomplete="current-password" required></label>
+   <button class="go">Welcome back <span>→</span></button>
+  </form>
   <form id="su" class="panel" hidden>
-   <input id="email" type="email" placeholder="Email" autocomplete="off" required>
-   <input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required>
-   <input id="address" placeholder="Delivery address" autocomplete="street-address" minlength="5" required>
+   <label>Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+   <label>Password<input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required></label>
+   <label>Delivery address<input id="address" placeholder="Where should we bring the good food?" autocomplete="street-address" minlength="5" required></label>
    <div class="row"><label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
    <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label></div>
    <div class="row"><div class="lab">Allergens<div id="allergens" class="alg"><label><input type="checkbox" value="peanut">Peanut</label><label><input type="checkbox" value="tree_nut">Tree nut</label><label><input type="checkbox" value="dairy">Dairy</label><label><input type="checkbox" value="egg">Egg</label><label><input type="checkbox" value="gluten">Gluten</label><label><input type="checkbox" value="shellfish">Shellfish</label><label><input type="checkbox" value="soy">Soy</label></div></div>
    <label>Budget (₹)<input id="budget" type="number" min="1" value="500"></label></div>
-   <button class="go">Create account</button></form>
+   <button class="go">Create my account <span>→</span></button>
+  </form>
   <div id="error" role="alert"></div>
- </div>
+ </section>
 </div>
-
 <section id="promise" class="promise">
  <div><span class="promise-icon">✦</span><b>Made around you</b><small>Diet and allergen-aware picks, not guesswork.</small></div>
  <div><span class="promise-icon">⌁</span><b>Choice with character</b><small>Explore 3,000+ dishes across six cities.</small></div>
@@ -415,10 +483,10 @@ async function post(url,body,retry=true){
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
+ try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
-$('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
+$('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);\n$('nav-login').onclick=()=>openAuth(true);$('nav-signup').onclick=()=>openAuth(false);$('hero-start').onclick=()=>openAuth(false);\nfunction openAuth(login){tab(login);$('auth-modal').hidden=false;setTimeout(()=>$(login?'le':'email').focus(),30)}\nfunction closeAuth(){$('auth-modal').hidden=true}\n$('auth-close').onclick=closeAuth;$('auth-x').onclick=closeAuth;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('auth-modal').hidden)closeAuth()});
 $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.trim(),password:$('lp').value})};
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:[...document.querySelectorAll('#allergens input:checked')].map(x=>x.value)})};
