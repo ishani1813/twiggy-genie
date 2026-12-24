@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi.staticfiles import StaticFiles
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
+from sqlalchemy import inspect, text
 from app.accounts import router as accounts_router
 from app.agent import router as agent_router
 from app.auth import current_user, router
@@ -12,6 +13,10 @@ from app.orders import router as orders_router
 from app.seed import seed_database
 
 Base.metadata.create_all(engine)
+# Lightweight additive migration for existing deployments.
+if "delivery_address" not in {c["name"] for c in inspect(engine).get_columns("orders")}:
+    with engine.begin() as connection:
+        connection.execute(text("ALTER TABLE orders ADD COLUMN delivery_address VARCHAR(300)"))
 
 @asynccontextmanager
 async def lifespan(app):
