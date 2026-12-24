@@ -328,11 +328,14 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 
 /* Clean premium landing layout — no oversized decorative circles */
 .site-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));background:rgba(255,250,244,.96);border-bottom:1px solid #f0e2d4}
-.site-header h1{margin:0}
-.top-nav{display:flex;align-items:center;gap:30px}
-.top-nav a{color:#76695f;text-decoration:none;font-size:.9rem;font-weight:650}
-.top-nav a:hover{color:#e7653b}
-.top-nav button{font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;padding:11px 17px;border-radius:999px}
+.site-header h1{margin:0;flex:1;min-width:0}
+.top-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.7vw,24px);flex:none;white-space:nowrap}
+.top-nav a,.top-nav .nav-text{color:#76695f;text-decoration:none;font-size:.9rem;font-weight:650}
+.top-nav a:hover,.top-nav .nav-text:hover{color:#e7653b}
+.top-nav button{font:inherit;font-size:.86rem;font-weight:750;cursor:pointer;padding:10px 15px;border-radius:999px}
+.top-nav .nav-text{background:transparent;border:0;padding:8px 0}
+.top-nav .nav-action{background:#fff0e7;color:#9d4529;border:1px solid #f6d4c3}
+.top-nav .nav-action:hover{background:#ffe2d3}
 .top-nav .nav-login{background:transparent;color:#40352d;border:1px solid #e9ddd2}
 .top-nav .nav-signup{background:#f36b3f;color:#fff;border:1px solid #f36b3f;box-shadow:0 7px 16px #f36b3f30}
 .top-nav .nav-signup:hover{background:#dc542d;transform:translateY(-1px)}
@@ -383,7 +386,7 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 .auth-dialog .alg label{font-size:.72rem}
 .auth-dialog .alg input{width:auto;margin:0}
 @media(max-width:850px){.landing{grid-template-columns:1fr;gap:5px;margin:20px auto}.hero-copy{padding:28px 12px 5px}.hero-copy h2{font-size:clamp(3.2rem,10vw,5rem)}.hero-art{height:410px;max-width:590px;width:100%;margin:0 auto}#promise{margin:20px 14px 40px}}
-@media(max-width:600px){.site-header{height:66px;padding:0 15px}.top-nav{gap:8px}.top-nav a{display:none}.top-nav button{padding:9px 12px;font-size:.78rem}.site-header h1{font-size:1.12rem}.site-header h1:before{width:31px;height:31px}.landing{margin:14px 15px 20px;min-height:0}.hero-copy{padding:20px 2px}.hero-copy h2{font-size:3.35rem}.hero-copy p{font-size:.95rem}.hero-art{height:330px}.shot-one{width:57%;height:65%}.shot-two{width:48%;height:48%}.shot-three{width:38%;height:36%}.art-stamp{width:72px;height:72px;font-size:.5rem}.art-stamp b{font-size:.82rem}.hero-proof span{font-size:.68rem}#promise{grid-template-columns:1fr;padding:14px;margin:20px 15px 35px}.auth-dialog{padding:23px 18px}.auth-dialog h2{font-size:1.55rem}.auth-dialog .row{grid-template-columns:1fr}}
+@media(max-width:600px){.site-header{height:66px;padding:0 15px}.top-nav{gap:7px}.top-nav a,.top-nav .nav-text{display:none}.top-nav button{padding:8px 10px;font-size:.75rem}.site-header h1{font-size:1.12rem}.site-header h1:before{width:31px;height:31px}.landing{margin:14px 15px 20px;min-height:0}.hero-copy{padding:20px 2px}.hero-copy h2{font-size:3.35rem}.hero-copy p{font-size:.95rem}.hero-art{height:330px}.shot-one{width:57%;height:65%}.shot-two{width:48%;height:48%}.shot-three{width:38%;height:36%}.art-stamp{width:72px;height:72px;font-size:.5rem}.art-stamp b{font-size:.82rem}.hero-proof span{font-size:.68rem}#promise{grid-template-columns:1fr;padding:14px;margin:20px 15px 35px}.auth-dialog{padding:23px 18px}.auth-dialog h2{font-size:1.55rem}.auth-dialog .row{grid-template-columns:1fr}}
 
 
 /* Final landing-page polish */
@@ -470,6 +473,27 @@ body{background:#fffaf4!important}
  #start .hero-proof span{font-size:.72rem!important}
 }
 
+
+/* Consistent navigation whether signed in or signed out */
+.site-header{gap:24px}
+.site-header h1{flex:1 1 auto}
+.top-nav{gap:clamp(10px,1.5vw,21px)}
+.top-nav [hidden]{display:none!important}
+.why-modal[hidden]{display:none!important}
+.why-modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px}
+.why-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:rgba(38,27,20,.48);backdrop-filter:blur(8px)}
+.why-dialog{position:relative;z-index:1;width:min(100%,560px);padding:32px;background:#fffaf5;border:1px solid #f0e2d4;border-radius:26px;box-shadow:0 28px 90px #28170f35}
+.why-x{position:absolute;right:18px;top:14px;border:0;background:#fff0e7;color:#8b4c33;border-radius:50%;width:34px;height:34px;font-size:1.35rem;cursor:pointer}
+.why-eyebrow{color:#b95130;font-size:.68rem;font-weight:850;letter-spacing:.13em}
+.why-dialog h2{font-size:2rem;line-height:1.08;letter-spacing:-.05em;margin:12px 35px 10px 0;color:#302720}
+.why-dialog>p{color:#786e65;line-height:1.7;margin:0 0 18px}
+.why-points{display:grid;gap:10px}
+.why-points>div{display:grid;gap:3px;padding:13px 15px;border:1px solid #f0e2d4;border-radius:14px;background:#fff}
+.why-points b{color:#342a23}
+.why-points span{font-size:.86rem;color:#81766d;line-height:1.5}
+.why-done{margin-top:18px;border:0;border-radius:999px;background:#f36b3f;color:white;padding:11px 19px;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:700px){.site-header{gap:10px}.top-nav{gap:7px}.top-nav .nav-action{padding:8px 9px}.why-dialog{padding:26px 20px}.why-dialog h2{font-size:1.65rem}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
@@ -481,8 +505,29 @@ body{background:#fffaf4!important}
 </defs></svg>
 <div id="bg" aria-hidden="true"></div>
 <header class="site-header"><h1>Twiggy Genie</h1>
- <nav class="top-nav" aria-label="Main navigation"><a href="#start">Home</a><a href="#promise">Why Twiggy</a><button type="button" id="nav-login" class="nav-login">Log in</button><button type="button" id="nav-signup" class="nav-signup">Create account <span>↗</span></button></nav>
- <span id="bar" hidden><button id="new">New chat</button> <button id="out">Log out</button></span></header>
+ <nav class="top-nav" aria-label="Main navigation">
+  <button type="button" id="nav-home" class="nav-text">Home</button>
+  <button type="button" id="nav-why" class="nav-text">Why Twiggy</button>
+  <button type="button" id="nav-login" class="nav-login">Log in</button>
+  <button type="button" id="nav-signup" class="nav-signup">Create account <span>↗</span></button>
+  <button type="button" id="new" class="nav-action" hidden>New chat</button>
+  <button type="button" id="out" class="nav-action" hidden>Log out</button>
+ </nav></header>
+<div id="why-modal" class="why-modal" hidden>
+ <button type="button" class="why-backdrop" id="why-close-bg" aria-label="Close Why Twiggy"></button>
+ <section class="why-dialog" role="dialog" aria-modal="true" aria-labelledby="why-title">
+  <button type="button" class="why-x" id="why-close" aria-label="Close">×</button>
+  <span class="why-eyebrow">WHY TWIGGY GENIE</span>
+  <h2 id="why-title">Good food, chosen around you.</h2>
+  <p>Tell Genie what you feel like eating, what you want to spend and what matters to you. It searches menus and helps you order in a natural conversation.</p>
+  <div class="why-points">
+   <div><b>✦ Personalised picks</b><span>Recommendations that consider your city, budget, diet and food preferences.</span></div>
+   <div><b>⌁ Real menu discovery</b><span>Explore restaurants, compare dishes and view full menus.</span></div>
+   <div><b>♡ Ordering made simple</b><span>Add dishes to your cart, preview your order and track its progress.</span></div>
+  </div>
+  <button type="button" class="why-done" id="why-done">Sounds good</button>
+ </section>
+</div>
 
 <div class="wrap">
 <div id="start" class="landing">
@@ -570,11 +615,16 @@ async function post(url,body,retry=true){
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
+ try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
 $('nav-login').onclick=()=>openAuth(true);$('nav-signup').onclick=()=>openAuth(false);$('hero-start').onclick=()=>openAuth(false);
+function closeWhy(){$('why-modal').hidden=true}
+$('nav-why').onclick=()=>$('why-modal').hidden=false;
+$('why-close').onclick=closeWhy;$('why-close-bg').onclick=closeWhy;$('why-done').onclick=closeWhy;
+$('nav-home').onclick=()=>{if(!$('app').hidden){view('chat');$('app').scrollIntoView({behavior:'smooth',block:'start'})}else window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWhy()});
 function openAuth(login){tab(login);$('auth-modal').hidden=false;setTimeout(()=>$(login?'le':'email').focus(),30)}
 function closeAuth(){$('auth-modal').hidden=true}
 $('auth-close').onclick=closeAuth;$('auth-x').onclick=closeAuth;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('auth-modal').hidden)closeAuth()});
