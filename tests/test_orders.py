@@ -120,3 +120,59 @@ def test_delivery_address_is_saved_as_an_order_snapshot():
 
     tracked = orders.track_order(user, placed["order_id"])
     assert tracked["delivery_address"] == "ADDRESS Test Address, Pune"
+
+
+
+def test_missing_address_does_not_consume_confirmation():
+    user, dish_id = make_customer("NOADDRESS")
+    with SessionLocal(expire_on_commit=False) as s:
+        s.delete(s.get(Address, user.id))
+        s.commit()
+
+    orders.add_to_cart(user, dish_id)
+    confirmation_id = orders.preview_order(user)["confirmation_id"]
+    with pytest.raises(ValueError, match="delivery address"):
+        orders.place_order(user, confirmation_id)
+
+    # The failed attempt must roll back the confirmation claim.
+    with SessionLocal() as s:
+        s.add(Address(user_id=user.id, line="Added later, Pune"))
+        s.commit()
+    placed = orders.place_order(user, confirmation_id)
+    assert placed["delivery_address"] == "Added later, Pune"
+
+
+def test_confirmation_cannot_be_used_by_another_user():
+    first, dish_id = make_customer("TOKENOWNER")
+    second, _ = make_customer("TOKENOTHER")
+    orders.add_to_cart(first, dish_id)
+    confirmation_id = orders.preview_order(first)["confirmation_id"]
+
+    with pytest.raises(ValueError, match="Invalid or expired"):
+        orders.place_order(second, confirmation_id)
+    assert orders.view_cart(first)["items"][0]["quantity"] == 1
+
+
+def test_cart_quantity_endpoint_updates_and_removes_items():
+    user, dish_id = make_customer("QUANTITY")
+    orders.add_to_cart(user, dish_id)
+
+    updated = orders.set_cart_quantity_route(
+        dish_id, orders.QuantityUpdate(quantity=3), user
+    )
+    assert updated["items"][0]["quantity"] == 3
+
+    decreased = orders.set_cart_quantity_route(
+        dish_id, orders.QuantityUpdate(quantity=2), user
+    )
+    assert decreased["items"][0]["quantity"] == 2
+
+    removed = orders.remove_cart_item_route(dish_id, user)
+    assert removed["items"] == []
+
+
+def test_cart_quantity_rejects_negative_and_excessive_values():
+    with pytest.raises(Exception):
+        orders.QuantityUpdate(quantity=-1)
+    with pytest.raises(Exception):
+        orders.QuantityUpdate(quantity=21)
