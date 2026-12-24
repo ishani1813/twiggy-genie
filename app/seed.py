@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from sqlalchemy import select
+
 from app.db import Base, SessionLocal, engine
 from app.models import Dish, Restaurant
 
@@ -12,28 +14,26 @@ def load(name):
 
 
 def seed_database():
-    """Idempotently synchronize the checked-in dataset into the active database.
-
-    Existing rows are updated by primary key; new rows are inserted. Rows are not
-    deleted, so user carts/orders and their foreign keys are not disrupted.
-    """
+    """Synchronize canonical JSON data without deleting user or order records."""
     Base.metadata.create_all(engine)
     restaurant_rows = load("restaurants.json")
     dish_rows = load("dishes.json")
 
     with SessionLocal() as session:
+        # Load each table once; avoid thousands of individual SELECTs on startup.
+        restaurants = {obj.id: obj for obj in session.scalars(select(Restaurant)).all()}
         for row in restaurant_rows:
-            obj = session.get(Restaurant, row["id"])
+            obj = restaurants.get(row["id"])
             if obj is None:
                 session.add(Restaurant(**row))
             else:
                 for key, value in row.items():
                     setattr(obj, key, value)
 
-        session.flush()  # ensure all restaurant rows exist before dishes
-
+        session.flush()
+        dishes = {obj.id: obj for obj in session.scalars(select(Dish)).all()}
         for row in dish_rows:
-            obj = session.get(Dish, row["id"])
+            obj = dishes.get(row["id"])
             if obj is None:
                 session.add(Dish(**row))
             else:
