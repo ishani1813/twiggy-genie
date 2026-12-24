@@ -31,8 +31,10 @@ def summary(s, user):
         eta = max(eta, d.prep_minutes + travel_minutes(user, r))
         items.append({"dish_id": d.id, "name": d.name,
                       "quantity": row.quantity, "price": d.price})
-    return {"restaurant_id": rid, "items": items, "total": total,
-            "eta_minutes": eta, "over_budget": total > user.budget}
+    restaurant = s.get(Restaurant, rid) if rid else None
+    return {"restaurant_id": rid, "restaurant_name": restaurant.name if restaurant else None,
+            "items": items, "total": total, "eta_minutes": eta,
+            "over_budget": total > user.budget}
 
 def fingerprint(cart):
     return hashlib.sha256(json.dumps(cart["items"]).encode()).hexdigest()
@@ -93,7 +95,11 @@ def place_order(user, confirmation_id, confirm_large=False):
                             .values(used=True)).rowcount
         if claimed != 1:
             raise ValueError("Confirmation id already used")
-        order = Order(user_id=user.id, items=cart["items"], total=cart["total"],
+        # Persist restaurant details in the order snapshot for readable history.
+        order_items = [{**item, "restaurant_id": cart["restaurant_id"],
+                        "restaurant_name": cart["restaurant_name"]}
+                       for item in cart["items"]]
+        order = Order(user_id=user.id, items=order_items, total=cart["total"],
                       created_at=time.time(), eta_minutes=cart["eta_minutes"])
         s.add(order)
         s.execute(delete(CartItem).where(CartItem.user_id == user.id))
@@ -114,14 +120,23 @@ def describe(o):
         status = "ACCEPTED"
     else:
         status = "PLACED"
+    first = o.items[0] if o.items else {}
     return {"order_id": o.id, "status": status, "items": o.items,
-            "total": o.total, "eta_minutes": o.eta_minutes}
+            "restaurant_name": first.get("restaurant_name"),
+            "total": o.total, "eta_minutes": o.eta_minutes,
+            "created_at": o.created_at}
 
 def own_order(s, user, order_id):
     o = s.get(Order, order_id)
     if not o or o.user_id != user.id:
         raise ValueError("Order not found")
     return o
+
+def list_orders(user):
+    with SessionLocal() as s:
+        rows = s.scalars(select(Order).where(Order.user_id == user.id)
+                         .order_by(Order.created_at.desc(), Order.id.desc())).all()
+        return [describe(order) for order in rows]
 
 def track_order(user, order_id):
     with SessionLocal() as s:
@@ -159,6 +174,10 @@ def preview_route(user=Depends(current_user)):
 @router.post("/orders")
 def place_route(body: Place, user=Depends(current_user)):
     return place_order(user, body.confirmation_id, body.confirm_large)
+
+@router.get("/orders")
+def orders_route(user=Depends(current_user)):
+    return list_orders(user)
 
 @router.get("/orders/{order_id}")
 def track_route(order_id: int, user=Depends(current_user)):
