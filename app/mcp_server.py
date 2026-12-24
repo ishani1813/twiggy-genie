@@ -86,7 +86,7 @@ def search_restaurants(ctx: Context, cuisine: str | None = None, veg_only: bool 
                        max_price: float | None = None, min_rating: float = 0,
                        max_eta: int | None = None, dish: str | None = None,
                        min_spice: int = 0) -> list[Restaurant]:
-    """Search open restaurants with safe dishes. Pass dish (words in the dish name), min_spice (1-5) or max_price to get matching dish ids directly."""
+    """Search open restaurants for natural-language dish/category terms, cuisine and filters. Use dish="chaat" for chaat varieties, dish="crunchy" for crispy/crunchy snacks, dish="dessert" for sweets; combine with max_price, min_spice, veg_only, min_rating and max_eta as requested. Returns matching dish IDs, names and prices; an empty list means no matching dishes in the user's city."""
     return run(ctx, lambda u: catalog.search(cuisine, veg_only, max_price, min_rating, max_eta, u, dish, min_spice))
 
 @mcp.tool()
