@@ -182,7 +182,8 @@ async def turn(mcp, body):
                 else:
                     cards["restaurants"] = rows
             if ok and name == "get_menu":
-                cards["menu"] = out
+                if not strict_food_query or category_results_found:
+                    cards["menu"] = out
             history.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out)})
             if name == "add_to_cart":
                 preview = None
