@@ -299,6 +299,26 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
  .promise>div{padding:12px}
 }
 
+
+/* Editorial landing experience and more expressive product storytelling */
+.hero{background-image:linear-gradient(0deg,rgba(27,17,12,.88) 0%,rgba(27,17,12,.28) 58%,rgba(27,17,12,.06) 100%),url(/static/img/hero.jpg),linear-gradient(135deg,#f4a56b,#a63e2d)}
+.hero-kicker{display:inline-flex;align-self:flex-start;margin-bottom:24px;padding:8px 12px;border:1px solid #ffffff75;border-radius:999px;background:#ffffff20;color:#fff;font-size:.67rem;font-weight:850;letter-spacing:.13em;backdrop-filter:blur(8px)}
+.hero h2{max-width:10ch;font-size:clamp(3rem,5.2vw,5rem);line-height:.96;letter-spacing:-.075em}
+.hero h2 em{font-style:normal;color:#ffb27f}
+.hero p{font-size:1.02rem;max-width:38ch}
+.hero-proof{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.hero-proof span{padding:8px 11px;border-radius:999px;background:#ffffff20;border:1px solid #ffffff45;color:#fff;font-size:.75rem;font-weight:700;backdrop-filter:blur(8px)}
+.promise-strip{max-width:1120px;margin:26px auto 34px;padding:19px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;border:1px solid #f0e2d4;border-radius:20px;box-shadow:0 12px 32px rgba(80,48,24,.055)}
+.promise{display:flex;align-items:center;gap:13px;padding:5px 10px}
+.promise-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:14px;background:#fff0e7;color:#e7653b;font-size:1.35rem;font-weight:800}
+.promise b,.promise small{display:block}.promise b{font-size:.92rem;color:#342a23}.promise small{font-size:.76rem;color:#8a7d73;margin-top:2px}
+#views{margin-top:0}
+.explore-intro .ctitle{font-size:1.65rem;letter-spacing:-.045em}
+.explore-copy{max-width:68ch;color:#81766d;margin:4px 0 12px}
+.explore-count{display:inline-flex;margin:0 0 14px;padding:7px 12px;border-radius:999px;background:#fff0e7;color:#a34d2d;font-size:.8rem;font-weight:750}
+.hello{padding:4px 0}
+@media(max-width:700px){.promise-strip{grid-template-columns:1fr;margin:18px auto 24px;padding:12px}.promise{padding:6px}.hero-kicker{margin-bottom:18px}.hero h2{font-size:3.15rem}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
@@ -315,11 +335,11 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 <div class="wrap">
 <div id="start">
  <div class="hero photo p-hero">
-  <div class="hero-copy">
-   <span class="eyebrow"><i></i> YOUR CRAVINGS, CONSIDERED</span>
-   <h2>Good food.<br><em>Great mood.</em><br>Genie gets it.</h2>
-   <p>From comfort-food classics to something new, discover dishes that fit your taste, your diet and your budget.</p>
-   <div class="hero-proof"><span>✦</span> 120 restaurants <b>·</b> 3,000+ dishes <b>·</b> 6 cities</div>
+   <span class="hero-kicker">YOUR CRAVINGS, OUR LITTLE MAGIC ✦</span>
+   <h2>Big flavour.<br>Zero fuss.<br><em>Genie knows.</em></h2>
+   <p>From a comfort-food kind of day to a full-on feast — tell Genie what sounds good. Your next favourite meal is closer than you think.</p>
+   <div class="hero-proof"><span>✦ Made for your mood</span><span>✓ Your food preferences, respected</span></div>
+  </div>
   </div>
   <div class="hero-art" aria-hidden="true">
    <div class="food-shot shot-one"><img src="/static/img/biryani-3.jpg" alt=""><span>Made for the moment</span></div>
@@ -352,6 +372,11 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
  <div><span class="promise-icon">⌁</span><b>Choice with character</b><small>Explore 3,000+ dishes across six cities.</small></div>
  <div><span class="promise-icon">♡</span><b>Genie does the legwork</b><small>Find, compare and order in a conversation.</small></div>
 </section>
+<section class="promise-strip" aria-label="Twiggy Genie highlights">
+ <div class="promise"><span class="promise-icon">⌁</span><div><b>Find your flavour</b><small>Explore dishes across your city</small></div></div>
+ <div class="promise"><span class="promise-icon">♡</span><div><b>Made around you</b><small>Diet and allergen-aware picks</small></div></div>
+ <div class="promise"><span class="promise-icon">✦</span><div><b>Order with Genie</b><small>From first craving to checkout</small></div></div>
+</section>
 <div id="views" class="tabs" hidden><button id="v-chat" aria-selected="true">Ask Genie</button><button id="v-explore" aria-selected="false">Explore your city</button></div>
 <div id="app" hidden>
  <section id="chat"><div id="log"></div>
@@ -371,10 +396,10 @@ const $=id=>document.getElementById(id);
   s.setAttribute('width',size);s.setAttribute('height',size);s.style.cssText='left:'+x+'%;top:'+y+'%;color:var(--'+c+');--d:'+d+'s;--l:'+l+'s';
   const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);bg.append(s)})})();let token,history=[],pending=null,busy=false;
 const TILES=[['Dosa','p-dosa','I would like a dosa'],['Biryani','p-biryani','I would like a biryani'],['Thali','p-thali','I would like a thali'],['Chaat','p-chaat','I would like some chaat'],['Dessert','p-dessert','I would like a dessert']];
-const IDEAS=['Something spicy under ₹300','A light lunch','Where is my order?'];
+const IDEAS=['A comforting meal under ₹300','Something spicy and satisfying','Show me the best-rated dishes','Track my latest order'];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function put(e){$('log').append(e);e.scrollIntoView({block:'end'});return e}
-function hello(){const h=el('div','hello');const b=el('b','','What are you craving?');h.append(b,el('span','','Pick a favourite, or type your own request below.'));
+function hello(){const h=el('div','hello');const b=el('b','','A little hungry? Let’s fix that.');h.append(b,el('span','','Choose a craving to get started, or tell Genie exactly what you’re in the mood for.'));
  const t=el('div','tiles');TILES.forEach(([name,cls,msg])=>{const b=el('button','tile photo '+cls,name);b.type='button';b.onclick=()=>say(msg);t.append(b)});h.append(t);
  const c=el('div','chips');IDEAS.forEach(x=>{const b=el('button','chip',x);b.type='button';b.onclick=()=>say(x);c.append(b)});h.append(c);put(h)}
 function showCart(c){const box=$('cart');box.textContent='';
@@ -429,7 +454,7 @@ function cover(r,i){const h=hash(r.id),url=pick(CUISINE[r.cuisine]||MAN.map(m=>m
  s.setAttribute('class','stk');s.setAttribute('viewBox','0 0 64 64');u.setAttribute('href','#i-'+(ICON[r.cuisine]||'chai'));s.append(u);c.append(s);return c}
 function view(name){const ex=name==='explore';$('chat').hidden=ex;$('explore').hidden=!ex;$('v-chat').setAttribute('aria-selected',!ex);$('v-explore').setAttribute('aria-selected',ex);if(ex&&!$('explore').dataset.done)loadExplore()}
 async function loadExplore(){const box=$('explore');box.textContent='';box.append(el('div','note','Loading your city…'));
- try{const list=await get('/api/restaurants?limit=50');box.textContent='';box.append(el('div','ctitle',list.length+' open kitchens in your city'),mapBlock(list));
+ try{const list=await get('/api/restaurants?limit=50');box.textContent='';box.append(el('div','explore-intro',el('div','ctitle','Your city, served beautifully')),el('p','explore-copy','A hand-picked starting point from the restaurants around you. Open a kitchen to explore its menu, find your next favourite and add it straight to your cart.'),el('div','explore-count',list.length+' restaurants to discover'),mapBlock(list));
   const xm=el('div','xm');box.append(xm);const by={};list.forEach((r,i)=>{(by[r.cuisine]=by[r.cuisine]||[]).push([r,i])});
   Object.entries(by).forEach(([cu,rs])=>{box.append(el('div','rail-title',cu));const rail=el('div','rail');
    rs.forEach(([r,i])=>{const t=el('button','rt');t.append(cover(r,i));const b=el('div','rb'),top=el('div','rtop');top.append(el('span','rname',r.name),el('span','rating','★ '+r.rating));
