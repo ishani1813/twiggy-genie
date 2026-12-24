@@ -36,3 +36,26 @@ def test_search_returns_filtered_dish_matches_without_error():
     assert len(results) == 1
     assert results[0]["matches"][0]["name"] == "Rasmalai"
     assert results[0]["matches"][0]["price"] == 150
+
+
+def test_chaat_and_crunchy_category_matching():
+    assert dish_query_matches("Papdi Chaat", "South Indian", "papdi chaat")
+    assert dish_query_matches("Bhel Puri", "Street Food", "something crunchy")
+    assert dish_query_matches("Aloo Tikki Chaat", "Street Food", "crunchy snacks")
+    assert not dish_query_matches("Chicken Biryani", "North Indian", "something crunchy")
+
+
+def test_canonical_dataset_contains_new_chaat_varieties():
+    import json
+    from pathlib import Path
+
+    data = json.loads(
+        (Path(__file__).parents[1] / "data/twiggy_genie_v1/dishes.json")
+        .read_text(encoding="utf-8")
+    )
+    names = {dish["name"] for dish in data}
+    assert {
+        "Papdi Chaat", "Aloo Tikki Chaat", "Dahi Puri", "Sev Puri",
+        "Raj Kachori", "Samosa Chaat", "Dahi Bhalla", "Corn Chaat",
+    } <= names
+    assert len(data) == 3000
