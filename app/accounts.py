@@ -20,6 +20,9 @@ class Address(Base):
 class FullProfile(Profile):
     address: str = Field(min_length=5, max_length=200)
 
+class AddressUpdate(BaseModel):
+    address: str = Field(min_length=5, max_length=300)
+
 class Credentials(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=120)
     password: str = Field(min_length=8, max_length=100)
@@ -65,6 +68,23 @@ def login(body: Credentials):
         token = new_token(user)  # a new login replaces the old token
         s.commit()
     return {"token": token}
+
+@router.get("/address")
+def get_address(current=Depends(current_user)):
+    with SessionLocal() as s:
+        address = s.get(Address, current.id)
+        return {"address": address.line if address else ""}
+
+@router.put("/address")
+def save_address(body: AddressUpdate, current=Depends(current_user)):
+    with SessionLocal() as s:
+        address = s.get(Address, current.id)
+        if address:
+            address.line = body.address.strip()
+        else:
+            s.add(Address(user_id=current.id, line=body.address.strip()))
+        s.commit()
+    return {"saved": True, "address": body.address.strip()}
 
 @router.put("/profile")
 def update_profile(body: FullProfile, current=Depends(current_user)):
