@@ -379,6 +379,22 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 @media(max-width:850px){.landing{grid-template-columns:1fr;gap:5px;margin:20px auto}.hero-copy{padding:28px 12px 5px}.hero-copy h2{font-size:clamp(3.2rem,10vw,5rem)}.hero-art{height:410px;max-width:590px;width:100%;margin:0 auto}#promise{margin:20px 14px 40px}}
 @media(max-width:600px){.site-header{height:66px;padding:0 15px}.top-nav{gap:8px}.top-nav a{display:none}.top-nav button{padding:9px 12px;font-size:.78rem}.site-header h1{font-size:1.12rem}.site-header h1:before{width:31px;height:31px}.landing{margin:14px 15px 20px;min-height:0}.hero-copy{padding:20px 2px}.hero-copy h2{font-size:3.35rem}.hero-copy p{font-size:.95rem}.hero-art{height:330px}.shot-one{width:57%;height:65%}.shot-two{width:48%;height:48%}.shot-three{width:38%;height:36%}.art-stamp{width:72px;height:72px;font-size:.5rem}.art-stamp b{font-size:.82rem}.hero-proof span{font-size:.68rem}#promise{grid-template-columns:1fr;padding:14px;margin:20px 15px 35px}.auth-dialog{padding:23px 18px}.auth-dialog h2{font-size:1.55rem}.auth-dialog .row{grid-template-columns:1fr}}
 
+
+/* Final landing-page polish */
+body::before{display:none!important}
+body{background:#fffaf4!important}
+#bg{display:none!important}
+.site-header{position:sticky;top:0;z-index:30}
+.landing{min-height:500px}
+.hero-art{isolation:isolate}
+.food-shot{transition:transform .25s ease,box-shadow .25s ease}
+.food-shot:hover{z-index:4;box-shadow:0 28px 65px rgba(78,46,27,.23)}
+.shot-one:hover{transform:rotate(2deg) translateY(-5px)}
+.shot-two:hover{transform:rotate(-3deg) translateY(-5px)}
+.shot-three:hover{transform:rotate(2deg) translateY(-5px)}
+#promise{margin-top:18px}
+@media(max-width:850px){.landing{min-height:0}.hero-art{margin-top:8px}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
@@ -439,11 +455,6 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
  <div><span class="promise-icon">✦</span><b>Made around you</b><small>Diet and allergen-aware picks, not guesswork.</small></div>
  <div><span class="promise-icon">⌁</span><b>Choice with character</b><small>Explore 3,000+ dishes across six cities.</small></div>
  <div><span class="promise-icon">♡</span><b>Genie does the legwork</b><small>Find, compare and order in a conversation.</small></div>
-</section>
-<section class="promise-strip" aria-label="Twiggy Genie highlights">
- <div class="promise"><span class="promise-icon">⌁</span><div><b>Find your flavour</b><small>Explore dishes across your city</small></div></div>
- <div class="promise"><span class="promise-icon">♡</span><div><b>Made around you</b><small>Diet and allergen-aware picks</small></div></div>
- <div class="promise"><span class="promise-icon">✦</span><div><b>Order with Genie</b><small>From first craving to checkout</small></div></div>
 </section>
 <div id="views" class="tabs" hidden><button id="v-chat" aria-selected="true">Ask Genie</button><button id="v-explore" aria-selected="false">Explore your city</button></div>
 <div id="app" hidden>
