@@ -636,7 +636,8 @@ function mapBlock(list){const box=el('div','map');
 // Render only explicitly marked Markdown spans as formatting.
 function renderReply(value){
  const root=el('div','msg genie');
- const source=String(value??'').replace(/\r\n?/g,'\n');
+ // Decode API/model HTML entities before parsing Markdown; text is still inserted as text nodes.
+ const source=decodeEntities(String(value??'')).replace(/\r\n?/g,'\n');
  function inline(parent,text){
   const re=/\*\*(.+?)\*\*|__(.+?)__|\*(.+?)\*|_(.+?)_|\x60([^\x60]+)\x60/g;
   let at=0,m;
