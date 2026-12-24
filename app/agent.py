@@ -59,8 +59,12 @@ def explicit_food_category(message: str) -> str | None:
     q = (message or "").lower()
     if re.search(r"\b(dessert|desserts|sweet|sweets|ice\s*cream|kulfi|gulab\s*jamun|rasmalai|kheer|brownie|cake|pastry)\b", q):
         return "dessert"
-    if re.search(r"\b(papdi\s*chaat|aloo\s*tikki\s*chaat|dahi\s*puri|sev\s*puri|raj\s*kachori|samosa\s*chaat|dahi\s*bhalla|corn\s*chaat)\b", q):
-        return q
+    specific = re.search(
+        r"\b(papdi\s*chaat|aloo\s*tikki\s*chaat|dahi\s*puri|sev\s*puri|"
+        r"raj\s*kachori|samosa\s*chaat|dahi\s*bhalla|corn\s*chaat)\b", q
+    )
+    if specific:
+        return specific.group(1)
     if re.search(r"\bchaat\b", q):
         return "chaat"
     if re.search(r"\b(crunchy|crunch|crispy|crisp)\b", q):
@@ -160,9 +164,12 @@ async def turn(mcp, body):
                 ok, out = False, {"error": "Not allowed"}
             else:
                 args = json.loads(tc["function"]["arguments"] or "{}")
-                if name == "search_restaurants" and strict_food_query:
-                    args["dish"] = strict_food_query
-                    args["cuisine"] = None
+                if name == "search_restaurants":
+                    # Enforce explicit constraints in code rather than relying only
+                    # on the model to pass the right tool arguments.
+                    if strict_food_query:
+                        args["dish"] = strict_food_query
+                        args["cuisine"] = None
                     if strict_max_price is not None:
                         args["max_price"] = strict_max_price
                 signature = (name, json.dumps(args, sort_keys=True))
