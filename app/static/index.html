@@ -626,6 +626,39 @@ function mapBlock(list){const box=el('div','map');
   const g=L.featureGroup(pts.map(r=>L.marker([r.lat,r.lng],{icon:L.divIcon({className:'',html:'<span class="pinm">'+(list.indexOf(r)+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]})})
    .bindTooltip(r.name).on('click',()=>{const c=document.getElementById('r-'+r.id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}))).addTo(map);
   map.fitBounds(g.getBounds().pad(.2),{maxZoom:15});map.invalidateSize()},0);return box}
+// Render model Markdown as safe DOM nodes instead of showing raw **markers**.
+function renderReply(value){
+ const root=el('div','msg genie');
+ const decoder=document.createElement('textarea');
+ decoder.innerHTML=String(value??'').replace(/\\([\\*_#>\-])/g,'$1');
+ const clean=decoder.value.replace(/\\r\\n?/g,'\\n');
+ const lines=clean.split('\\n');
+ let list=null;
+ function inline(parent,text){
+  const re=/\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(.+?)\\*|_(.+?)_|\x60([^\\x60]+)\x60/g;
+  let at=0,m;
+  while((m=re.exec(text))){
+   if(m.index>at)parent.append(document.createTextNode(text.slice(at,m.index)));
+   const tag=(m[1]||m[2])?'strong':(m[3]||m[4])?'em':'code';
+   const node=document.createElement(tag);node.textContent=m[1]||m[2]||m[3]||m[4]||m[5];
+   parent.append(node);at=re.lastIndex;
+  }
+  if(at<text.length)parent.append(document.createTextNode(text.slice(at)));
+ }
+ for(const raw of lines){
+  const line=raw.trim();
+  if(!line){list=null;continue;}
+  const item=line.match(/^(?:[-*+]\\s+|(\\d+)\\.\\s+)(.*)$/);
+  if(item){
+   const ordered=!!item[1],tag=ordered?'ol':'ul';
+   if(!list||list.tagName.toLowerCase()!==tag){list=document.createElement(tag);root.append(list);}
+   const li=document.createElement('li');inline(li,item[2]);list.append(li);continue;
+  }
+  list=null;
+  const p=document.createElement('p');inline(p,line);root.append(p);
+ }
+ return root;
+}
 function results(cards){const out={};
  if(cards.restaurants&&cards.restaurants.length){const w=el('div','cards');w.append(el('div','ctitle',cards.restaurants.length+' restaurants near you'),mapBlock(cards.restaurants));
   const l=el('div','rlist');cards.restaurants.forEach((r,i)=>l.append(restCard(r,i)));w.append(l);out.search_restaurants=w}
@@ -638,7 +671,7 @@ async function say(message){if(busy)return;busy=true;document.querySelectorAll('
  put(el('div','msg me',message));$('send').disabled=true;const wait=put(el('div','note','Genie is thinking…'));
  try{const d=await post('/api/chat',{message,history,pending});history=d.history;pending=d.pending;wait.remove();
   const blocks=results(d.cards||{});if(d.trace.length)chips(d.trace,blocks);
-  put(el('div','msg genie',d.reply));Object.values(blocks).forEach(put);
+  put(renderReply(d.reply));Object.values(blocks).forEach(put);
   if(pending){const c=el('div','confirm');const y=el('button','yes','Yes, place order');const n=el('button','no','Change something');
    y.onclick=()=>say('yes');n.onclick=()=>{$('m').focus();put(el('div','note','Tell Genie what to change.'))};c.append(y,n);put(c)}
   showCart(d.cart)}
