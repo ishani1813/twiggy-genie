@@ -13,18 +13,22 @@ router = APIRouter(prefix="/api")
 # such as "Rasmalai", rather than a literal "Dessert" category.
 _CATEGORY_PATTERNS = {
     "chaat": re.compile(
-        r"chaat|pani\s*puri|golgappa|gol\s*gappa|bhel\s*puri|"
-        r"aloo\s*tikki|dahi\s*puri|sev\s*puri|raj\s*kachori|"
-        r"samosa\s*chaat|dahi\s*bhalla|corn\s*chaat", re.I
+        r"chaat|pani\\s*puri|golgappa|gol\\s*gappa|bhel\\s*puri|"
+        r"aloo\\s*tikki|dahi\\s*puri|sev\\s*puri|raj\\s*kachori|"
+        r"samosa\\s*chaat|dahi\\s*bhalla|corn\\s*chaat", re.I
+    ),
+    "crunchy": re.compile(
+        r"chaat|puri|kachori|tikki|vada|pakora|pakoda|samosa|papad|"
+        r"nachos|fries|chips|crispy|crunch|bhel|sev|dabeli", re.I
     ),
     "dessert": re.compile(
         r"gulab|jamun|rasmalai|kheer|halwa|laddu|jalebi|chikki|"
-        r"cake|ice\s*cream|mousse|tart|pastry|brownie|pudding|"
+        r"cake|ice\\s*cream|mousse|tart|pastry|brownie|pudding|"
         r"sundae|cheesecake|pavlova|meringue|dessert|kulfi|barfi|"
         r"payasam|mishti|sweet", re.I
     ),
 }
-_CATEGORY_ALIASES = {"desserts": "dessert", "sweet": "dessert", "sweets": "dessert", "chaats": "chaat"}
+_CATEGORY_ALIASES = {"desserts": "dessert", "sweet": "dessert", "sweets": "dessert", "chaats": "chaat", "crispy": "crunchy", "crunchies": "crunchy"}
 _QUERY_STOP_WORDS = {
     "in", "a", "an", "the", "for", "of", "some", "any", "please", "show", "me",
     "under", "below", "less", "than", "upto", "up", "to", "rs", "rupee", "rupees",
