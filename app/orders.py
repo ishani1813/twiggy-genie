@@ -1,11 +1,12 @@
 import hashlib, json, secrets, time
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import delete, select, update
 from app.auth import current_user
 from app.catalog import travel_minutes
 from app.db import SessionLocal
 from app.models import CartItem, Confirmation, Dish, Order, Restaurant
+from app.accounts import Address
 from app.safety import is_open, is_safe
 
 router = APIRouter(prefix="/api")
@@ -99,8 +100,12 @@ def place_order(user, confirmation_id, confirm_large=False):
         order_items = [{**item, "restaurant_id": cart["restaurant_id"],
                         "restaurant_name": cart["restaurant_name"]}
                        for item in cart["items"]]
+        address = s.get(Address, user.id)
+        if not address or not address.line.strip():
+            raise ValueError("Please add a delivery address before placing your order")
         order = Order(user_id=user.id, items=order_items, total=cart["total"],
-                      created_at=time.time(), eta_minutes=cart["eta_minutes"])
+                      created_at=time.time(), eta_minutes=cart["eta_minutes"],
+                      delivery_address=address.line)
         s.add(order)
         s.execute(delete(CartItem).where(CartItem.user_id == user.id))
         s.commit()
@@ -131,7 +136,7 @@ def describe(o, s=None):
     return {"order_id": o.id, "status": status, "items": o.items,
             "restaurant_name": restaurant_name,
             "total": o.total, "eta_minutes": o.eta_minutes,
-            "created_at": o.created_at}
+            "created_at": o.created_at, "delivery_address": o.delivery_address}
 
 def own_order(s, user, order_id):
     o = s.get(Order, order_id)
@@ -162,6 +167,9 @@ class Add(BaseModel):
     dish_id: str
     quantity: int = 1
 
+class QuantityUpdate(BaseModel):
+    quantity: int = Field(ge=0, le=20)
+
 class Place(BaseModel):
     confirmation_id: str
     confirm_large: bool = False
@@ -173,6 +181,37 @@ def cart_route(user=Depends(current_user)):
 @router.post("/cart")
 def add_route(body: Add, user=Depends(current_user)):
     return add_to_cart(user, body.dish_id, body.quantity)
+
+@router.put("/cart/{dish_id}")
+def set_cart_quantity_route(dish_id: str, body: QuantityUpdate, user=Depends(current_user)):
+    with SessionLocal() as s:
+        d = s.get(Dish, dish_id)
+        if not d:
+            raise ValueError("Dish not found")
+        row = s.get(CartItem, (user.id, dish_id))
+        if body.quantity == 0:
+            if row:
+                s.delete(row)
+        else:
+            check(user, d, s.get(Restaurant, d.restaurant_id))
+            if row:
+                row.quantity = body.quantity
+            else:
+                other = s.scalar(select(Dish.restaurant_id).join(CartItem, CartItem.dish_id == Dish.id).where(CartItem.user_id == user.id, Dish.restaurant_id != d.restaurant_id))
+                if other:
+                    raise ValueError("Cart has items from another restaurant")
+                s.add(CartItem(user_id=user.id, dish_id=dish_id, quantity=body.quantity))
+        s.commit()
+        return summary(s, user)
+
+@router.delete("/cart/{dish_id}")
+def remove_cart_item_route(dish_id: str, user=Depends(current_user)):
+    with SessionLocal() as s:
+        row = s.get(CartItem, (user.id, dish_id))
+        if row:
+            s.delete(row)
+            s.commit()
+        return summary(s, user)
 
 @router.post("/orders/preview")
 def preview_route(user=Depends(current_user)):
