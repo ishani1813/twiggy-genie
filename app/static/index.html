@@ -647,7 +647,7 @@ const $=id=>document.getElementById(id);
 const TILES=[['Dosa','p-dosa','I would like a dosa'],['Biryani','p-biryani','I would like a biryani'],['Thali','p-thali','I would like a thali'],['Chaat','p-chaat','I would like some chaat'],['Dessert','p-dessert','I would like a dessert']];
 const IDEAS=['A comforting meal under ₹300','Something spicy and satisfying','Show me the best-rated dishes','Track my latest order'];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=decodeEntities(String(text));return e}
-function decodeEntities(value){const t=document.createElement('textarea');t.innerHTML=value;return t.value}
+function decodeEntities(value){const t=document.createElement('textarea');let decoded=String(value);for(let i=0;i<3;i++){t.innerHTML=decoded;const next=t.value;if(next===decoded)break;decoded=next}return decoded}
 function put(e){$('log').append(e);e.scrollIntoView({block:'end'});return e}
 function hello(){const h=el('div','hello');const b=el('b','','A little hungry? Let’s fix that.');h.append(b,el('span','','Choose a craving to get started, or tell Genie exactly what you’re in the mood for.'));
  const t=el('div','tiles');TILES.forEach(([name,cls,msg])=>{const b=el('button','tile photo '+cls,name);b.type='button';b.onclick=()=>say(msg);t.append(b)});h.append(t);
