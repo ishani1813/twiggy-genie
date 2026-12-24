@@ -246,6 +246,59 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+/* Brand-led landing page and editorial food collage */
+#start{grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:30px;max-width:1160px}
+.hero.p-hero{background:#fff0e7;min-height:540px;display:block;padding:44px 38px;overflow:hidden;position:relative;border-radius:30px;box-shadow:0 24px 60px rgba(93,51,25,.12)}
+.hero.p-hero:before{content:"";position:absolute;width:410px;height:410px;border-radius:50%;right:-80px;top:68px;background:radial-gradient(circle,#ffd4b8 0,#ffdfca 55%,#ffe9dc 70%);opacity:.9}
+.hero.p-hero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #f1b28e;border-radius:50%;right:42px;top:24px;opacity:.55}
+.hero-copy{position:relative;z-index:3;max-width:54%;display:flex;flex-direction:column;align-items:flex-start}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a65330;font-size:.69rem;font-weight:850;letter-spacing:.16em;margin:4px 0 24px}
+.eyebrow i{width:8px;height:8px;background:#f36b3f;border-radius:50%;box-shadow:0 0 0 5px #f36b3f20}
+.hero.p-hero h2{font-size:clamp(2.7rem,4.5vw,4.45rem);line-height:.98;letter-spacing:-.075em;color:#2b2521;margin:0 0 20px;max-width:8ch}
+.hero.p-hero h2 em{font-style:normal;color:#ed673b}
+.hero.p-hero p{font-size:1rem;color:#74665b;line-height:1.7;max-width:35ch;margin:0}
+.hero-proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px;color:#7a5b49;font-size:.78rem;font-weight:750}
+.hero-proof span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f36b3f;color:#fff}
+.hero-proof b{color:#d6a58a}
+.hero-art{position:absolute;z-index:2;right:0;top:0;width:52%;height:100%;pointer-events:none}
+.food-shot{position:absolute;overflow:hidden;border:7px solid #fff;border-radius:25px;box-shadow:0 18px 38px #673c2b30;background:#fff}
+.food-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.food-shot span{position:absolute;left:12px;bottom:12px;background:#fffdf7eF;color:#583b2b;padding:8px 11px;border-radius:999px;font-size:.68rem;font-weight:800}
+.shot-one{width:57%;height:48%;right:9%;top:15%;transform:rotate(5deg)}
+.shot-two{width:45%;height:38%;left:0;top:43%;transform:rotate(-8deg)}
+.shot-three{width:35%;height:29%;right:3%;bottom:6%;transform:rotate(7deg)}
+.art-stamp{position:absolute;right:3%;top:7%;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#f36b3f;color:#fff;border:5px solid #fff;font-size:.58rem;line-height:1.2;letter-spacing:.12em;transform:rotate(12deg);box-shadow:0 9px 20px #9d4b2b30}
+.art-stamp b{font-size:.85rem}
+.promise{max-width:1160px;margin:24px auto 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.promise>div{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;background:#fff;border:1px solid #f0e2d4;border-radius:17px;padding:15px 17px;box-shadow:0 7px 20px #6c3b1d08}
+.promise-icon{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#fff0e7;color:#e9663b;font-size:1.2rem}
+.promise b{font-size:.9rem;color:#302720}
+.promise small{font-size:.75rem;line-height:1.4;color:#81766d}
+#start>div:last-child{align-self:center}
+#start .tabs{max-width:420px;margin-left:auto;margin-right:auto}
+#start .panel{max-width:420px;margin:0 auto}
+@media(max-width:900px){
+ #start{grid-template-columns:1fr}
+ .hero.p-hero{min-height:480px}
+ .hero-copy{max-width:58%}
+ .promise{grid-template-columns:1fr;max-width:720px}
+}
+@media(max-width:600px){
+ .hero.p-hero{min-height:500px;padding:27px 23px}
+ .hero-copy{max-width:100%}
+ .hero.p-hero h2{font-size:3rem;max-width:7ch}
+ .hero.p-hero p{max-width:29ch}
+ .hero-art{width:100%;height:47%;top:auto;bottom:0;opacity:.98}
+ .shot-one{width:43%;height:65%;right:7%;top:4%}
+ .shot-two{width:36%;height:55%;left:5%;top:22%}
+ .shot-three{width:27%;height:43%;right:2%;bottom:0}
+ .art-stamp{width:65px;height:65px;font-size:.47rem;right:2%;top:0}
+ .hero-proof{font-size:.68rem;margin-top:15px}
+ .promise{gap:8px;margin-top:16px}
+ .promise>div{padding:12px}
+}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
@@ -261,7 +314,20 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
 
 <div class="wrap">
 <div id="start">
- <div class="hero photo p-hero"><h2>Hungry? Just ask.</h2><p>Tell Genie what you feel like. It already knows your diet, your allergies and your budget.</p></div>
+ <div class="hero photo p-hero">
+  <div class="hero-copy">
+   <span class="eyebrow"><i></i> YOUR CRAVINGS, CONSIDERED</span>
+   <h2>Good food.<br><em>Great mood.</em><br>Genie gets it.</h2>
+   <p>From comfort-food classics to something new, discover dishes that fit your taste, your diet and your budget.</p>
+   <div class="hero-proof"><span>✦</span> 120 restaurants <b>·</b> 3,000+ dishes <b>·</b> 6 cities</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <div class="food-shot shot-one"><img src="/static/img/biryani-3.jpg" alt=""><span>Made for the moment</span></div>
+   <div class="food-shot shot-two"><img src="/static/img/dosa-3.jpg" alt=""></div>
+   <div class="food-shot shot-three"><img src="/static/img/dessert-4.jpg" alt=""></div>
+   <div class="art-stamp">GOOD<br><b>MOOD</b><br>FOOD ✳</div>
+  </div>
+ </div>
  <div>
   <div class="tabs" role="tablist"><button role="tab" id="tab-li" aria-selected="true">Log in</button><button role="tab" id="tab-su" aria-selected="false">Create account</button></div>
   <form id="li" class="panel">
@@ -281,6 +347,11 @@ aside h3{font-size:1.15rem;letter-spacing:-.02em}
  </div>
 </div>
 
+<section id="promise" class="promise">
+ <div><span class="promise-icon">✦</span><b>Made around you</b><small>Diet and allergen-aware picks, not guesswork.</small></div>
+ <div><span class="promise-icon">⌁</span><b>Choice with character</b><small>Explore 3,000+ dishes across six cities.</small></div>
+ <div><span class="promise-icon">♡</span><b>Genie does the legwork</b><small>Find, compare and order in a conversation.</small></div>
+</section>
 <div id="views" class="tabs" hidden><button id="v-chat" aria-selected="true">Ask Genie</button><button id="v-explore" aria-selected="false">Explore your city</button></div>
 <div id="app" hidden>
  <section id="chat"><div id="log"></div>
@@ -319,7 +390,7 @@ async function post(url,body,retry=true){
 async function get(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed ('+r.status+')');return d}
 async function loadCart(){const r=await fetch('/api/cart',{headers:{Authorization:'Bearer '+token}});if(r.ok)showCart(await r.json())}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
+ try{token=(await post(url,body)).token;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;$('app').hidden=false;$('views').hidden=false;$('bar').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus()}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
