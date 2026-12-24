@@ -2,8 +2,8 @@ from app.agent import explicit_food_category, explicit_max_price
 
 
 def test_specific_chaat_search_uses_only_the_requested_dish():
-    assert explicit_food_category("show me papdi chaat") == "papdi\\s*chaat"
-    assert explicit_food_category("I want aloo tikki chaat") == "aloo\\s*tikki\\s*chaat"
+    assert explicit_food_category("show me papdi chaat") == "papdi chaat"
+    assert explicit_food_category("I want aloo tikki chaat") == "aloo tikki chaat"
 
 
 def test_broad_categories_remain_broad():
