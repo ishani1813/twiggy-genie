@@ -681,7 +681,13 @@ let MAN=[],ME={diet:'nonveg'};
 fetch('/static/img/manifest.json').then(r=>r.json()).then(m=>{MAN=m}).catch(()=>{});
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function pick(cats,id,diet,exact){const ok=TAGS[diet]||['veg'],all=MAN.filter(m=>cats.includes(m.c)&&ok.includes(m.t)),ex=exact?all.filter(m=>m.t===diet):[],pool=ex.length?ex:all;return pool.length?'/static/img/'+pool[hash(id)%pool.length].f:null}
-function dishPhoto(d){const r=RULES.find(x=>x[1].test(d.name));return r?pick([r[0]],d.id,d.veg_type,true):null}
+function dishPhoto(d){
+ const name=String(d.name||'').toLowerCase();
+ if(/peanut\\s*chikki/.test(name))return '/static/img/dessert-peanut-chikki.webp';
+ if(/fruit\\s*custard/.test(name))return '/static/img/dessert-fruit-custard.webp';
+ if(/rasmalai/.test(name))return '/static/img/dessert-rasmalai.webp';
+ const r=RULES.find(x=>x[1].test(name));return r?pick([r[0]],d.id,d.veg_type,true):null
+}
 function thumb(d,sm){const t=el('div','th'+(sm?' sm':'')),u=dishPhoto(d),h=hash(d.id);
  t.style.backgroundImage=(u?'url('+u+'),':'')+'linear-gradient(135deg,hsl('+(h%360)+',60%,30%),#0a0a0a)';return t}
 function cover(r,i){const h=hash(r.id),url=pick(CUISINE[r.cuisine]||MAN.map(m=>m.c),r.id,ME.diet),c=el('div','cover');
