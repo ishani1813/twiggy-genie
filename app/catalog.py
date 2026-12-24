@@ -1,3 +1,4 @@
+import re
 from math import asin, cos, radians, sin, sqrt
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
@@ -37,7 +38,14 @@ def search(cuisine: str | None = None, veg_only: bool = False,
                      and d.spice_level >= min_spice
                      and all(w in d.name.lower() for w in words)]
             if found:
-                best = sorted(found, key=lambda d: (-d.rating, d.price))[:3]
+                best, seen = [], set()
+                for d in sorted(found, key=lambda d: (-d.rating, d.price)):
+                    base = re.sub(r"\s*\(.*\)", "", d.name).strip().lower()
+                    if base not in seen:
+                        seen.add(base)
+                        best.append(d)
+                    if len(best) == 3:
+                        break
                 results.append({"id": r.id, "name": r.name, "cuisine": r.cuisine,
                     "rating": r.rating, "lat": r.lat, "lng": r.lng,
                     "eta_minutes": min(d.prep_minutes for d in found) + travel,
