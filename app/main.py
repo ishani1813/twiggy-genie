@@ -9,11 +9,14 @@ from app.catalog import router as catalog_router
 from app.db import Base, engine
 from app.mcp_server import mcp, mcp_app
 from app.orders import router as orders_router
+from app.seed import seed_database
 
 Base.metadata.create_all(engine)
 
 @asynccontextmanager
 async def lifespan(app):
+    # Sync canonical JSON data on every deployment/startup; upsert preserves user data.
+    seed_database()
     async with mcp.session_manager.run():
         yield
 
