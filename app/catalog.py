@@ -32,7 +32,8 @@ _CATEGORY_ALIASES = {"desserts": "dessert", "sweet": "dessert", "sweets": "desse
 _QUERY_STOP_WORDS = {
     "in", "a", "an", "the", "for", "of", "some", "any", "please", "show", "me",
     "under", "below", "less", "than", "upto", "up", "to", "rs", "rupee", "rupees",
-    "something", "spicy",
+    "something", "spicy", "snack", "snacks", "food", "foods", "dish", "dishes",
+    "item", "items", "available", "find", "showing", "options", "option", "please",
 }
 
 def dish_query_matches(name: str, cuisine: str, query: str | None) -> bool:
