@@ -626,36 +626,40 @@ function mapBlock(list){const box=el('div','map');
   const g=L.featureGroup(pts.map(r=>L.marker([r.lat,r.lng],{icon:L.divIcon({className:'',html:'<span class="pinm">'+(list.indexOf(r)+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]})})
    .bindTooltip(r.name).on('click',()=>{const c=document.getElementById('r-'+r.id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}))).addTo(map);
   map.fitBounds(g.getBounds().pad(.2),{maxZoom:15});map.invalidateSize()},0);return box}
-// Render model Markdown as safe DOM nodes instead of showing raw **markers**.
+// Render only explicitly marked Markdown spans as formatting.
 function renderReply(value){
  const root=el('div','msg genie');
- const decoder=document.createElement('textarea');
- decoder.innerHTML=String(value??'').replace(/\\([\\*_#>\-])/g,'$1');
- const clean=decoder.value.replace(/\\r\\n?/g,'\\n');
- const lines=clean.split('\\n');
- let list=null;
+ const source=String(value??'').replace(/\r\n?/g,'\n');
  function inline(parent,text){
-  const re=/\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(.+?)\\*|_(.+?)_|\x60([^\\x60]+)\x60/g;
+  const re=/\*\*(.+?)\*\*|__(.+?)__|\*(.+?)\*|_(.+?)_|\x60([^\x60]+)\x60/g;
   let at=0,m;
   while((m=re.exec(text))){
    if(m.index>at)parent.append(document.createTextNode(text.slice(at,m.index)));
-   const tag=(m[1]||m[2])?'strong':(m[3]||m[4])?'em':'code';
-   const node=document.createElement(tag);node.textContent=m[1]||m[2]||m[3]||m[4]||m[5];
-   parent.append(node);at=re.lastIndex;
+   const content=m[1]??m[2]??m[3]??m[4]??m[5];
+   const tag=(m[1]!==undefined||m[2]!==undefined)?'strong':
+             (m[3]!==undefined||m[4]!==undefined)?'em':'code';
+   const node=document.createElement(tag);
+   node.textContent=content;
+   parent.append(node);
+   at=re.lastIndex;
   }
   if(at<text.length)parent.append(document.createTextNode(text.slice(at)));
  }
- for(const raw of lines){
+ let list=null;
+ for(const raw of source.split('\n')){
   const line=raw.trim();
   if(!line){list=null;continue;}
-  const item=line.match(/^(?:[-*+]\\s+|(\\d+)\\.\\s+)(.*)$/);
+  const item=line.match(/^(?:[-*+]\s+|(\d+)\.\s+)(.*)$/);
   if(item){
-   const ordered=!!item[1],tag=ordered?'ol':'ul';
-   if(!list||list.tagName.toLowerCase()!==tag){list=document.createElement(tag);root.append(list);}
-   const li=document.createElement('li');inline(li,item[2]);list.append(li);continue;
+   const tag=item[1]?'ol':'ul';
+   if(!list||list.tagName.toLowerCase()!==tag){
+    list=document.createElement(tag);root.append(list);
+   }
+   const li=document.createElement('li');inline(li,item[2]);list.append(li);
+  }else{
+   list=null;
+   const p=document.createElement('p');inline(p,line);root.append(p);
   }
-  list=null;
-  const p=document.createElement('p');inline(p,line);root.append(p);
  }
  return root;
 }
