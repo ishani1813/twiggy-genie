@@ -63,7 +63,7 @@ def test_eval_rejects_empty_cart_for_order_request():
     turns = [{"reply": "Here is a preview.", "pending": {"id": "x"},
               "cart": {"items": [], "total": 0}, "trace": []}]
     violations, failed = validate_result(intent, {"items": [], "total": 0}, {"id": "x"}, turns)
-    assert "empty_cart_for_food_request" in failed
+    assert "empty_cart_for_order_request" in failed
     assert "preview_without_items" in failed
 
 
