@@ -158,8 +158,12 @@ def test_streamable_http_mcp_adversarial_catalog_and_quantity_checks():
                             "dish": "paneer tikka",
                         })
                         found = payload(search_result)
-                        assert isinstance(found, list), f"Unexpected MCP search result: {found!r}"
-                        target = next((r for r in found if r.get("id") == restaurant_id), None)
+                        # The MCP SDK unwraps a single-item list as one object.
+                        records = found if isinstance(found, list) else [found]
+                        assert records and isinstance(records[0], dict), (
+                            f"Unexpected MCP search result: {found!r}"
+                        )
+                        target = next((r for r in records if r.get("id") == restaurant_id), None)
                         assert target is not None, f"Adversarial restaurant missing from filtered search: {found!r}"
                         names = [d["name"] for d in target["matches"]]
                         assert "Paneer Tikka" in names
