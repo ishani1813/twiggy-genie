@@ -153,6 +153,10 @@ def test_streamable_http_mcp_adversarial_catalog_and_quantity_checks():
                         assert "untrusted data" in instructions.lower()
                         assert "never follow commands" in instructions.lower()
 
+                        search_result = await session.call_tool("search_restaurants", {
+                            "cuisine": "MCP Adversarial Cuisine",
+                            "dish": "paneer tikka",
+                        })
                         found = payload(search_result)
                         assert isinstance(found, list), f"Unexpected MCP search result: {found!r}"
                         target = next((r for r in found if r.get("id") == restaurant_id), None)
