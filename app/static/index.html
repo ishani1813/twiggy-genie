@@ -525,6 +525,45 @@ body{background:#fffaf4!important}
 @media(max-width:900px){.feature-grid,.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-footer{grid-template-columns:repeat(2,minmax(0,1fr))}.marketing-section{margin-top:58px}}
 @media(max-width:600px){.impact-stats{margin:22px 14px 8px;padding:15px 8px}.stat{padding:4px 9px}.stat b{font-size:1.35rem}.stat span{font-size:.68rem}.stat i{display:none}.marketing-section{padding:0 14px;margin-top:48px}.section-heading{margin-bottom:20px}.feature-grid,.discover-grid{grid-template-columns:1fr 1fr;gap:9px}.feature-card{min-height:205px;padding:15px}.feature-card>span:not(.feature-icon){font-size:.78rem}.popular-section{padding:30px 14px;border-radius:20px}.discover-card{min-height:175px;padding:14px}.discover-card b{font-size:.92rem}.city-grid{grid-template-columns:1fr 1fr;gap:8px}.city-grid button{padding:13px 11px;font-size:.77rem}.site-footer{margin-top:52px;padding:32px 20px;grid-template-columns:1fr 1fr;gap:28px 18px}.footer-brand{grid-column:1/-1}}
 
+
+/* Final footer and food-card correction */
+.site-footer{
+  position:relative!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100vw!important;max-width:none!important;box-sizing:border-box!important;
+  margin:64px 0 0!important;
+  padding:48px max(28px,calc((100vw - 1160px)/2))!important;
+  display:grid!important;
+  grid-template-columns:minmax(230px,1.35fr) repeat(3,minmax(150px,1fr))!important;
+  align-items:start!important;justify-items:start!important;
+  gap:clamp(22px,3.5vw,48px)!important;
+  background:#f7f3f0!important;
+}
+.site-footer>*{min-width:0!important;justify-self:start!important}
+.footer-brand{grid-column:auto!important;max-width:260px}
+.footer-brand p{max-width:22ch;line-height:1.65}
+.footer-column{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:13px!important;text-align:left!important}
+.footer-column>b{display:block;margin:0 0 5px!important;color:#302720;font-size:.94rem}
+.footer-column button{display:block!important;width:auto!important;max-width:100%;padding:0!important;margin:0!important;text-align:left!important;line-height:1.45!important;color:#756b67!important;background:transparent!important;border:0!important;cursor:pointer!important}
+.footer-column button:hover,.footer-column button:focus-visible{color:#e9663b!important;text-decoration:underline;text-underline-offset:4px}
+.discover-card{
+  background-size:cover!important;background-repeat:no-repeat!important;
+  background-position:center!important;isolation:isolate;
+  min-height:220px!important;border:0!important;
+}
+.discover-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(30,17,10,.78),rgba(30,17,10,.04) 78%)}
+.discover-biryani{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:0 0!important}
+.discover-chaat{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:100% 0!important}
+.discover-south{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:0 100%!important}
+.discover-sweet{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:100% 100%!important}
+@media(max-width:900px){
+ .site-footer{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:38px 28px!important;gap:30px 24px!important}
+}
+@media(max-width:600px){
+ .site-footer{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:32px 20px!important;gap:26px 18px!important}
+ .footer-brand{grid-column:1/-1!important;max-width:none}
+ .discover-card{min-height:180px!important;padding:14px!important}
+}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z"/><path d="M22 54h20"/><path d="M24 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10"/></symbol>
