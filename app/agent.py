@@ -90,6 +90,16 @@ def explicit_max_price(message: str) -> float | None:
         match = re.search(r"₹\s*(\d+(?:\.\d+)?)", q)
     return float(match.group(1)) if match else None
 
+def is_vague_food_request(message: str) -> bool:
+    """Identify standalone requests that provide no food, cuisine, or meal preference."""
+    q = re.sub(r"[^a-z0-9 ]", " ", (message or "").casefold())
+    q = " ".join(q.split())
+    return q in {
+        "something nice", "something good", "anything nice", "anything good",
+        "surprise me", "recommend something", "suggest something",
+        "what should i eat", "you choose",
+    }
+
 class Chat(BaseModel):
     message: str
     history: list[dict] = []
@@ -147,7 +157,8 @@ def show(cart):
     return "\n".join(lines) + f"\nTotal ₹{cart['total']:g}, about {cart['eta_minutes']} min.{note}\nReply yes to place it."
 
 async def turn(mcp, body):
-    history = sanitize_history(body.history) + [{"role": "user", "content": body.message[:12000]}]
+    prior_history = sanitize_history(body.history)
+    history = prior_history + [{"role": "user", "content": body.message[:12000]}]
     pending, trace = body.pending, []
     strict_food_query = explicit_food_category(body.message)
     strict_max_price = explicit_max_price(body.message)
@@ -159,6 +170,11 @@ async def turn(mcp, body):
     def done(reply):
         history.append({"role": "assistant", "content": reply})
         return {"reply": reply, "history": history, "pending": pending, "trace": trace, "tokens": tokens, "cards": cards}
+
+    # With no prior context, ask what the user means instead of guessing a dish.
+    # Keep this limited to standalone vague prompts; context-aware follow-ups still work.
+    if not prior_history and not pending and is_vague_food_request(body.message):
+        return done("Sure! What are you in the mood for: a full meal, a snack, or something sweet? Do you have a cuisine or budget preference?")
 
     # Only this code path can place an order, and only on an explicit yes.
     if pending and YES.fullmatch(body.message):
