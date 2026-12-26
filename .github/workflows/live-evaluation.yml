@@ -1,0 +1,54 @@
+name: Live Genie evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of sample intents to run (1–40)"
+        required: true
+        default: "40"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  live-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Check deployed app health
+        env:
+          BASE_URL: https://twiggy-genie-6nzu.onrender.com
+        run: |
+          python - <<'PY'
+          import os, httpx
+          url = os.environ["BASE_URL"].rstrip("/") + "/health"
+          response = httpx.get(url, timeout=60)
+          response.raise_for_status()
+          print("Production health:", response.status_code, response.text[:500])
+          PY
+      - name: Run fresh live evaluation
+        env:
+          BASE_URL: https://twiggy-genie-6nzu.onrender.com
+          PAUSE: "10"
+        run: python evals/run_evals.py --fresh --limit "${{ inputs.limit }}"
+      - name: Upload evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twiggy-genie-live-evaluation
+          path: evals/results.jsonl
+          if-no-files-found: warn
+          retention-days: 14
