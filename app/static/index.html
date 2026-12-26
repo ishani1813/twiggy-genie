@@ -816,7 +816,7 @@ async function loadOrders(){
  }catch(e){list.append(el('div','orders-empty','Could not load your orders: '+e.message))}
 }
 async function loadExplore(){const box=$('explore');box.textContent='';box.append(el('div','note','Loading your city…'));
- try{const list=await get('/api/restaurants?limit=50');box.textContent='';box.append(el('div','explore-intro',el('div','ctitle','Your city, served beautifully')),el('p','explore-copy','A hand-picked starting point from the restaurants around you. Open a kitchen to explore its menu, find your next favourite and add it straight to your cart.'),el('div','explore-count',list.length+' restaurants to discover'),mapBlock(list));
+ try{const list=await get('/api/restaurants?limit=50');box.textContent='';const intro=el('div','explore-intro');intro.append(el('div','ctitle','Your city, served beautifully'));box.append(intro,el('p','explore-copy','A hand-picked starting point from the restaurants around you. Open a kitchen to explore its menu, find your next favourite and add it straight to your cart.'),el('div','explore-count',list.length+' restaurants to discover'),mapBlock(list));
   const xm=el('div','xm');box.append(xm);const by={};list.forEach((r,i)=>{(by[r.cuisine]=by[r.cuisine]||[]).push([r,i])});
   Object.entries(by).forEach(([cu,rs])=>{box.append(el('div','rail-title',cu));const rail=el('div','rail');
    rs.forEach(([r,i])=>{const t=el('button','rt');t.append(cover(r,i));const b=el('div','rb'),top=el('div','rtop');top.append(el('span','rname',r.name),el('span','rating','★ '+r.rating));
