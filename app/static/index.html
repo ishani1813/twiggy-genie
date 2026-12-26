@@ -551,10 +551,14 @@ body{background:#fffaf4!important}
   min-height:220px!important;border:0!important;
 }
 .discover-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(30,17,10,.78),rgba(30,17,10,.04) 78%)}
-.discover-biryani{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:0 0!important}
-.discover-chaat{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:100% 0!important}
-.discover-south{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:0 100%!important}
-.discover-sweet{background-image:url('/static/img/discover-categories.webp')!important;background-size:200% 200%!important;background-position:100% 100%!important}
+/* Use four independent, full-resolution category photos. Never crop a contact sheet. */
+.discover-card{background-size:cover!important;background-repeat:no-repeat!important;background-position:center!important;isolation:isolate}
+.discover-card:before{z-index:0!important;background:linear-gradient(0deg,rgba(30,17,10,.84) 0%,rgba(30,17,10,.25) 58%,rgba(30,17,10,.04) 100%)!important}
+.discover-card>*{position:relative;z-index:1}
+.discover-biryani{background-image:url('/static/img/biryani.jpg')!important}
+.discover-chaat{background-image:url('/static/img/chaat.jpg')!important}
+.discover-south{background-image:url('/static/img/thali.jpg')!important}
+.discover-sweet{background-image:url('/static/img/dessert.jpg')!important}
 @media(max-width:900px){
  .site-footer{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:38px 28px!important;gap:30px 24px!important}
 }
