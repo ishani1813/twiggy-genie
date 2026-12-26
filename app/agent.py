@@ -66,9 +66,9 @@ SEARCH AND INTENT RULES
 def explicit_food_category(message: str) -> str | None:
     """Protect explicit food-category requests from unconstrained model tool calls."""
     q = (message or "").lower()
-    exact_biryani = re.search(r"\b(paneer|chicken)\s+biryani\b", q)
+    exact_biryani = re.search(r"\b(paneer|chicken)\s+biryanis?\b", q)
     if exact_biryani:
-        return exact_biryani.group(0)
+        return f"{exact_biryani.group(1)} biryani"
     if re.search(r"\b(dessert|desserts|sweet|sweets|ice\s*cream|kulfi|gulab\s*jamun|rasmalai|kheer|brownie|cake|pastry)\b", q):
         return "dessert"
     specific = re.search(
