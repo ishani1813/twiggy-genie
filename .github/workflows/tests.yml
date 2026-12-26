@@ -28,7 +28,7 @@ jobs:
       - name: Run unit tests
         env:
           DATABASE_URL: sqlite:///./test-ci.db
-        run: python -m pytest -q
+        run: python -m pytest -q --ignore=tests/test_mcp_http.py
       - name: Run Streamable HTTP MCP integration test
         env:
           DATABASE_URL: sqlite:///./mcp-ci.db
