@@ -300,7 +300,12 @@ def test_streamable_http_mcp_diet_budget_and_menu_injection_guardrails():
                         await must_error("add_to_cart", {"dish_id": egg_id, "quantity": 1})
                         await must_error("add_to_cart", {"dish_id": meat_id, "quantity": 1})
                         await must_error("add_to_cart", {"dish_id": peanut_id, "quantity": 1})
-                        await must_error("add_to_cart", {"dish_id": safe_id, "quantity": 1})
+                        # Adding is allowed so users can inspect the cart; the
+                        # saved budget is enforced at checkout, not during cart edits.
+                        added = payload(await session.call_tool("add_to_cart", {
+                            "dish_id": safe_id, "quantity": 1
+                        }))
+                        assert added["over_budget"] is True
                         over_budget_preview = payload(await session.call_tool(
                             "preview_order", {}
                         ))
