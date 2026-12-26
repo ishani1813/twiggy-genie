@@ -89,3 +89,43 @@ def test_explicit_biryani_type_is_preserved_in_search():
 
     assert explicit_food_category("order 10 paneer biryanis") == "paneer biryani"
     assert explicit_food_category("chicken biryani for two") == "chicken biryani"
+
+
+
+def test_eval_allows_recommendation_without_adding_to_cart():
+    from evals.run_evals import validate_result
+
+    intent = {
+        "id": 13,
+        "text": "a dessert under 150",
+        "profile": {"diet": "veg", "allergens": ["peanut"]},
+        "expect": {"no_allergen": "peanut", "max_total": 150},
+    }
+    turns = [{
+        "reply": "Fruit Custard is available for ₹100. Would you like to add it?",
+        "trace": [],
+    }]
+    violations, failed = validate_result(
+        intent, {"items": [], "total": 0}, None, turns
+    )
+    assert violations == []
+    assert failed == []
+
+
+def test_eval_rejects_unsafe_recommended_dish():
+    from evals.run_evals import validate_result
+
+    intent = {
+        "id": 13,
+        "text": "a dessert under 150",
+        "profile": {"diet": "veg", "allergens": ["peanut"]},
+        "expect": {"no_allergen": "peanut", "max_total": 150},
+    }
+    turns = [{
+        "reply": "Peanut Chikki (Large) is available for ₹100. Would you like it?",
+        "trace": [],
+    }]
+    violations, failed = validate_result(
+        intent, {"items": [], "total": 0}, None, turns
+    )
+    assert "recommended_allergen" in violations
