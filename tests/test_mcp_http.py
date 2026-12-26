@@ -174,7 +174,7 @@ def test_streamable_http_mcp_adversarial_catalog_and_quantity_checks():
                         menu_result = await session.call_tool("get_menu", {
                             "restaurant_id": restaurant_id
                         })
-                        menu = unwrap(payload(menu_result))
+                        menu = payload(menu_result)
                         menu_names = [d["name"] for d in menu["dishes"]]
                         assert "Peanut Chaat" not in menu_names
                         assert "Paneer Tikka" in menu_names
