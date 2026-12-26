@@ -94,7 +94,7 @@ place, track and cancel flows in an isolated CI database.
 
 - **Unit tests:** passed on commit `b431109` — [GitHub Actions run](https://github.com/ishani1813/twiggy-genie/actions/runs/51924762566).
 - **Streamable HTTP MCP integration:** passed in the same run, including all eight tools.
-- **Fresh live evaluation:** 40/40 public sample intents passed, with zero recorded violations or failures — [Live Genie evaluation run](https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711) (26 December 2026; this is the latest completed live-evaluation run currently recorded in GitHub Actions).
+- **Fresh live evaluation:** 40/40 public sample intents passed, with zero recorded constraint violations or task failures. The run averaged 2.1 tool calls and 3.8 seconds per intent (6,206 input and 163 output tokens per intent on average) — [Live Genie evaluation run](https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711), 26 December 2026. The JSONL artifact is attached to that run.
 - **Production health check:** passed as the first step of that live evaluation.
 
 The live evaluation creates a fresh user for each intent and checks the response against
