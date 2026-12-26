@@ -151,8 +151,9 @@ def test_10_cart_cannot_mix_restaurants():
         )
         s.add_all([other, other_dish])
         s.commit()
+    other_dish_id = other_dish.id
     with pytest.raises(ValueError, match="another restaurant"):
-        orders.add_to_cart(user, other_dish.id)
+        orders.add_to_cart(user, other_dish_id)
 
 
 def test_11_empty_cart_cannot_be_previewed():
