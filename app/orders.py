@@ -89,6 +89,8 @@ def place_order(user, confirmation_id, confirm_large=False):
         cart = summary(s, user)
         if fingerprint(cart) != c.cart_hash:
             raise ValueError("Cart changed. Preview again")
+        if cart["over_budget"]:
+            raise ValueError("Order exceeds your saved budget. Reduce the cart total or update your budget before ordering")
         if cart["total"] > 2000 and not confirm_large:
             raise ValueError("Order is above ₹2000. Ask the user to confirm again")
         claimed = s.execute(update(Confirmation)
