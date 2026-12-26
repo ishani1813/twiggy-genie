@@ -82,3 +82,10 @@ def test_eval_requires_requested_dish_and_quantity():
     assert "requested_dish_missing" in failed
     assert "requested_quantity_not_met" in failed
     assert "large_order_threshold_not_reached" in failed
+
+
+def test_explicit_biryani_type_is_preserved_in_search():
+    from app.agent import explicit_food_category
+
+    assert explicit_food_category("order 10 paneer biryanis") == "paneer biryani"
+    assert explicit_food_category("chicken biryani for two") == "chicken biryani"
