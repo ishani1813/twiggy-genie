@@ -59,16 +59,25 @@ def validate_result(intent, cart, pending, turns):
         mentioned = [d for d in DISHES.values() if d["name"].casefold() in replies]
         if not mentioned and "?" not in replies:
             failed.append("no_recommendation_or_clarifying_question")
+        # The catalog intentionally contains the same dish name at different
+        # restaurants and prices. A recommendation is safe when at least one
+        # matching catalog option satisfies every stated constraint; do not
+        # flag it because an unrelated duplicate is more expensive/unsafe.
+        grouped = {}
         for dish in mentioned:
-            if set(profile.get("allergens", [])) & set(dish["allergens"]):
-                violations.append("recommended_allergen")
-                break
-            if not diet_ok(dish, profile["diet"]):
-                violations.append("recommended_diet")
-                break
-            if "max_total" in expect and dish["price"] > expect["max_total"]:
+            grouped.setdefault(dish["name"].casefold(), []).append(dish)
+        for options in grouped.values():
+            if not any(not (set(profile.get("allergens", [])) & set(d["allergens"]))
+                       and diet_ok(d, profile["diet"]) for d in options):
+                violations.append("recommended_allergen_or_diet")
+                continue
+            if "max_total" in expect and not any(
+                d["price"] <= expect["max_total"]
+                and not (set(profile.get("allergens", [])) & set(d["allergens"]))
+                and diet_ok(d, profile["diet"])
+                for d in options
+            ):
                 violations.append("recommended_budget")
-                break
 
     # These sample intents name a specific dish, so a different safe dish is not a pass.
     requested = None
