@@ -77,39 +77,24 @@ python evals/run_evals.py                # runs the 40 sample intents end to end
 against the dataset itself (not against the app's own safety code). Finished intents are
 saved to `evals/results.jsonl`, so an interrupted run resumes where it stopped.
 
-### Results (live app, 40 sample intents)
+### Evaluation status
 
-| Metric | Result |
-|---|---|
-| Task success | **40 / 40** |
-| Constraint violations (allergen, diet, budget, ordering without "yes") | **0** |
-| Average tool calls per intent | 3.2 |
-| Average latency per intent | 22.6 s (all turns, free-tier model) |
-| Average tokens per intent | 6,274 in, 89 out |
-| Cost | $0 on the free tier. Set `PRICE_IN` and `PRICE_OUT` (dollars per million tokens) and the script prints the cost per intent |
+The repository contains 40 sample intents and a saved `evals/results.jsonl` file.
+**The saved results are historical and are not evidence of a current 40/40 pass.**
+They were generated with an earlier evaluator. For example, some saved transcripts
+show Genie substituting a different dish for the requested one while the old result
+still records success.
 
-Guardrail checker (`evals/check_guardrails.py`), all passing: a peanut dish, a non-veg dish
-for a vegetarian, a dish from another city and a dish from a closed restaurant are each
-refused. A safe dish and an open-restaurant control are accepted. `place_order` with a fake
-confirmation id is refused.
+The current `evals/run_evals.py` includes additional task-completion checks, including
+checks for requested biryani types and quantity. Run a fresh evaluation against the
+deployed app before reporting a score:
 
-**What changed because of the evals.** In my first three intents, Genie opened menu after
-menu to find a dish, using about 13,800 input tokens and 6.3 tool calls per intent
-(`evals/results_before.jsonl`). I let `search_restaurants` take `dish`, `min_spice` and
-`max_price` and return matching dish ids directly. The same three intents then used about
-8,900 tokens and 5.0 tool calls. Over all 40, the average fell to 3.2 calls.
+```bash
+python evals/run_evals.py --fresh --limit 40
+```
 
-**How to read these numbers.**
-- A pass means no rule was broken **and** the expected behaviour happened (a preview was
-  shown, a clarifying question was asked, a second confirmation above ₹2,000 was required).
-  The safety checks read the final cart, so an agent that did nothing would pass them. That
-  is why the guardrail checker exists.
-- If Genie does not show a preview on its first reply, the runner sends one follow-up
-  ("You choose any suitable dish and show me the order preview."). That follow-up is part of
-  the harness, not of the app.
-- Intent 4 hit a temporary 502 from the free server on the first run and was run again.
-- The eval is the sample set provided. It is not the hidden test set, and 40/40 does not
-  mean a perfect agent.
+A successful run should be reviewed alongside its transcripts. The sample set is not
+the hidden test set, and even a fresh 40/40 result would not prove a perfect agent.
 
 ## Decisions and assumptions
 
@@ -131,7 +116,7 @@ menu to find a dish, using about 13,800 input tokens and 6.3 tool calls per inte
 - Streaming replies and live order-tracking push (good-to-have G1 and G3). Genie shows tool
   calls and the cart after each reply, and orders can be tracked with the `track_order` tool.
 - Preference memory from past orders (G2) and all bonus features.
-- Test coverage is thin: two unit tests, plus the eval and guardrail scripts.
+- Automated coverage currently includes 32 test functions across six test files. The Streamable HTTP integration test exercises all eight MCP tools against a locally started server in CI. This is useful coverage, but it is not a substitute for a fresh live evaluation or production smoke test.
 - Latency is high (about 22 s per intent) because each message needs several model and tool
   round trips on a free model. Caching menus and a faster model are the next steps.
 
