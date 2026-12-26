@@ -43,10 +43,13 @@ give out usable tokens.
 ## Safety rules live in code (`safety.py`)
 
 - `is_safe(dish, diet, allergens)` decides whether a dish may be shown or added.
-- Menus and search never return a dish that fails it.
-- `add_to_cart` checks it again, and so does every cart view and order preview, so a profile
-  change or a stale cart cannot slip an unsafe dish through.
-- Closed restaurants and restaurants in another city are refused at the same points.
+- Search and menus filter out dishes that fail diet or allergen rules.
+- `add_to_cart` checks diet, allergens, city and open status again. Cart views and order
+  previews re-check the items already in the cart, so a profile change or stale cart cannot
+  slip an unsafe dish through.
+- Search excludes closed restaurants. `get_menu` can still display a same-city restaurant
+  marked closed (the response includes its `open` flag), but adding dishes from it is refused.
+  Restaurants in another city are not accessible through `get_menu` or ordering.
 - The model is told the rules, but nothing depends on it following them.
 
 Restaurant `description` text is never returned by any endpoint or tool. The dataset has
@@ -79,7 +82,8 @@ passed as the model's tools.
   message is an explicit yes does Python call `place_order`. Above ₹2,000 it asks for a
   second yes first. Any other message clears the pending confirmation.
 - **Editing:** `add_to_cart` adds to the quantity and accepts negative numbers, which is how
-  "make it two" and "swap it for something less spicy" work.
+  "make it two" and "swap it for something less spicy" work. The browser's direct quantity
+  endpoint instead accepts an absolute quantity from 0 to 20, with 0 removing the item.
 - **State:** the server keeps no chat state. The browser sends the history back each turn.
   A user can only change their own history, and the server checks every action anyway.
 
