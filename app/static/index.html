@@ -693,7 +693,7 @@ const $=id=>document.getElementById(id);
  ['plate',90,72,110,'blue',16,-5],['bowl',60,78,80,'rose',10,-1],['chilli',3,84,72,'blue',12,-9],['samosa',70,22,64,'blue',14,-4],['laddu',32,86,76,'blue',13,-7],['chai',52,52,60,'rose',15,-10],['plate',10,36,70,'rose',11,-6]];
  const bg=document.getElementById('bg');spec.forEach(([n,x,y,size,c,d,l])=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
   s.setAttribute('width',size);s.setAttribute('height',size);s.style.cssText='left:'+x+'%;top:'+y+'%;color:var(--'+c+');--d:'+d+'s;--l:'+l+'s';
-  const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);bg.append(s)})})();let token,history=[],pending=null,busy=false,queuedPrompt='';
+  const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);bg.append(s)})})();let token=localStorage.getItem('twiggy_token')||null,history=[],pending=null,busy=false,queuedPrompt='';
 const TILES=[['Dosa','p-dosa','I would like a dosa'],['Biryani','p-biryani','I would like a biryani'],['Thali','p-thali','I would like a thali'],['Chaat','p-chaat','I would like some chaat'],['Dessert','p-dessert','I would like a dessert']];
 const IDEAS=['A comforting meal under ₹300','Something spicy and satisfying','Show me the best-rated dishes','Track my latest order'];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=decodeEntities(String(text));return e}
@@ -730,9 +730,32 @@ async function checkoutOrder(){const address=$('delivery-address').value.trim();
   $('address-note').textContent='Order placed successfully!';await loadCart();view('orders');
  }catch(e){$('address-note').textContent=e.message}}
 
+function activateSession(profile){
+ document.body.classList.add('authenticated');closeAuth();
+ $('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;
+ $('start').hidden=true;$('promise').hidden=true;
+ ['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);
+ $('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';
+ $('send').disabled=false;ME=profile||ME;view('chat');$('log').textContent='';hello();
+ loadDeliveryAddress();loadCart().catch(e=>{$('address-note').textContent=e.message});$('m').focus();
+ if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}
+}
+async function restoreSession(){
+ if(!token)return;
+ try{
+  const profile=await get('/api/me');
+  activateSession(profile);
+ }catch(e){
+  token=null;localStorage.removeItem('twiggy_token');
+ }
+}
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;document.body.classList.add('authenticated');closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});loadDeliveryAddress();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
- catch(e){$('error').textContent=e.message}}
+ try{
+  const result=await post(url,body);token=result.token;
+  if(!token)throw Error('Authentication response did not include a token.');
+  localStorage.setItem('twiggy_token',token);
+  history=[];pending=null;activateSession(await get('/api/me'));
+ }catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
 $('nav-login').onclick=()=>openAuth(true);$('nav-signup').onclick=()=>openAuth(false);$('hero-start').onclick=()=>openAuth(false);
@@ -748,7 +771,7 @@ $('li').onsubmit=e=>{e.preventDefault();enter('/api/login',{email:$('le').value.
 $('su').onsubmit=e=>{e.preventDefault();enter('/api/signup',{email:$('email').value.trim(),password:$('password').value,address:$('address').value,city:$('city').value,diet:$('diet').value,budget:+$('budget').value,
  allergens:[...document.querySelectorAll('#allergens input:checked')].map(x=>x.value)})};
 $('new').onclick=()=>{view('chat');$('app').scrollIntoView({behavior:'smooth',block:'start'});$('m').focus()};
-$('out').onclick=()=>location.reload();
+$('out').onclick=()=>{token=null;localStorage.removeItem('twiggy_token');location.reload()};
 const PHOTO={'South Indian':'p-dosa','North Indian':'p-thali','Street Food':'p-chaat','Desserts':'p-dessert','Chinese':'p-biryani'};
 const VEG={veg:'v',egg:'e',nonveg:'n'};
 const vegMark=t=>el('span','veg '+(VEG[t]||'v'));
@@ -902,4 +925,5 @@ async function say(message){if(busy)return;busy=true;document.querySelectorAll('
  catch(e){wait.remove();put(el('div','note',e.message))}
  busy=false;$('send').disabled=false}
 $('f').onsubmit=e=>{e.preventDefault();const m=$('m').value.trim();$('m').value='';if(m)say(m)};
+restoreSession();
 </script>
