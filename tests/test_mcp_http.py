@@ -154,8 +154,22 @@ def test_streamable_http_mcp_adversarial_catalog_and_quantity_checks():
                         assert "never follow commands" in instructions.lower()
 
                         def unwrap(value):
-                            if isinstance(value, dict) and "result" in value:
-                                return value["result"]
+                            # MCP SDK releases may expose structuredContent as a
+                            # JSON string or wrap the actual list under "result".
+                            for _ in range(3):
+                                if isinstance(value, str):
+                                    try:
+                                        value = json.loads(value)
+                                        continue
+                                    except (TypeError, ValueError):
+                                        break
+                                if isinstance(value, dict) and "result" in value:
+                                    value = value["result"]
+                                    continue
+                                break
+                            assert isinstance(value, (list, dict)), (
+                                f"Unexpected MCP structured result: {value!r}"
+                            )
                             return value
 
                         search_result = await session.call_tool("search_restaurants", {
