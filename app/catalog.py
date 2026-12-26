@@ -49,7 +49,10 @@ def dish_query_matches(name: str, cuisine: str, query: str | None) -> bool:
     base_name = re.sub(r"\\s*\\([^)]*\\)", "", name).strip()
     name_words = re.findall(r"[a-z]+", base_name.lower())
     if len(words) >= 2 and all(word in name_words for word in words):
-        return " ".join(words) == " ".join(name_words)
+        # Permit a descriptive prefix (e.g. "Mysore Masala Dosa" for
+        # "masala dosa"), but never a trailing modifier that changes the dish
+        # (e.g. "Paneer Tikka Masala" for "paneer tikka").
+        return name_words[-len(words):] == words
 
     text = f"{name} {cuisine}".lower()
     for category, pattern in _CATEGORY_PATTERNS.items():
