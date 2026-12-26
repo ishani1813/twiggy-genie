@@ -7,6 +7,8 @@ Built solo for India AI Open, Round 2 (AI Engineer · Build).
 - **MCP endpoint:** https://twiggy-genie-6nzu.onrender.com/mcp (Streamable HTTP, bearer token)
 - **API docs:** https://twiggy-genie-6nzu.onrender.com/docs
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **API + MCP reference:** [API_REFERENCE.md](API_REFERENCE.md)
+- **Environment + deployment:** [DEPLOYMENT.md](DEPLOYMENT.md)
 - **Demo walkthrough:** [DEMO_GUIDE.md](DEMO_GUIDE.md)
 
 The server runs on Render's free tier, so the first request after a quiet period can take
@@ -48,6 +50,13 @@ A normal order is `add_to_cart` → `preview_order` (returns a `confirmation_id`
 `place_order` with that id. `place_order` fails without a valid, unexpired id that belongs
 to the same user and the same cart, and an id works only once.
 
+## Documentation map
+
+- [API_REFERENCE.md](API_REFERENCE.md) — REST endpoints, request parameters, authentication, response shapes and all eight MCP tool contracts.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — service architecture, data model, Mermaid ER diagram, safety and order flow.
+- [DEPLOYMENT.md](DEPLOYMENT.md) — runtime, environment variables, Render configuration and CI/evaluation workflows.
+- [DEMO_GUIDE.md](DEMO_GUIDE.md) — recording plan, reliable prompts and final manual regression checklist.
+
 ## Run it locally
 
 ```bash
@@ -85,7 +94,7 @@ place, track and cancel flows in an isolated CI database.
 
 - **Unit tests:** passed on commit `b431109` — [GitHub Actions run](https://github.com/ishani1813/twiggy-genie/actions/runs/51924762566).
 - **Streamable HTTP MCP integration:** passed in the same run, including all eight tools.
-- **Fresh live evaluation:** 40/40 sample intents passed, with zero recorded violations or failures — [Live Genie evaluation run](https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711).
+- **Fresh live evaluation:** 40/40 public sample intents passed, with zero recorded violations or failures — [Live Genie evaluation run](https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711) (26 December 2026; this is the latest completed live-evaluation run currently recorded in GitHub Actions).
 - **Production health check:** passed as the first step of that live evaluation.
 
 The live evaluation creates a fresh user for each intent and checks the response against
