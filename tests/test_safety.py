@@ -20,3 +20,9 @@ def test_dessert_category_does_not_match_savoury_dishes():
 
 def test_direct_dish_search_still_works():
     assert dish_query_matches("Mysore Masala Dosa", "South Indian", "masala dosa")
+
+
+
+def test_unknown_catalog_allergen_fails_closed():
+    dish = NS(allergens=["mystery ingredient"], veg_type="veg", jain_friendly=True)
+    assert not is_safe(dish, "veg", [])
