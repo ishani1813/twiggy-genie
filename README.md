@@ -92,10 +92,10 @@ place, track and cancel flows in an isolated CI database.
 
 ### Latest verified results
 
-- **Unit tests:** passed on commit `b431109` — [GitHub Actions run](https://github.com/ishani1813/twiggy-genie/actions/runs/51924762566).
-- **Streamable HTTP MCP integration:** passed in the same run, including all eight tools.
-- **Fresh live evaluation:** 40/40 public sample intents passed, with zero recorded constraint violations or task failures. The run averaged 2.1 tool calls and 3.8 seconds per intent (6,206 input and 163 output tokens per intent on average) — [Live Genie evaluation run](https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711), 26 December 2026. The JSONL artifact is attached to that run.
-- **Production health check:** passed as the first step of that live evaluation.
+- **Unit tests:** latest CI run passed on commit `b28a079` — [GitHub Actions run #75](https://github.com/ishani1813/twiggy-genie/actions/runs/51967816824): 67 unit tests and 3 Streamable HTTP MCP integration tests passed.
+- **Fresh live evaluation:** [Run #5](https://github.com/ishani1813/twiggy-genie/actions/runs/51969434954) passed all 40 public sample intents (40/40), with zero recorded constraint violations. Average: 2.5 tool calls and 8.4 seconds per intent (7,702 input and 174 output tokens per intent), on 26 December 2026.
+- **Evaluation artifact:** [Download the JSONL results](https://github.com/ishani1813/twiggy-genie/actions/runs/51969434954/artifacts/17920662017) (`evals/results.jsonl`, 40 records).
+- **Production health check:** HTTP 200 (`{"status":"ok"}`) at the start of the fresh live evaluation.
 
 The live evaluation creates a fresh user for each intent and checks the response against
 the supplied dataset and task expectations. Its artifact contains 40 result records, all
