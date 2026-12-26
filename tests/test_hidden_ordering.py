@@ -150,8 +150,9 @@ def test_10_cart_cannot_mix_restaurants():
             spice_level=1, allergens=[], price=100, prep_minutes=10, rating=4.5,
         )
         s.add_all([other, other_dish])
+        s.flush()
+        other_dish_id = other_dish.id
         s.commit()
-    other_dish_id = other_dish.id
     with pytest.raises(ValueError, match="another restaurant"):
         orders.add_to_cart(user, other_dish_id)
 
