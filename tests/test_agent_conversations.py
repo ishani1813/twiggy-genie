@@ -162,8 +162,8 @@ def test_follow_up_turn_receives_previous_constraints(monkeypatch):
     first = run_turn(mcp, "Show vegetarian food under ₹200")
     second = run_turn(mcp, "Make it spicy", first["history"])
 
-    assert len(observed) == 2
-    second_context = json.dumps(observed[1], ensure_ascii=False)
+    assert len(observed) == 4  # tool call + final response for each turn
+    second_context = json.dumps(observed[2], ensure_ascii=False)
     assert "Show vegetarian food under ₹200" in second_context
     assert "I'll keep the options vegetarian and under ₹200." in second_context
     searches = [args for name, args in mcp.calls if name == "search_restaurants"]
@@ -190,7 +190,6 @@ def test_order_is_not_placed_until_explicit_confirmation(monkeypatch):
     mcp.cart["paneer-tikka"] = 1
     install_script(monkeypatch, [
         {"tool_calls": [tc("preview_order", {})], "content": None, "_usage": {}},
-        text_reply("Here is your order preview. Please confirm when ready."),
         text_reply("No problem. I will not place the order yet."),
         {"tool_calls": [tc("preview_order", {})], "content": None, "_usage": {}},
     ])
