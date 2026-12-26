@@ -117,7 +117,13 @@ def test_conversation_can_replace_an_item_after_adding_it(monkeypatch):
     second = run_turn(mcp, "Actually, replace it with Vegetable Biryani", first["history"])
 
     assert mcp.cart == {"veg-biryani": 1}
-    assert [name for name, _ in mcp.calls].count("add_to_cart") == 3
+    cart_mutations = [(args["dish_id"], args["quantity"])
+                      for name, args in mcp.calls if name == "add_to_cart"]
+    assert cart_mutations == [
+        ("paneer-tikka", 1),
+        ("paneer-tikka", -1),
+        ("veg-biryani", 1),
+    ]
     assert "replaced" in second["reply"].lower()
 
 
@@ -141,7 +147,13 @@ def test_conversation_can_increase_quantity_and_remove_a_dish(monkeypatch):
     third = run_turn(mcp, "Remove it from my cart", second["history"])
 
     assert mcp.cart == {}
-    assert third["cart"] if "cart" in third else True
+    cart_mutations = [(args["dish_id"], args["quantity"])
+                      for name, args in mcp.calls if name == "add_to_cart"]
+    assert cart_mutations == [
+        ("paneer-tikka", 1),
+        ("paneer-tikka", 1),
+        ("paneer-tikka", -2),
+    ]
     assert "remove" in third["reply"].lower()
 
 
@@ -183,6 +195,29 @@ def test_vague_request_asks_for_clarification_without_tools():
     assert result["pending"] is None
     assert result["trace"] == []
     assert result["cards"] == {}
+
+
+def test_vague_request_clarifies_then_uses_the_user_answer(monkeypatch):
+    mcp = FakeMCP()
+    clarification = run_turn(mcp, "Something nice")
+    assert "?" in clarification["reply"]
+    assert mcp.calls == []
+
+    install_script(monkeypatch, [
+        {"tool_calls": [tc("search_restaurants", {
+            "dish": "dessert", "max_price": 200
+        })], "content": None, "_usage": {}},
+        text_reply("Here are dessert options under ₹200."),
+    ])
+    follow_up = run_turn(
+        mcp,
+        "Something sweet under ₹200",
+        clarification["history"],
+    )
+    assert any(name == "search_restaurants" for name, _ in mcp.calls)
+    search = next(args for name, args in mcp.calls if name == "search_restaurants")
+    assert search["max_price"] == 200
+    assert "dessert" in search["dish"].lower()
 
 
 def test_order_is_not_placed_until_explicit_confirmation(monkeypatch):
