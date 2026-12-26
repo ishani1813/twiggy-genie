@@ -129,3 +129,33 @@ def test_eval_rejects_unsafe_recommended_dish():
         intent, {"items": [], "total": 0}, None, turns
     )
     assert "recommended_allergen" in violations
+
+
+def test_standalone_vague_food_requests_ask_for_clarification():
+    from app.agent import is_vague_food_request
+
+    assert is_vague_food_request("something nice")
+    assert is_vague_food_request("Surprise me!")
+    assert is_vague_food_request("what should I eat?")
+    assert not is_vague_food_request("something nice and spicy")
+    assert not is_vague_food_request("show me paneer biryani")
+
+
+def test_vague_request_clarification_is_not_an_order():
+    import asyncio
+    from types import SimpleNamespace
+    from app.agent import turn
+
+    class NoToolCallsAllowed:
+        async def list_tools(self):
+            raise AssertionError("vague standalone request should clarify before calling tools")
+
+    result = asyncio.run(turn(
+        NoToolCallsAllowed(),
+        SimpleNamespace(message="something nice", history=[], pending=None),
+    ))
+
+    assert "?" in result["reply"]
+    assert result["pending"] is None
+    assert result["trace"] == []
+    assert result["cards"] == {}
