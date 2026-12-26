@@ -41,12 +41,18 @@ def fingerprint(cart):
     return hashlib.sha256(json.dumps(cart["items"]).encode()).hexdigest()
 
 def add_to_cart(user, dish_id, quantity=1):
+    if isinstance(quantity, bool) or not isinstance(quantity, int):
+        raise ValueError("Quantity must be a whole number")
+    if quantity == 0 or abs(quantity) > 20:
+        raise ValueError("Quantity must be between 1 and 20 (negative values reduce quantity)")
     with SessionLocal() as s:
         d = s.get(Dish, dish_id)
         if not d:
             raise ValueError("Dish not found")
         row = s.get(CartItem, (user.id, dish_id))
         new_quantity = (row.quantity if row else 0) + quantity
+        if new_quantity > 20:
+            raise ValueError("Cart quantity cannot exceed 20")
         if new_quantity <= 0:
             if row:
                 s.delete(row)
@@ -167,7 +173,13 @@ def cancel_order(user, order_id):
 
 class Add(BaseModel):
     dish_id: str
-    quantity: int = 1
+    quantity: int = Field(default=1, ge=-20, le=20)
+
+    @classmethod
+    def model_validate(cls, value, *args, **kwargs):
+        if isinstance(value, dict) and value.get("quantity", 1) == 0:
+            raise ValueError("Quantity cannot be zero")
+        return super().model_validate(value, *args, **kwargs)
 
 class QuantityUpdate(BaseModel):
     quantity: int = Field(ge=0, le=20)
