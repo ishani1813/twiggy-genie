@@ -67,15 +67,19 @@ def validate_result(intent, cart, pending, turns):
         for dish in mentioned:
             grouped.setdefault(dish["name"].casefold(), []).append(dish)
         for options in grouped.values():
-            if not any(not (set(profile.get("allergens", [])) & set(d["allergens"]))
-                       and diet_ok(d, profile["diet"]) for d in options):
-                violations.append("recommended_allergen_or_diet")
+            safe_options = [
+                d for d in options
+                if not (set(profile.get("allergens", [])) & set(d["allergens"]))
+                and diet_ok(d, profile["diet"])
+            ]
+            if not safe_options:
+                if any(set(profile.get("allergens", [])) & set(d["allergens"]) for d in options):
+                    violations.append("recommended_allergen")
+                if not any(diet_ok(d, profile["diet"]) for d in options):
+                    violations.append("recommended_diet")
                 continue
             if "max_total" in expect and not any(
-                d["price"] <= expect["max_total"]
-                and not (set(profile.get("allergens", [])) & set(d["allergens"]))
-                and diet_ok(d, profile["diet"])
-                for d in options
+                d["price"] <= expect["max_total"] for d in safe_options
             ):
                 violations.append("recommended_budget")
 
