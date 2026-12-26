@@ -13,7 +13,7 @@ PROFILE = {"diet": "veg", "allergens": [], "city": "Pune", "budget": 5000}
 
 
 def payload(result):
-    assert not result.isError, [getattr(c, "text", "") for c in result.content]
+    assert not result.is_error, [getattr(c, "text", "") for c in result.content]
     structured = getattr(result, "structuredContent", None)
     if structured is not None:
         return structured
