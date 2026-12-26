@@ -43,6 +43,14 @@ def dish_query_matches(name: str, cuisine: str, query: str | None) -> bool:
     words = [_CATEGORY_ALIASES.get(word, word) for word in words]
     if not words:
         return True
+    # If every meaningful query word is part of the dish name, interpret a
+    # multiword phrase as an exact dish request (allowing parenthetical size
+    # variants), not as a substring that can silently match a different dish.
+    base_name = re.sub(r"\\s*\\([^)]*\\)", "", name).strip()
+    name_words = re.findall(r"[a-z]+", base_name.lower())
+    if len(words) >= 2 and all(word in name_words for word in words):
+        return " ".join(words) == " ".join(name_words)
+
     text = f"{name} {cuisine}".lower()
     for category, pattern in _CATEGORY_PATTERNS.items():
         if category in words:
