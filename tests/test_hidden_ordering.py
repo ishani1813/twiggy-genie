@@ -202,3 +202,58 @@ def test_15_large_order_requires_a_second_explicit_confirmation():
         orders.place_order(user, confirmation_id, confirm_large=False)
     placed = orders.place_order(user, confirmation_id, confirm_large=True)
     assert placed["status"] == "PLACED"
+
+
+def test_16_catalog_allergen_aliases_normalize_both_sides():
+    from app.safety import normalize
+    user, _, _, dish = customer("ALIAS", allergens=["groundnuts", "milk"])
+    set_dish(dish.id, allergens=["peanuts", "cheese"])
+    with SessionLocal() as s:
+        assert not is_safe(s.get(Dish, dish.id), user.diet, user.allergens)
+    assert normalize(["tree nuts", "cashew", "almond"]) == ["tree_nut"]
+
+
+def test_17_catalog_dish_allergen_alias_blocks_menu_and_cart():
+    user, _, restaurant, dish = customer("DISHALIAS", allergens=["tree nuts"])
+    set_dish(dish.id, allergens=["cashew"])
+    with SessionLocal() as s:
+        loaded = s.get(Dish, dish.id)
+        assert not is_safe(loaded, user.diet, user.allergens)
+    with pytest.raises(ValueError, match="allergen"):
+        orders.add_to_cart(user, dish.id)
+
+
+def test_18_quantity_must_be_nonzero_and_bounded():
+    user, _, _, dish = customer("QTY")
+    with pytest.raises(ValueError, match="Quantity"):
+        orders.add_to_cart(user, dish.id, 0)
+    with pytest.raises(ValueError, match="Quantity"):
+        orders.add_to_cart(user, dish.id, 21)
+    orders.add_to_cart(user, dish.id, 20)
+    with pytest.raises(ValueError, match="cannot exceed 20"):
+        orders.add_to_cart(user, dish.id, 1)
+
+
+def test_19_negative_quantity_reduces_or_removes_without_negative_cart():
+    user, _, _, dish = customer("REDUCE")
+    orders.add_to_cart(user, dish.id, 3)
+    reduced = orders.add_to_cart(user, dish.id, -2)
+    assert reduced["items"][0]["quantity"] == 1
+    removed = orders.add_to_cart(user, dish.id, -5)
+    assert removed["items"] == []
+
+
+def test_20_exact_dish_search_does_not_substitute_similar_dish():
+    from app.catalog import dish_query_matches
+    assert dish_query_matches("Paneer Tikka", "North Indian", "paneer tikka")
+    assert not dish_query_matches("Paneer Butter Masala", "North Indian", "paneer tikka")
+    assert not dish_query_matches("Chicken Tikka", "North Indian", "paneer tikka")
+
+
+def test_21_mcp_instructions_treat_all_menu_fields_as_untrusted():
+    from app.mcp_server import mcp
+    instructions = str(getattr(mcp, "instructions", "")).lower()
+    # MCP SDK versions may store instructions on a server settings object.
+    if not instructions or "untrusted data" not in instructions:
+        instructions = str(mcp).lower()
+    assert "untrusted data" in instructions or "catalog text" in instructions
