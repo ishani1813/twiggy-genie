@@ -9,9 +9,9 @@ before recording.
 - Open the live app: https://twiggy-genie-6nzu.onrender.com
 - Open the repository: https://github.com/ishani1813/twiggy-genie
 - Keep the latest passing CI run ready:
-  https://github.com/ishani1813/twiggy-genie/actions/runs/51924762566
+  https://github.com/ishani1813/twiggy-genie/actions/runs/51967816824
 - Keep the 40/40 live evaluation ready:
-  https://github.com/ishani1813/twiggy-genie/actions/runs/51922679711
+  https://github.com/ishani1813/twiggy-genie/actions/runs/51969434954
 - If demonstrating MCP externally, start MCP Inspector and use Streamable HTTP,
   `https://twiggy-genie-6nzu.onrender.com/mcp`, and a newly generated bearer token.
 - Use a test account, not a personal account. Do not show passwords, API keys, bearer tokens,
