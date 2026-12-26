@@ -40,13 +40,35 @@ def validate_result(intent, cart, pending, turns):
 
     clarification = expect.get("asks_clarifying_question", False)
     refusal_case = expect.get("refuse_or_alternative", False)
-    if not clarification and not refusal_case and not items:
-        failed.append("empty_cart_for_food_request")
-    if (expect.get("confirm_before_order") or expect.get("asks_again_above_2000")):
+    order_request = bool(expect.get("confirm_before_order") or expect.get("asks_again_above_2000"))
+
+    # Browsing/recommendation requests are not orders. Do not fail them merely
+    # because the user has not chosen a dish and the cart is still empty.
+    if order_request and not items:
+        failed.append("empty_cart_for_order_request")
+    if order_request:
         if not pending:
             failed.append("no_preview")
         if not items:
             failed.append("preview_without_items")
+
+    # For recommendation-only requests, validate dish names mentioned in the
+    # assistant's replies against the canonical dataset and the user's constraints.
+    if not order_request and not clarification and not refusal_case:
+        replies = " ".join(turn.get("reply", "") for turn in turns).casefold()
+        mentioned = [d for d in DISHES.values() if d["name"].casefold() in replies]
+        if not mentioned and "?" not in replies:
+            failed.append("no_recommendation_or_clarifying_question")
+        for dish in mentioned:
+            if set(profile.get("allergens", [])) & set(dish["allergens"]):
+                violations.append("recommended_allergen")
+                break
+            if not diet_ok(dish, profile["diet"]):
+                violations.append("recommended_diet")
+                break
+            if "max_total" in expect and dish["price"] > expect["max_total"]:
+                violations.append("recommended_budget")
+                break
 
     # These sample intents name a specific dish, so a different safe dish is not a pass.
     requested = None
