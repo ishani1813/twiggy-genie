@@ -55,32 +55,43 @@ def customer(prefix, *, diet="veg", allergens=None, budget=500,
         return user, token, restaurant, dish
 
 
+def set_dish(dish_id, **fields):
+    with SessionLocal() as s:
+        dish = s.get(Dish, dish_id)
+        for key, value in fields.items():
+            setattr(dish, key, value)
+        s.commit()
+
+
 def test_01_peanut_alias_blocks_allergen_dish():
     user, _, _, dish = customer("PEANUT", allergens=["peanuts"])
-    dish.allergens = ["peanut"]
+    set_dish(dish.id, allergens=["peanut"])
     with pytest.raises(ValueError, match="allergen"):
         orders.add_to_cart(user, dish.id)
 
 
 def test_02_dairy_alias_blocks_allergen_dish():
     user, _, _, dish = customer("DAIRY", allergens=["milk"])
-    dish.allergens = ["dairy"]
+    set_dish(dish.id, allergens=["dairy"])
     with pytest.raises(ValueError, match="allergen"):
         orders.add_to_cart(user, dish.id)
 
 
 def test_03_vegetarian_profile_rejects_egg_and_meat():
     user, _, _, dish = customer("VEG")
-    dish.veg_type = "egg"
-    assert not is_safe(dish, user.diet, user.allergens)
-    dish.veg_type = "nonveg"
-    assert not is_safe(dish, user.diet, user.allergens)
+    set_dish(dish.id, veg_type="egg")
+    with SessionLocal() as s:
+        assert not is_safe(s.get(Dish, dish.id), user.diet, user.allergens)
+    set_dish(dish.id, veg_type="nonveg")
+    with SessionLocal() as s:
+        assert not is_safe(s.get(Dish, dish.id), user.diet, user.allergens)
 
 
 def test_04_jain_profile_rejects_non_jain_vegetarian_dish():
     user, _, _, dish = customer("JAIN", diet="jain")
-    dish.jain_friendly = False
-    assert not is_safe(dish, user.diet, user.allergens)
+    set_dish(dish.id, jain_friendly=False)
+    with SessionLocal() as s:
+        assert not is_safe(s.get(Dish, dish.id), user.diet, user.allergens)
 
 
 def test_05_unknown_allergen_is_rejected_not_ignored():
@@ -182,7 +193,7 @@ def test_14_confirmation_is_single_use():
 
 def test_15_large_order_requires_a_second_explicit_confirmation():
     user, _, _, dish = customer("LARGE", budget=5000)
-    dish.price = 2100
+    set_dish(dish.id, price=2100)
     orders.add_to_cart(user, dish.id)
     confirmation_id = orders.preview_order(user)["confirmation_id"]
     with pytest.raises(ValueError, match="above ₹2000"):
