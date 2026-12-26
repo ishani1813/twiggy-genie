@@ -156,6 +156,7 @@ button.tool.link{cursor:pointer;border-color:var(--blue);color:var(--text)}
  --rose:#f36b3f;--ink:#fff;--brand:#f36b3f;--green:#258653;
 }
 html{scroll-behavior:smooth}
+body.authenticated #site-footer{display:none!important}
 body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
 body::before{display:none}
 #bg svg{opacity:.035}
@@ -724,7 +725,7 @@ async function checkoutOrder(){const address=$('delivery-address').value.trim();
  }catch(e){$('address-note').textContent=e.message}}
 
 async function enter(url,body){$('error').textContent='';
- try{token=(await post(url,body)).token;closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});loadDeliveryAddress();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
+ try{token=(await post(url,body)).token;document.body.classList.add('authenticated');closeAuth();$('nav-login').hidden=true;$('nav-signup').hidden=true;$('new').hidden=false;$('nav-orders').hidden=false;$('out').hidden=false;history=[];pending=null;$('start').hidden=true;$('promise').hidden=true;['impact-stats','app-features','popular-discover','city-directory','site-footer'].forEach(id=>$(id).hidden=true);$('app').hidden=false;$('views').hidden=false;$('explore').dataset.done='';view('chat');get('/api/me').then(m=>{ME=m}).catch(()=>{});loadDeliveryAddress();$('send').disabled=false;$('log').textContent='';hello();loadCart();$('m').focus();if(queuedPrompt){const q=queuedPrompt;queuedPrompt='';setTimeout(()=>say(q),80)}}
  catch(e){$('error').textContent=e.message}}
 function tab(login){$('li').hidden=!login;$('su').hidden=login;$('tab-li').setAttribute('aria-selected',login);$('tab-su').setAttribute('aria-selected',!login);$('error').textContent=''}
 $('tab-li').onclick=()=>tab(true);$('tab-su').onclick=()=>tab(false);
