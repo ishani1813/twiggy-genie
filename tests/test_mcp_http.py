@@ -175,8 +175,36 @@ def test_streamable_http_mcp_adversarial_catalog_and_quantity_checks():
                         search_result = await session.call_tool("search_restaurants", {
                             "dish": "paneer tikka"
                         })
-                        found = unwrap(payload(search_result))
-                        target = next((r for r in found if r["id"] == restaurant_id), None)
+                        found_value = unwrap(payload(search_result))
+
+                        def find_records(value):
+                            if isinstance(value, str):
+                                try:
+                                    return find_records(json.loads(value))
+                                except (TypeError, ValueError):
+                                    return []
+                            if isinstance(value, list):
+                                if value and all(isinstance(item, dict) for item in value):
+                                    return value
+                                for item in value:
+                                    rows = find_records(item)
+                                    if rows:
+                                        return rows
+                            if isinstance(value, dict):
+                                for key in ("result", "restaurants", "items", "data"):
+                                    if key in value:
+                                        rows = find_records(value[key])
+                                        if rows:
+                                            return rows
+                                for nested in value.values():
+                                    rows = find_records(nested)
+                                    if rows:
+                                        return rows
+                            return []
+
+                        found = find_records(found_value)
+                        assert found, f"Could not decode search result: {found_value!r}"
+                        target = next((r for r in found if r.get("id") == restaurant_id), None)
                         assert target is not None
                         names = [d["name"] for d in target["matches"]]
                         assert "Paneer Tikka" in names
