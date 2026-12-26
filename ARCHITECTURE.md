@@ -94,6 +94,92 @@ Status is calculated from the time since placement: `PLACED` (first minute), `AC
 ETA). Nothing runs in the background, so it survives the free server sleeping. Cancelling is
 allowed only in the first two states.
 
+## Database relationship diagram
+
+The diagram below reflects the SQLAlchemy models in `app/models.py` and the address
+model in `app/accounts.py`. JSON columns (`allergens`, order `items`) are embedded values,
+not separate relational tables.
+
+```mermaid
+erDiagram
+    RESTAURANTS ||--o{ DISHES : offers
+    USERS ||--o{ CART_ITEMS : owns
+    DISHES ||--o{ CART_ITEMS : selected_as
+    USERS ||--o{ CONFIRMATIONS : creates
+    USERS ||--o{ ORDERS : places
+    USERS ||--o| ADDRESSES : saves
+
+    RESTAURANTS {
+        string id PK
+        string name
+        string city
+        string cuisine
+        float lat
+        float lng
+        float rating
+        string open_hours
+        boolean is_open
+    }
+    DISHES {
+        string id PK
+        string restaurant_id FK
+        string name
+        string veg_type
+        boolean jain_friendly
+        json allergens
+        float price
+        int prep_minutes
+    }
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        string token_hash UK
+        string diet
+        json allergens
+        string city
+        int budget
+    }
+    ADDRESSES {
+        int user_id PK,FK
+        string line
+    }
+    CART_ITEMS {
+        int user_id PK,FK
+        string dish_id PK,FK
+        int quantity
+    }
+    CONFIRMATIONS {
+        string id PK
+        int user_id FK
+        string cart_hash
+        float expires_at
+        boolean used
+    }
+    ORDERS {
+        int id PK
+        int user_id FK
+        json items
+        float total
+        float created_at
+        int eta_minutes
+        boolean cancelled
+        string delivery_address
+    }
+```
+
+`CART_ITEMS` has a composite primary key (`user_id`, `dish_id`), ensuring one row per
+user/dish. Application queries additionally scope cart, confirmation and order operations to
+the authenticated user. An order stores a JSON snapshot of its purchased items and restaurant
+details, so historical order display does not depend on mutable catalog data.
+
+## API and deployment references
+
+- [API_REFERENCE.md](API_REFERENCE.md): REST routes, request examples, authentication rules,
+  response shapes and complete MCP tool input/output contracts.
+- [DEPLOYMENT.md](DEPLOYMENT.md): environment variables, Render service settings, CI and
+  live-evaluation workflow configuration.
+
 ## Trade-offs
 
 - A single service is simpler to deploy and debug than three, but the agent's own HTTP calls
