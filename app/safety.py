@@ -37,7 +37,12 @@ def normalize(allergens):
 
 def is_safe(dish, diet, allergens):
     # Normalize both sides: catalog metadata is not guaranteed to use canonical labels.
-    dish_allergens = set(normalize(dish.allergens))
+    try:
+        dish_allergens = set(normalize(dish.allergens))
+    except ValueError:
+        # Unknown catalog allergen metadata must hide the dish, never crash search
+        # or accidentally make an unsafe dish appear safe.
+        return False
     user_allergens = set(normalize(allergens))
     if dish_allergens & user_allergens:
         return False
