@@ -162,8 +162,8 @@ def test_follow_up_turn_receives_previous_constraints(monkeypatch):
     first = run_turn(mcp, "Show vegetarian food under ₹200")
     second = run_turn(mcp, "Make it spicy", first["history"])
 
-    assert len(observed) == 3  # first turn uses one call; follow-up uses tool call + final response
-    second_context = json.dumps(observed[1], ensure_ascii=False)
+    assert len(observed) == 4  # each turn has a tool-call request and a final response
+    second_context = json.dumps(observed[2], ensure_ascii=False)
     assert "Show vegetarian food under ₹200" in second_context
     assert "I'll keep the options vegetarian and under ₹200." in second_context
     searches = [args for name, args in mcp.calls if name == "search_restaurants"]
